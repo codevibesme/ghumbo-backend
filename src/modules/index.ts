@@ -5,6 +5,9 @@ import { BookingModule } from './bookings/bookings.module.js';
 import { CountryModule } from './countries/countries.module.js';
 import { DestinationModule } from './destinations/destinations.module.js';
 import { HealthModule } from './health/health.module.js';
+import { InAppNotificationModule } from './in_app_notifications/in_app_notifications.module.js';
+import { NotificationOutboxModule } from './notification_outboxes/notification_outboxes.module.js';
+import { NotificationPreferenceModule } from './notification_preferences/notification_preferences.module.js';
 import { TravelerModule } from './travelers/travelers.module.js';
 
 import { TripDepartureModule } from './trip_departures/trip_departures.module.js';
@@ -27,4 +30,7 @@ export const MODULES = [
   TravelerModule,
   BookingTravelerModule,
   BillingModule,
+  NotificationPreferenceModule,
+  InAppNotificationModule,
+  NotificationOutboxModule,
 ];

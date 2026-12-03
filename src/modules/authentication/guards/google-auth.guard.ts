@@ -4,9 +4,13 @@ import { randomBytes } from 'crypto';
 import type { Request, Response } from 'express';
 import type { Profile } from 'passport-google-oauth20';
 import {
+  OAUTH_DEVICE_COOKIE,
   OAUTH_STATE_COOKIE,
   oauthStateCookieOptions,
 } from '../authentication.constant.js';
+
+// Client device ids are crypto.randomUUID(); accept nothing looser.
+const DEVICE_ID = /^[A-Za-z0-9-]{8,64}$/;
 
 const isCallback = (req: Request) => req.path.endsWith('/callback');
 
@@ -38,9 +42,13 @@ export class GoogleAuthGuard extends AuthGuard('google') {
     if (isCallback(http.getRequest<Request>())) return undefined;
 
     const state = randomBytes(16).toString('hex');
-    http
-      .getResponse<Response>()
-      .cookie(OAUTH_STATE_COOKIE, state, oauthStateCookieOptions);
+    const res = http.getResponse<Response>();
+    res.cookie(OAUTH_STATE_COOKIE, state, oauthStateCookieOptions);
+
+    const device = http.getRequest<Request>().query.device;
+    if (typeof device === 'string' && DEVICE_ID.test(device)) {
+      res.cookie(OAUTH_DEVICE_COOKIE, device, oauthStateCookieOptions);
+    }
 
     return { state };
   }

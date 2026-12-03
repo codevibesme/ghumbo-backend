@@ -10,6 +10,7 @@ import {
   type Relation,
 } from 'typeorm';
 import { UserEntity } from './users.entity.js';
+import type { TSessionInfo } from '../schemas/auth_sessions.schema.js';
 
 @Entity('auth_sessions')
 export class AuthSessionEntity {
@@ -45,6 +46,9 @@ export class AuthSessionEntity {
 
   @Column({ name: 'device_id', type: 'varchar', length: 255 })
   deviceId: string;
+
+  @Column({ name: 'session_info', type: 'jsonb', default: () => "'{}'" })
+  sessionInfo: TSessionInfo;
 
   @Column({ name: 'expires_at', type: 'timestamptz' })
   expiresAt: Date;

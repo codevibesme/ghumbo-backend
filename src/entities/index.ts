@@ -9,6 +9,10 @@ import { TripReviewEntity } from './trip_reviews.entity.js';
 import { TravelerEntity } from './travelers.entity.js';
 import { BookingEntity } from './bookings.entity.js';
 import { BookingTravelerEntity } from './booking_travelers.entity.js';
+import { NotificationEntity } from './notifications.entity.js';
+import { InAppNotificationEntity } from './in_app_notifications.entity.js';
+import { NotificationPreferenceEntity } from './notification_preferences.entity.js';
+import { NotificationOutboxEntity } from './notification_outboxes.entity.js';
 
 const ENTITIES = [
   UserEntity,
@@ -22,6 +26,10 @@ const ENTITIES = [
   TravelerEntity,
   BookingEntity,
   BookingTravelerEntity,
+  NotificationEntity,
+  InAppNotificationEntity,
+  NotificationPreferenceEntity,
+  NotificationOutboxEntity,
 ];
 
 export default ENTITIES;
