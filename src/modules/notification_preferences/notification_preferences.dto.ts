@@ -1,4 +1,4 @@
-import { ApiPropertyOptional, PickType } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional, PickType } from '@nestjs/swagger';
 import { IsBoolean, IsOptional } from 'class-validator';
 import { NotificationPreferenceEntity } from '../../entities/notification_preferences.entity.js';
 
@@ -25,4 +25,16 @@ export class UpdateNotificationPreferenceDto {
   @IsOptional()
   @IsBoolean()
   promotions?: boolean;
+}
+
+/** GET /notification-preferences. Lifecycle by email/WhatsApp, plus offers; trip and security messages always go. */
+export class NotificationPreferenceSettingsDto {
+  @ApiProperty()
+  email: boolean;
+
+  @ApiProperty()
+  whatsapp: boolean;
+
+  @ApiProperty()
+  promotions: boolean;
 }

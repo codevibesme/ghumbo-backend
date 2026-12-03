@@ -321,6 +321,7 @@ export class TransactionWorker {
   }
 
   private async parse(message: Message) {
+    this.logger.warn({ message: 'TRANSACTION BODY', body: message.Body });
     const res = await TransactionMessageBody.safeParseAsync(
       JSON.parse(message.Body || ''),
     );
