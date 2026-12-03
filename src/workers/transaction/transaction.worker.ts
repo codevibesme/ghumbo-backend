@@ -298,16 +298,14 @@ export class TransactionWorker {
         case 'booking:refund:failed':
           return await this.handleRefundFailed(body.event);
         default:
-          throw new UnprocessableEntityException(
-            'Invalid event for Transaction',
-          );
+          this.logger.error('Unsupported event', body.event.name);
       }
     } catch (err) {
       if (isInstance(err, UnprocessableEntityException)) {
-        this.logger.error(
-          `Unprocessable payload: ${message.MessageId} ->`,
-          err,
-        );
+        this.logger.error({
+          messsge: 'Unprocessable Entity',
+          body: message.Body,
+        });
       }
 
       if (attempts >= SQS_MAX_RECEIVE_COUNT) {
@@ -321,7 +319,6 @@ export class TransactionWorker {
   }
 
   private async parse(message: Message) {
-    this.logger.warn({ message: 'TRANSACTION BODY', body: message.Body });
     const res = await TransactionMessageBody.safeParseAsync(
       JSON.parse(message.Body || ''),
     );

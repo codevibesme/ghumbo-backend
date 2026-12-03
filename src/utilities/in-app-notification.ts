@@ -56,7 +56,8 @@ export const buildInAppContent = (
     { category: `transaction:${string}` }
   >;
   const href = `/my-trips/${encodeURIComponent(d.bookingId)}`;
-  const when = `${d.destinationName} · ${shortDate(d.startDate)}`;
+  // Trip name, not destinationName: that's the region ("West Bengal").
+  const when = `${d.tripName} · ${shortDate(d.startDate)}`;
   const base = { href, action: null };
 
   switch (d.category) {
@@ -64,7 +65,7 @@ export const buildInAppContent = (
       return {
         ...base,
         kind: 'ok',
-        title: `You’re going to ${d.destinationName}`,
+        title: `You’re going to ${d.tripName}`,
         body: `${plural(d.travelerCount, 'seat')} · ${shortDate(d.startDate)} → ${shortDate(d.endDate)}. Booking ${d.bookingCode}.`,
       };
 

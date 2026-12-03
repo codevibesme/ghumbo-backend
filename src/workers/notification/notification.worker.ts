@@ -19,7 +19,6 @@ export class NotificationWorker {
 
     const outboxes = await this.outboxService.fetchUnsent({ page, size });
     if (!outboxes.length) {
-      this.logger.log('No unsent notifications');
       return;
     }
 

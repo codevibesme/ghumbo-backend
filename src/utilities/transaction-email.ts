@@ -168,7 +168,8 @@ export const supportEmail = () =>
 export const buildTransactionEmailTemplate = (
   data: TTransactionNotificationData,
 ): TSendEmailTemplate['template'] => {
-  const tripShort = data.destinationName;
+  // The full trip name: destinationName is the region ("West Bengal").
+  const tripShort = data.tripName;
   const method = paymentMethod(data.paymentMethod);
 
   switch (data.category) {
