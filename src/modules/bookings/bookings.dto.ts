@@ -2,6 +2,7 @@ import { OmitType, PickType } from '@nestjs/swagger';
 import { BookingEntity } from '../../entities/bookings.entity.js';
 import { TAsset } from '../../schemas/misc.schema.js';
 import { TravelerDetailsDto } from '../travelers/travelers.dto.js';
+import { TTripHub } from '../../schemas/trips.schema.js';
 
 export class BookingDto extends BookingEntity {}
 
@@ -54,4 +55,6 @@ export class UserBookingDto extends PickType(BookingDto, [
   startDate: string;
   endDate: string;
   travelers: TravelerDetailsDto[];
+  sourceHubs: TTripHub[];
+  destinationHub: TTripHub;
 }

@@ -2,6 +2,7 @@ import {
   BadRequestException,
   ConflictException,
   Injectable,
+  Logger,
   UnauthorizedException,
 } from '@nestjs/common';
 import {
@@ -15,14 +16,16 @@ import { UserService } from '../users/users.service.js';
 import { AuthIdentityService } from '../auth_identities/auth_identities.service.js';
 import { EAuthIdentityProvider } from '../../schemas/auth_identities.schema.js';
 import { JwtUtilityService } from '../../utilities/jwt/jwt.service.js';
-import { createHash, randomBytes } from 'crypto';
+import { createHash, randomBytes, randomUUID } from 'crypto';
 import { ETokenFor } from '../../schemas/jwt.schema.js';
 import { AuthSessionService } from '../auth_sessions/auth_sessions.service.js';
-import { UserSessionSignatureDto } from '../auth_sessions/auth_sessions.dto.js';
+import {
+  AuthSessionDto,
+  UserSessionSignatureDto,
+} from '../auth_sessions/auth_sessions.dto.js';
 import { EUserRole } from '../../schemas/users.schema.js';
 import { TxnHelperService } from '../../helpers/txn.service.js';
 import { OtpService } from '../../lib/otp/otp.service.js';
-import { EOtpChannel } from '../../schemas/otp.schema.js';
 import { Profile } from 'passport-google-oauth20';
 import { EMediaType, TAsset } from '../../schemas/misc.schema.js';
 import { EntityManager } from 'typeorm';
@@ -31,17 +34,65 @@ import {
   REFRESH_TOKEN_VALIDITY,
 } from './authentication.constant.js';
 import { UserDto } from '../users/users.dto.js';
+import { getSessionInfo } from '../../utilities/get-session-info.js';
+import { NotificationPreferenceService } from '../notification_preferences/notification_preferences.service.js';
+import { QueueService } from '../../lib/queue/queue.service.js';
+import { QUEUES } from '../../lib/queue/queue.config.js';
+import { EOtpChannel } from '../../schemas/otp.schema.js';
 
 @Injectable()
 export class AuthenticationService {
+  private readonly logger = new Logger(AuthenticationService.name);
+
   constructor(
     private readonly userService: UserService,
     private readonly authIdentityService: AuthIdentityService,
     private readonly authSessionService: AuthSessionService,
     private readonly otpService: OtpService,
+    private readonly notificationPreferenceService: NotificationPreferenceService,
+    private readonly queueService: QueueService,
     private readonly jwt: JwtUtilityService,
     private readonly txn: TxnHelperService,
   ) {}
+
+  // A sign-in from a device this account hasn't used before. Not on the very first
+  // session (sign-up), and not when the client sends no x-device-id.
+  private async isNewDevice(
+    userId: string,
+    deviceId: string,
+  ): Promise<boolean> {
+    if (!deviceId) return false;
+    const { hasAny, hasDevice } =
+      await this.authSessionService.getDeviceHistory(userId, deviceId);
+    return hasAny && !hasDevice;
+  }
+
+  // Best effort: a queue hiccup must never block a sign-in.
+  private async notifyNewSignIn(
+    userId: string,
+    session: AuthSessionDto,
+  ): Promise<void> {
+    try {
+      await this.queueService.notify(QUEUES.SECURITY.name, {
+        id: randomUUID(),
+        body: {
+          category: 'security',
+          event: {
+            name: 'security:new-sign-in',
+            payload: {
+              userId,
+              sessionId: session.id,
+              signedInAt: (session.createdAt ?? new Date()).toISOString(),
+              device: session.sessionInfo?.device ?? '',
+              location: session.sessionInfo?.location ?? '',
+            },
+          },
+        },
+      });
+    } catch (err) {
+      this.logger.error(`Failed to publish new sign-in for ${userId}`, err);
+    }
+  }
 
   private async sendSignUpEmail(user: UserDto) {
     if (!user.email) {
@@ -131,6 +182,11 @@ export class AuthenticationService {
         txnManager,
       );
 
+      await this.notificationPreferenceService.createDefault(
+        user.id,
+        txnManager,
+      );
+
       await this.authIdentityService.create(
         {
           provider: record.email
@@ -152,6 +208,10 @@ export class AuthenticationService {
           deviceId: userSessionSignature.deviceId,
           ipAddress: userSessionSignature.ipAddress,
           userAgent: userSessionSignature.userAgent,
+          sessionInfo: await getSessionInfo(
+            userSessionSignature.ipAddress,
+            userSessionSignature.userAgent,
+          ),
         },
         txnManager,
       );
@@ -230,6 +290,10 @@ export class AuthenticationService {
       await this.validateSignIn(record);
 
     const { refreshToken, refreshTokenHash } = this.createRefreshToken();
+    const newDevice = await this.isNewDevice(
+      userId,
+      userSessionSignature.deviceId,
+    );
 
     const session = await this.authSessionService.create(
       {
@@ -241,9 +305,15 @@ export class AuthenticationService {
         deviceId: userSessionSignature.deviceId,
         ipAddress: userSessionSignature.ipAddress,
         userAgent: userSessionSignature.userAgent,
+        sessionInfo: await getSessionInfo(
+          userSessionSignature.ipAddress,
+          userSessionSignature.userAgent,
+        ),
       },
       null,
     );
+
+    if (newDevice) await this.notifyNewSignIn(userId, session);
 
     const accessToken = await this.jwt.sign(
       {
@@ -270,34 +340,144 @@ export class AuthenticationService {
     };
   }
 
-  async signUp(record: SignUpDto): Promise<AuthChallengeDto> {
+  async signUp(
+    record: SignUpDto,
+    userSessionSignature: UserSessionSignatureDto,
+  ): Promise<AuthChallengeDto> {
     await this.validateSignUp(record);
 
-    return await this.otpService.createChallenge({
-      channel: record.email ? EOtpChannel.EMAIL : EOtpChannel.PHONE,
-      destination: record.email ?? record.phone ?? '',
+    const { ipAddress, userAgent } = userSessionSignature;
+    const { location, device } = await getSessionInfo(ipAddress, userAgent);
+
+    const challengeId = randomUUID();
+
+    const now = new Date();
+    const expiresAt = new Date(now.getTime() + 1000 * 60 * 5);
+
+    const challenge = await this.otpService.createChallenge({
+      challengeId,
+      expiresAt: expiresAt.toISOString(),
+      destination: (record.email || record.phone)!,
       context: {
-        type: 'sign-up',
         email: record.email,
         phone: record.phone,
+        type: 'sign-up',
         firstName: record.firstName,
         lastName: record.lastName ?? '',
       },
+      channel: record.email ? EOtpChannel.EMAIL : EOtpChannel.WHATSAPP,
     });
-  }
 
-  async signIn(record: SignInDto): Promise<AuthChallengeDto> {
-    await this.validateSignIn(record);
-
-    return await this.otpService.createChallenge({
-      channel: record.email ? EOtpChannel.EMAIL : EOtpChannel.PHONE,
-      destination: record.email ?? record.phone ?? '',
-      context: {
-        type: 'sign-in',
-        email: record.email,
-        phone: record.phone,
+    await this.queueService.notify(QUEUES.SECURITY.name, {
+      id: randomUUID(),
+      body: {
+        category: 'security',
+        event: {
+          name: 'verify:auth',
+          payload: {
+            type: 'sign-up',
+            challengeId: challengeId,
+            expiresAt: expiresAt.toISOString(),
+            otp: challenge.otp,
+            firstName: record.firstName,
+            lastName: record.lastName ?? '',
+            channelConfig: record.email
+              ? {
+                  channel: 'email',
+                  email: record.email,
+                }
+              : {
+                  channel: 'whatsapp',
+                  phone: record.phone!,
+                },
+            requestedAt: now.toISOString(),
+            location,
+            device,
+          },
+        },
       },
     });
+
+    return {
+      challengeId,
+      expiresAt,
+      expiresIn: challenge.expiresIn,
+      resendAfter: challenge.resendAfter,
+    };
+  }
+
+  async signIn(
+    record: SignInDto,
+    userSessionSignature: UserSessionSignatureDto,
+  ): Promise<AuthChallengeDto> {
+    await this.validateSignIn(record);
+
+    const { ipAddress, userAgent } = userSessionSignature;
+    const { location, device } = await getSessionInfo(ipAddress, userAgent);
+
+    const challengeId = randomUUID();
+
+    const now = new Date();
+    const expiresAt = new Date(now.getTime() + 1000 * 5 * 60);
+
+    const user = await this.userService.findByEmailOrPhone(
+      record.email,
+      record.phone,
+    );
+    if (!user) {
+      throw new BadRequestException('Invalid email or phone');
+    }
+
+    const challenge = await this.otpService.createChallenge({
+      challengeId,
+      expiresAt: expiresAt.toISOString(),
+      destination: (record.email || record.phone)!,
+      context: {
+        email: record.email,
+        phone: record.phone,
+        type: 'sign-in',
+        firstName: user.firstName,
+        lastName: user.lastName,
+      },
+      channel: record.email ? EOtpChannel.EMAIL : EOtpChannel.WHATSAPP,
+    });
+
+    await this.queueService.notify(QUEUES.SECURITY.name, {
+      id: randomUUID(),
+      body: {
+        category: 'security',
+        event: {
+          name: 'verify:auth',
+          payload: {
+            type: 'sign-in',
+            challengeId: challengeId,
+            expiresAt: expiresAt.toISOString(),
+            otp: challenge.otp,
+            firstName: user.firstName,
+            lastName: user.lastName,
+            channelConfig: record.email
+              ? {
+                  channel: 'email',
+                  email: record.email,
+                }
+              : {
+                  channel: 'whatsapp',
+                  phone: record.phone!,
+                },
+            requestedAt: now.toISOString(),
+            location,
+            device,
+          },
+        },
+      },
+    });
+
+    return {
+      challengeId,
+      expiresAt,
+      expiresIn: challenge.expiresIn,
+      resendAfter: challenge.resendAfter,
+    };
   }
 
   async verifyOtpAndCompleteAuth(
@@ -392,6 +572,11 @@ export class AuthenticationService {
   ) {
     let accessToken: string;
 
+    const newDevice = await this.isNewDevice(
+      user.id,
+      userSessionSignature.deviceId,
+    );
+
     const { session } = await this.txn.run(async (txnManager) => {
       await this.authIdentityService.create(
         {
@@ -414,12 +599,18 @@ export class AuthenticationService {
           deviceId: userSessionSignature.deviceId,
           ipAddress: userSessionSignature.ipAddress,
           userAgent: userSessionSignature.userAgent,
+          sessionInfo: await getSessionInfo(
+            userSessionSignature.ipAddress,
+            userSessionSignature.userAgent,
+          ),
         },
         txnManager,
       );
 
       return { session };
     });
+
+    if (newDevice) await this.notifyNewSignIn(user.id, session);
 
     accessToken = await this.jwt.sign(
       {
@@ -482,6 +673,11 @@ export class AuthenticationService {
       // Accounts linked before photos were saved on linking get theirs now.
       await this.savePhotoIfMissing(user, photo, null);
 
+      const newDevice = await this.isNewDevice(
+        user.id,
+        userSessionSignature.deviceId,
+      );
+
       const session = await this.authSessionService.create(
         {
           expiresAt: new Date(Date.now() + REFRESH_TOKEN_VALIDITY),
@@ -492,9 +688,15 @@ export class AuthenticationService {
           deviceId: userSessionSignature.deviceId,
           ipAddress: userSessionSignature.ipAddress,
           userAgent: userSessionSignature.userAgent,
+          sessionInfo: await getSessionInfo(
+            userSessionSignature.ipAddress,
+            userSessionSignature.userAgent,
+          ),
         },
         null,
       );
+
+      if (newDevice) await this.notifyNewSignIn(user.id, session);
 
       const accessToken = await this.jwt.sign(
         {
@@ -551,6 +753,11 @@ export class AuthenticationService {
         txnManager,
       );
 
+      await this.notificationPreferenceService.createDefault(
+        user.id,
+        txnManager,
+      );
+
       await this.authIdentityService.create(
         {
           provider: EAuthIdentityProvider.GOOGLE,
@@ -579,6 +786,10 @@ export class AuthenticationService {
           deviceId: userSessionSignature.deviceId,
           ipAddress: userSessionSignature.ipAddress,
           userAgent: userSessionSignature.userAgent,
+          sessionInfo: await getSessionInfo(
+            userSessionSignature.ipAddress,
+            userSessionSignature.userAgent,
+          ),
         },
         txnManager,
       );

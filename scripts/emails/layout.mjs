@@ -60,14 +60,15 @@ export const badge = (text, tone = 'green') => {
   return `<span style="display:inline-block;padding:5px 8px;border-radius:4px;background:${bg};color:${fg};${border}font:600 12px/14px ${MONO};letter-spacing:0.04em;text-transform:uppercase;white-space:nowrap">${text}</span>`;
 };
 
-// Label / value rows, first row dashed. rows: [label, value, { mono }]
+// Label / value rows, first row dashed. rows: [label, value, { mono, keepCase }]
+// mono values are uppercased unless keepCase (case-sensitive ids like pay_… / rfnd_…).
 export const kv = (rows, labelWidth = 132) =>
   table(
     rows
       .map(([label, value, opts = {}], i) => {
         const top = i === 0 ? `2px dashed ${C.dash}` : `1px solid ${C.rule}`;
         const valueFont = opts.mono
-          ? `font:600 14px/1.4 ${MONO};letter-spacing:0.02em;text-transform:uppercase`
+          ? `font:600 14px/1.4 ${MONO};letter-spacing:0.02em${opts.keepCase ? '' : ';text-transform:uppercase'}`
           : `font:600 15px/1.4 ${SANS}`;
         return `<tr><td style="padding:10px 16px 10px 0;border-top:${top};vertical-align:top;width:${labelWidth}px;font:500 12px/1.65 ${MONO};letter-spacing:0.08em;text-transform:uppercase;color:${C.muted}">${label}</td><td style="padding:10px 0;border-top:${top};vertical-align:top;text-align:right;color:${C.ink};${valueFont}">${value}</td></tr>`;
       })
@@ -171,20 +172,21 @@ export const tripCard = (t, pad = '0 0 12px') =>
     pad,
   );
 
-// Dark "departure board" with up to 3 trips. trips: [{ name, line, badge, price, url }]
-export const board = ({ title, linkLabel, linkHref, headLeft, headRight, trips, foot }) => {
+// One trip on the dark departure board (two <tr>s). t: { name, line, badge, price, url }
+// Must match boardTripRow() in src/utilities/email-blocks.ts, which builds the real rows.
+export const boardRow = (t) =>
+  `<tr><td colspan="2" style="padding:12px 0 6px;border-top:1px solid ${C.darkRule};font:500 15px/1.35 ${MONO};color:${C.paper}">${t.url ? `<a href="${t.url}" style="color:${C.paper};text-decoration:none">${t.name}</a>` : t.name}</td></tr>` +
+  `<tr><td style="padding:0 0 12px;font:500 14px/24px ${MONO};color:${C.yellow}">${t.line}${t.badge ? `&#160;&#160;${t.badge}` : ''}</td><td style="padding:0 0 12px;text-align:right;font:500 15px/24px ${MONO};color:${C.yellow};white-space:nowrap">${t.price}</td></tr>`;
+
+// Dark "departure board". Pass trips: [{ name, line, badge, price, url }], or rowsHtml:
+// a string of boardRow()s (or {{{TRIP_n_HTML}}} slots filled at send time).
+export const board = ({ title, linkLabel, linkHref, headLeft, headRight, trips, rowsHtml, foot }) => {
   const head = table(
     `<tr><td style="vertical-align:middle"><h2 style="margin:0;font:800 22px/1.1 ${SANS};color:${C.paper}">${title}</h2></td><td style="vertical-align:middle;text-align:right"><a href="${linkHref}" style="font:600 13px/16px ${MONO};letter-spacing:0.06em;text-transform:uppercase;color:${C.yellow};text-decoration:underline">${linkLabel}</a></td></tr>`,
   );
   const rows =
     `<tr><td style="padding:16px 0 10px;font:500 12px/1 ${MONO};letter-spacing:0.08em;color:${C.dash}">${headLeft}</td><td style="padding:16px 0 10px;text-align:right;font:500 12px/1 ${MONO};letter-spacing:0.08em;color:${C.dash}">${headRight}</td></tr>` +
-    trips
-      .map(
-        (t) =>
-          `<tr><td colspan="2" style="padding:12px 0 6px;border-top:1px solid ${C.darkRule};font:500 15px/1.35 ${MONO};color:${C.paper}">${t.url ? `<a href="${t.url}" style="color:${C.paper};text-decoration:none">${t.name}</a>` : t.name}</td></tr>` +
-          `<tr><td style="padding:0 0 12px;font:500 14px/24px ${MONO};color:${C.yellow}">${t.line}${t.badge ? `&#160;&#160;${t.badge}` : ''}</td><td style="padding:0 0 12px;text-align:right;font:500 15px/24px ${MONO};color:${C.yellow};white-space:nowrap">${t.price}</td></tr>`,
-      )
-      .join('');
+    (rowsHtml ?? trips.map(boardRow).join(''));
   const footer = foot
     ? `<p style="margin:6px 0 0;padding-top:14px;border-top:1px solid ${C.darkRule};font:500 12px/1.4 ${MONO};letter-spacing:0.04em;color:${C.dash}">${foot}</p>`
     : '';
@@ -238,6 +240,8 @@ export const layout = ({ title, preheader, body, footer, brand }) => {
 body{margin:0;padding:0;-webkit-text-size-adjust:100%}
 table{border-collapse:collapse}
 a{color:${C.navy}}
+.g-foot a{color:${C.paper} !important}
+a[x-apple-data-detectors]{color:inherit !important;text-decoration:none !important;font:inherit !important}
 @media (max-width:620px){.g-wrap{width:100% !important}.g-pad{padding-left:20px !important;padding-right:20px !important}}
 </style>
 </head>
@@ -250,7 +254,7 @@ a{color:${C.navy}}
 <tr><td class="g-pad" style="padding:32px;font-family:${SANS};color:${C.ink}">
 ${table(body)}
 </td></tr>
-<tr><td class="g-pad" bgcolor="${C.dark}" style="padding:28px 32px 32px;background:${C.dark}">
+<tr><td class="g-pad g-foot" bgcolor="${C.dark}" style="padding:28px 32px 32px;background:${C.dark}">
 <p style="margin:0 0 14px;padding-bottom:14px;border-bottom:2px dashed ${C.darkDash}">${wordmark(brand.logoUrlDark, C.paper)}</p>
 ${footLines}
 <p style="margin:12px 0 0;font:600 13px/1.5 ${MONO};letter-spacing:0.04em">${links}</p>

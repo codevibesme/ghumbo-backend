@@ -22,6 +22,8 @@ export class CreateUserDto extends OmitType(UserDto, [
   'bookings',
   'reviews',
   'travelers',
+  'notificationPreference',
+  'notifications',
 ]) {}
 
 export class UpdateUserDto extends PartialType(

@@ -30,6 +30,9 @@ import { PaymentService } from '../../lib/payment/payment.service.js';
 import { BookingEntity } from '../../entities/bookings.entity.js';
 import { calculateRefundAmount } from '../../utilities/calculate-refund-amount.js';
 import { TripDepartureService } from '../trip_departures/trip_departures.service.js';
+import { QueueService } from '../../lib/queue/queue.service.js';
+import { QUEUES } from '../../lib/queue/queue.config.js';
+import { randomUUID } from 'crypto';
 
 @Injectable()
 export class BillingService {
@@ -43,6 +46,7 @@ export class BillingService {
     private readonly txn: TxnHelperService,
     private readonly paymentService: PaymentService,
     private readonly departureService: TripDepartureService,
+    private readonly queueService: QueueService,
   ) {}
 
   async createBooking(
@@ -144,15 +148,20 @@ export class BillingService {
 
       await this.bookingService.updatePaymentCheckoutId(booking.id, order.id);
 
-      // TODO: SEND BOOKING CREATED EVENT
-      /*
-      {
-        event: booking:created
-        payload: {
-          bookingId: string
-        }
-      }
-      */
+      await this.queueService.notify(QUEUES.TRANSACTIONS.name, {
+        id: randomUUID(),
+        body: {
+          category: 'transaction',
+          event: {
+            name: 'booking:created',
+            payload: {
+              bookingId: booking.id,
+            },
+          },
+        },
+        groupId: booking.id,
+        deduplicationId: `${booking.id}-created`,
+      });
 
       return {
         bookingId: booking.id,
@@ -227,15 +236,20 @@ export class BillingService {
       await departureRepo.save(departure);
     });
 
-    // TODO: SEND BOOKING EXPIRED EVENT
-    /*
-    {
-      event: booking:expired
-      payload: {
-        bookingId
-      }
-    }
-    */
+    await this.queueService.notify(QUEUES.TRANSACTIONS.name, {
+      id: randomUUID(),
+      body: {
+        category: 'transaction',
+        event: {
+          name: 'booking:expired',
+          payload: {
+            bookingId,
+          },
+        },
+      },
+      groupId: bookingId,
+      deduplicationId: `${bookingId}-expired`,
+    });
   }
 
   async reconcileLatePayment(
@@ -285,16 +299,6 @@ export class BillingService {
         await manager.save(departure);
         await manager.save(booking);
 
-        // TODO: SEND BOOKING CONFIRMED EVENT
-        /*
-        {
-          event: booking:confirmed
-          payload: {
-            bookingId
-          }
-        }
-        */
-
         return booking;
       }
 
@@ -307,6 +311,25 @@ export class BillingService {
       return booking;
     });
 
+    if (booking && booking.status === EBookingStatus.CONFIRMED) {
+      await this.queueService.notify(QUEUES.TRANSACTIONS.name, {
+        id: randomUUID(),
+        body: {
+          category: 'transaction',
+          event: {
+            name: 'booking:confirmed',
+            payload: {
+              bookingId: booking.id,
+            },
+          },
+        },
+        groupId: booking.id,
+        deduplicationId: `${booking.id}-confirmed`,
+      });
+
+      return;
+    }
+
     if (booking && booking.refundAmount && booking.paymentReferenceId) {
       const refundRes = await this.paymentService.refundBooking(
         booking.id,
@@ -316,15 +339,20 @@ export class BillingService {
 
       await this.bookingService.setPaymentRefundId(booking.id, refundRes.id);
 
-      // TODO: SEND BOOKING REFUND INITIATED
-      /*
-      {
-        event: booking:refund:initiated
-        payload: {
-          bookingId
-        }
-      }
-      */
+      await this.queueService.notify(QUEUES.TRANSACTIONS.name, {
+        id: randomUUID(),
+        body: {
+          category: 'transaction',
+          event: {
+            name: 'booking:refund:initiated',
+            payload: {
+              paymentId: booking.paymentReferenceId,
+            },
+          },
+        },
+        groupId: booking.paymentReferenceId,
+        deduplicationId: `${booking.paymentReferenceId}-refund-initiated`,
+      });
     }
   }
 
@@ -333,27 +361,32 @@ export class BillingService {
     paymentId: string,
     paymentMethod: string,
   ): Promise<void> {
+    const booking = await this.bookingService.getByPaymentCheckoutId(orderId);
+    if (!booking) return;
+
     const res = await this.bookingService.updateBookingConfirmed(
       orderId,
       paymentId,
       paymentMethod,
     );
     if (res.affected === 1) {
-      // TODO: SEND BOOKING CONFIRMED EVENT
-      /*
-      {
-        event: booking:confirmed
-        payload: {
-          bookingId
-        }
-      }
-      */
+      await this.queueService.notify(QUEUES.TRANSACTIONS.name, {
+        id: randomUUID(),
+        body: {
+          category: 'transaction',
+          event: {
+            name: 'booking:confirmed',
+            payload: {
+              bookingId: booking.id,
+            },
+          },
+        },
+        groupId: booking.id,
+        deduplicationId: `${booking.id}-confirmed`,
+      });
 
       return;
     }
-
-    const booking = await this.bookingService.getByPaymentCheckoutId(orderId);
-    if (!booking) return;
 
     if (booking.status === EBookingStatus.EXPIRED) {
       return await this.reconcileLatePayment(
@@ -426,29 +459,52 @@ export class BillingService {
   ): Promise<void> {
     await this.bookingService.setRefundDetails(paymentId, refundId, status);
 
-    // TODO: SEND BOOKING REFUND PROCESSED/FAILED
-    /*
-    {
-      event: booking:refund:${status}
-      payload: {
-        bookingId
-      }
-    }
-    */
+    await this.queueService.notify(QUEUES.TRANSACTIONS.name, {
+      id: randomUUID(),
+      body: {
+        category: 'transaction',
+        event:
+          status === EBookingRefundStatus.PROCESSED
+            ? {
+                name: 'booking:refund:processed',
+                payload: {
+                  paymentId,
+                },
+              }
+            : {
+                name: 'booking:refund:failed',
+                payload: {
+                  paymentId,
+                },
+              },
+      },
+      groupId: paymentId,
+      deduplicationId: `${paymentId}-refund-${status}`,
+    });
   }
 
-  async notifyPaymentFailure(orderId: string): Promise<void> {
+  async notifyPaymentFailure(
+    orderId: string,
+    paymentId: string,
+  ): Promise<void> {
     const booking = await this.bookingService.getByPaymentCheckoutId(orderId);
     if (!booking) return;
-    // TODO: SEND BOOKING PAYMENT FAILED
-    /*
-    {
-      event: booking:payment:${status}
-      payload: {
-        bookingId
-      }
-    }
-    */
+
+    await this.queueService.notify(QUEUES.TRANSACTIONS.name, {
+      id: randomUUID(),
+      body: {
+        category: 'transaction',
+        event: {
+          name: 'booking:payment:failed',
+          payload: {
+            bookingId: booking.id,
+            paymentId,
+          },
+        },
+      },
+      groupId: booking.id,
+      deduplicationId: `${booking.id}-payment-failed-${paymentId}`,
+    });
   }
 
   async handleWebhookEvents(
@@ -479,6 +535,7 @@ export class BillingService {
       case 'payment.failed':
         return await this.notifyPaymentFailure(
           eventData.payload.payment.entity.order_id,
+          eventData.payload.payment.entity.id,
         );
       case 'refund.processed':
       case 'refund.failed':
@@ -568,15 +625,20 @@ export class BillingService {
       return booking;
     });
 
-    // TODO: SEND BOOKING CANCELLED
-    /*
-    {
-      event: booking:cancelled
-      payload: {
-        bookingId
-      }
-    }
-    */
+    await this.queueService.notify(QUEUES.TRANSACTIONS.name, {
+      id: randomUUID(),
+      body: {
+        category: 'transaction',
+        event: {
+          name: 'booking:cancelled',
+          payload: {
+            bookingId: booking.id,
+          },
+        },
+      },
+      groupId: booking.id,
+      deduplicationId: `${booking.id}-cancelled`,
+    });
 
     if (booking.refundStatus === null)
       return {
@@ -595,6 +657,21 @@ export class BillingService {
     );
 
     await this.bookingService.setPaymentRefundId(booking.id, refundRes.id);
+
+    await this.queueService.notify(QUEUES.TRANSACTIONS.name, {
+      id: randomUUID(),
+      body: {
+        category: 'transaction',
+        event: {
+          name: 'booking:refund:initiated',
+          payload: {
+            paymentId: booking.paymentReferenceId!,
+          },
+        },
+      },
+      groupId: booking.paymentReferenceId!,
+      deduplicationId: `${booking.paymentReferenceId!}-refund-initiated`,
+    });
 
     return {
       bookingId: booking.id,
@@ -643,7 +720,7 @@ export class BillingService {
   }
 
   async sweepStaleBookings(): Promise<void> {
-    let page = 1,
+    const page = 1,
       size = 100;
 
     const staleBookings = await this.bookingService.getStaleBookings({
@@ -662,4 +739,57 @@ export class BillingService {
         this.logger.error(`Expire failed for ${staleBookings[i]}`, r.reason);
     });
   }
+
+  async sweepOrphanRefunds(): Promise<void> {
+    const page = 1,
+      size = 100;
+
+    const orphanRefunds = await this.bookingService.getOrphanRefunds({
+      page,
+      size,
+    });
+
+    if (!orphanRefunds.length) return;
+
+    const res = await Promise.allSettled(
+      orphanRefunds.map(async (booking) => {
+        if (!booking.paymentReferenceId || !booking.refundAmount) return;
+
+        const refundRes = await this.paymentService.refundBooking(
+          booking.id,
+          booking.paymentReferenceId,
+          Math.round(Number(booking.refundAmount) * 100),
+        );
+        await this.bookingService.setPaymentRefundId(booking.id, refundRes.id);
+
+        await this.queueService.notify(QUEUES.TRANSACTIONS.name, {
+          id: randomUUID(),
+          body: {
+            category: 'transaction',
+            event: {
+              name: 'booking:refund:initiated',
+              payload: {
+                paymentId: booking.paymentReferenceId!,
+              },
+            },
+          },
+          groupId: booking.paymentReferenceId,
+          deduplicationId: `${booking.paymentReferenceId}-refund-initiated`,
+        });
+      }),
+    );
+
+    res.forEach((r, i) => {
+      if (r.status === 'rejected')
+        this.logger.error(
+          `Refund issue failed for ${orphanRefunds[i].id}`,
+          r.reason,
+        );
+    });
+  }
+
+  // async handleMessage(job: TBillingQueueJob): Promise<void> {
+  //   switch (job.eventType) {
+  //   }
+  // }
 }

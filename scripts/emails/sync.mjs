@@ -2,7 +2,12 @@
 //
 //   node scripts/emails/sync.mjs --check              validate only
 //   node scripts/emails/sync.mjs --preview <dir>      write HTML previews filled with sample data
-//   npm run emails:sync [-- --draft]                   create/update + publish on Resend
+//   npm run emails:sync [-- --draft]                   create/update + publish on Resend (prod aliases)
+//   npm run emails:sync:local [-- --draft]             same, as local-<alias> copies for ENV != production
+//
+// Local and prod share one Resend account. --local only ever writes aliases that start with
+// `local-`, so syncing while developing can't change what prod sends. EmailService picks the
+// local- copy whenever ENV isn't 'production'.
 //
 // The sync creates each template (or updates the one with the same alias) and publishes it,
 // unless --draft is passed. RESEND_API_KEY must have full access (sending-only keys can't manage templates).
@@ -19,6 +24,9 @@ import { templates } from './templates.mjs';
 
 const RESERVED = new Set(['FIRST_NAME', 'LAST_NAME', 'EMAIL', 'UNSUBSCRIBE_URL', 'contact', 'this']);
 const MAX_VARIABLES = 50;
+const LOCAL = process.argv.includes('--local');
+const aliasFor = (t) => (LOCAL ? `local-${t.alias}` : t.alias);
+const nameFor = (t) => (LOCAL ? `[LOCAL] ${t.name}` : t.name);
 
 const BRAND_ENV = {
   address: 'GHUMBO_ADDRESS',
@@ -87,8 +95,8 @@ function preview(dir) {
 }
 
 const toPayload = (t) => ({
-  name: t.name,
-  alias: t.alias,
+  name: nameFor(t),
+  alias: aliasFor(t),
   from: t.from,
   replyTo: t.replyTo,
   subject: t.subject,
@@ -128,21 +136,23 @@ async function sync({ draft }) {
 
   for (const t of templates) {
     const payload = toPayload(t);
-    let id = existing.get(t.alias);
+    if (LOCAL && !payload.alias.startsWith('local-')) throw new Error(`refusing to touch ${payload.alias} in --local mode`);
+    let id = existing.get(payload.alias);
     if (id) {
       const { error } = await resend.templates.update(id, payload);
-      if (error) throw new Error(`update ${t.alias}: ${error.message}`);
+      if (error) throw new Error(`update ${payload.alias}: ${error.message}`);
     } else {
       const { data, error } = await resend.templates.create(payload);
-      if (error) throw new Error(`create ${t.alias}: ${error.message}`);
+      if (error) throw new Error(`create ${payload.alias}: ${error.message}`);
       id = data.id;
     }
     if (!draft) {
       const { error } = await resend.templates.publish(id);
-      if (error) throw new Error(`publish ${t.alias}: ${error.message}`);
+      if (error) throw new Error(`publish ${payload.alias}: ${error.message}`);
     }
-    results.push({ alias: t.alias, id, action: existing.has(t.alias) ? 'updated' : 'created', status: draft ? 'draft' : 'published' });
-    console.log(`✓ ${t.alias} ${existing.has(t.alias) ? 'updated' : 'created'}${draft ? '' : ' + published'} (${id})`);
+    const action = existing.has(payload.alias) ? 'updated' : 'created';
+    results.push({ alias: payload.alias, id, action, status: draft ? 'draft' : 'published' });
+    console.log(`✓ ${payload.alias} ${action}${draft ? '' : ' + published'} (${id})`);
   }
   return results;
 }

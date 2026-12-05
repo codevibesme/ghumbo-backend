@@ -8,6 +8,7 @@ import { TravelerModule } from '../travelers/travelers.module.js';
 import { PaymentModule } from '../../lib/payment/payment.module.js';
 import { BillingService } from './billings.service.js';
 import { BillingController } from './billings.controller.js';
+import { QueueModule } from '../../lib/queue/queue.module.js';
 
 @Module({
   imports: [
@@ -19,6 +20,7 @@ import { BillingController } from './billings.controller.js';
     BookingModule,
     TripDepartureModule,
     BookingTravelerModule,
+    QueueModule,
   ],
   controllers: [BillingController],
   providers: [BillingService],
