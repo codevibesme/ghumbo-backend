@@ -6,6 +6,7 @@ import { TripDepartureDto } from './trip_departures.dto.js';
 import { ETripDepartureStatus } from '../../schemas/trip_departures.schema.js';
 import { ETripStatus } from '../../schemas/trips.schema.js';
 import { EDestinationStatus } from '../../schemas/destinations.schema.js';
+import { PaginationReqDto } from '../misc/dto.js';
 
 @Injectable()
 export class TripDepartureRepository {
@@ -31,7 +32,11 @@ export class TripDepartureRepository {
     return await this.repo.findOneBy({ id, status });
   }
 
-  async findUpcoming(): Promise<TripDepartureDto[]> {
+  async findUpcoming(
+    pageParams: PaginationReqDto,
+  ): Promise<TripDepartureDto[]> {
+    const { page = 1, size = 10 } = pageParams;
+
     return await this.repo
       .createQueryBuilder('departure')
       .innerJoin('departure.trip', 'trip')
@@ -64,7 +69,24 @@ export class TripDepartureRepository {
       })
       .orderBy('departure.startDate', 'ASC')
       .addOrderBy('trip.name', 'ASC')
-      .take(10)
+      .offset((page - 1) * size)
+      .take(size)
+      .getMany();
+  }
+
+  // Departures starting between two IST dates ('YYYY-MM-DD', inclusive), with
+  // their trip. Ignores trip/destination status: people booked on a trip that
+  // was later unpublished still travel.
+  async findStartingBetween(
+    from: string,
+    to: string,
+  ): Promise<TripDepartureDto[]> {
+    return await this.repo
+      .createQueryBuilder('departure')
+      .innerJoinAndSelect('departure.trip', 'trip')
+      .where('departure.status = :open', { open: ETripDepartureStatus.OPEN })
+      .andWhere('departure.startDate BETWEEN :from AND :to', { from, to })
+      .orderBy('departure.startDate', 'ASC')
       .getMany();
   }
 }

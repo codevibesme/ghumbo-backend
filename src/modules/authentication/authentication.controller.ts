@@ -31,6 +31,8 @@ import type { Request, Response } from 'express';
 import { UserSessionSignatureDto } from '../auth_sessions/auth_sessions.dto.js';
 import type { GoogleUserReq } from '../../interfaces/index.js';
 import {
+  oauthStateCookieOptions,
+  OAUTH_DEVICE_COOKIE,
   accessCookieOptions,
   refreshCookieOptions,
 } from './authentication.constant.js';
@@ -73,12 +75,18 @@ export class AuthenticationController {
   @ApiUnprocessableEntityResponse({ description: 'Unprocessable Entity' })
   @ApiBadRequestResponse({ description: 'Bad Request' })
   @ApiConflictResponse({ description: 'Account already exists' })
-  async signUp(@Res() res: Response, @Body() body: SignUpDto) {
+  async signUp(
+    @Req() req: Request,
+    @Res() res: Response,
+    @Body() body: SignUpDto,
+  ) {
     if (!(body.email || body.phone) || (body.email && body.phone)) {
       throw new UnprocessableEntityException('Provide either email or phone.');
     }
 
-    const data = await this.authService.signUp(body);
+    const userSessionSignature = this.getUserSessionSignature(req);
+
+    const data = await this.authService.signUp(body, userSessionSignature);
 
     return res.status(200).send(data);
   }
@@ -89,12 +97,18 @@ export class AuthenticationController {
   @ApiUnprocessableEntityResponse({ description: 'Unprocessable Entity' })
   @ApiBadRequestResponse({ description: 'Bad request' })
   @ApiNotFoundResponse({ description: 'Not found' })
-  async signIn(@Res() res: Response, @Body() body: SignInDto) {
+  async signIn(
+    @Req() req: Request,
+    @Res() res: Response,
+    @Body() body: SignInDto,
+  ) {
     if (!(body.email || body.phone) || (body.email && body.phone)) {
       throw new UnprocessableEntityException('Provide either email or phone.');
     }
 
-    const data = await this.authService.signIn(body);
+    const userSessionSignature = this.getUserSessionSignature(req);
+
+    const data = await this.authService.signIn(body, userSessionSignature);
 
     return res.status(200).send(data);
   }
@@ -136,6 +150,11 @@ export class AuthenticationController {
     const signInUrl = (error: string) =>
       `${process.env.CLIENT_URL}/sign-in?error=${error}`;
 
+    // A redirect can't carry x-device-id; the guard parked it in a cookie.
+    const parkedDevice: string | undefined = req.cookies?.[OAUTH_DEVICE_COOKIE];
+    res.clearCookie(OAUTH_DEVICE_COOKIE, oauthStateCookieOptions);
+    const signature = this.getUserSessionSignature(req);
+
     if (!req.user) {
       const cancelled = req.query.error === 'access_denied';
       return res.redirect(
@@ -144,10 +163,10 @@ export class AuthenticationController {
     }
 
     try {
-      const data = await this.authService.validateGoogleUser(
-        req.user,
-        this.getUserSessionSignature(req),
-      );
+      const data = await this.authService.validateGoogleUser(req.user, {
+        ...signature,
+        deviceId: signature.deviceId || parkedDevice || '',
+      });
 
       this.setAuthCookies(res, data.accessToken, data.refreshToken);
 

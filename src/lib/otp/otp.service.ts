@@ -4,24 +4,15 @@ import {
   HttpStatus,
   Injectable,
   UnauthorizedException,
-  UnprocessableEntityException,
 } from '@nestjs/common';
-import { createHmac, randomInt, randomUUID, timingSafeEqual } from 'crypto';
+import { createHmac, randomInt, timingSafeEqual } from 'crypto';
 import { CacheService } from '../cache/cache.service.js';
 import {
   Challenge,
-  EOtpChannel,
   TChallengeContext,
   TCreateChallenge,
   TCreateChallengeResponse,
 } from '../../schemas/otp.schema.js';
-import { EEMAIL_TEMPLATES } from '../../schemas/emails.schema.js';
-import {
-  formatDateTimeIST,
-  formatTimeIST,
-} from '../../utilities/date-format.js';
-import { QueueService } from '../queue/queue.service.js';
-import { QUEUES } from '../queue/queue.config.js';
 
 @Injectable()
 export class OtpService {
@@ -29,10 +20,7 @@ export class OtpService {
   private readonly OTP_RESEND_COOLDOWN = 60;
   private readonly MAX_REQ_PER_HOUR = 10;
 
-  constructor(
-    private readonly queueService: QueueService,
-    private readonly cacheService: CacheService,
-  ) {}
+  constructor(private readonly cacheService: CacheService) {}
 
   private getOtpKey(challengeId: string) {
     return `otp:${challengeId}`;
@@ -96,7 +84,7 @@ export class OtpService {
       );
     }
 
-    const challengeId = randomUUID();
+    const challengeId = opts.challengeId;
     const otp = this.generateOtp();
     const otpHash = this.hashOtp(challengeId, otp);
     const challengeKey = this.getOtpKey(challengeId);
@@ -114,17 +102,9 @@ export class OtpService {
       this.OTP_TTL,
     );
 
-    try {
-      await this.deliverOtp(opts.channel, opts.destination, challengeId, otp);
-    } catch (err: any) {
-      await this.resetChallengeCache(opts.destination, challengeId);
-      throw new BadRequestException(
-        `Failed to deliver OTP, please try again. ${err.message}`,
-      );
-    }
-
     return {
-      challengeId,
+      otp,
+      expiresAt: opts.expiresAt,
       expiresIn: this.OTP_TTL,
       resendAfter: this.OTP_RESEND_COOLDOWN,
     };
@@ -164,51 +144,5 @@ export class OtpService {
     }
 
     throw new UnauthorizedException('OTP mismatch');
-  }
-
-  private async deliverOtp(
-    channel: EOtpChannel,
-    destination: string,
-    challengeId: string,
-    otp: string,
-  ) {
-    const now = new Date();
-    const expiresAt = new Date(now.getTime() + this.OTP_TTL * 1000);
-    const idempotencyKey = this.getOtpKey(challengeId);
-
-    if (channel === EOtpChannel.EMAIL) {
-      await this.queueService.notify(QUEUES.NOTIFICATION.name, {
-        id: randomUUID(),
-        body: {
-          type: 'NOTIFICATION',
-          eventType: 'auth-challenge',
-          idempotencyKey,
-          data: {
-            channel: 'email',
-            destination,
-            idempotencyKey,
-            payload: {
-              to: destination,
-              template: {
-                id: EEMAIL_TEMPLATES.AUTH_SIGN_IN_CODE,
-                variables: {
-                  ACCOUNT_EMAIL: destination,
-                  CODE: otp,
-                  EXPIRES_AT: formatTimeIST(expiresAt),
-                  REQUESTED_AT: formatDateTimeIST(now),
-                },
-              },
-              idempotencyKey,
-            },
-          },
-        },
-      });
-    } else if (channel === EOtpChannel.PHONE) {
-      // send sms
-    } else {
-      throw new UnprocessableEntityException(
-        'Otp channel not supported. Should be either email or phone',
-      );
-    }
   }
 }

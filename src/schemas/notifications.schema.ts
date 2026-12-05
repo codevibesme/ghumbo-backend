@@ -1,16 +1,42 @@
 import z from 'zod';
-import { SendEmailTemplate } from './emails.schema.js';
 
-export const SendEmailNotification = z.object({
+export enum ENotificationCategory {
+  PROMOTION = 'promotion',
+  TRANSACTION = 'transaction',
+  SECURITY = 'security',
+  LIFECYCLE = 'lifecycle',
+}
+
+export enum ENotificationChannel {
+  EMAIL = 'email',
+  WHATSAPP = 'whatsapp',
+  IN_APP = 'in_app',
+}
+
+export const EmailChannelConfig = z.object({
   channel: z.literal('email'),
-  destination: z.string(),
-  userId: z.string().optional(),
-  payload: SendEmailTemplate,
-  idempotencyKey: z.string(),
+  email: z.string(),
 });
 
-export const SendNotification = z.discriminatedUnion('channel', [
-  SendEmailNotification,
+export const WhatsAppChannelConfig = z.object({
+  channel: z.literal('whatsapp'),
+  phone: z.string(),
+});
+
+export const InAppChannelConfig = z.object({
+  channel: z.literal('in_app'),
+  userId: z.ulid(),
+});
+
+export const NotificationChannelConfig = z.discriminatedUnion('channel', [
+  EmailChannelConfig,
+  WhatsAppChannelConfig,
+  InAppChannelConfig,
 ]);
 
-export type TSendNotification = z.infer<typeof SendNotification>;
+export type TNotificationChannelConfig = z.infer<
+  typeof NotificationChannelConfig
+>;
+export type TEmailChannelConfig = z.infer<typeof EmailChannelConfig>;
+export type TWhatsAppChannelConfig = z.infer<typeof WhatsAppChannelConfig>;
+export type TInAppChannelConfig = z.infer<typeof InAppChannelConfig>;
