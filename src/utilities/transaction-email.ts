@@ -5,6 +5,13 @@ import {
 import { TTransactionNotificationData } from '../schemas/notification_data.schema.js';
 import { TTripHub } from '../schemas/trips.schema.js';
 import { formatTimeIST } from './date-format.js';
+import { REFUND_TIERS } from './calculate-refund-amount.js';
+import {
+  checklistVariables,
+  EMAIL_ROW_SLOTS,
+  itineraryVariables,
+  packingVariables,
+} from './email-blocks.js';
 
 // Formats a transaction notification's stored booking facts into the variables
 // of its Resend template (scripts/emails/templates.mjs). Pure, so retries rebuild
@@ -61,18 +68,6 @@ const dateRange = (start: string, end: string) =>
 const addDays = (value: string | Date, days: number) =>
   new Date(toDate(value).getTime() + days * DAY_MS);
 
-// Banks take 5–7 working days; promise the far end.
-export const addWorkingDays = (value: string | Date, days: number) => {
-  const date = new Date(toDate(value));
-  let left = days;
-  while (left > 0) {
-    date.setTime(date.getTime() + DAY_MS);
-    const weekday = dateParts(date).weekday;
-    if (weekday !== 'Sat' && weekday !== 'Sun') left--;
-  }
-  return date;
-};
-
 /** ₹18,998 (paise only when there are some) */
 export const money = (amount: string | number, currency: string) => {
   const value = Number(amount);
@@ -101,6 +96,18 @@ export const paymentMethod = (method: string | null) =>
 const pickupHubs = (data: TTransactionNotificationData): TTripHub[] =>
   data.sourceHubs.length ? data.sourceHubs : [data.destinationHub];
 
+/** "NJP or IXB" */
+const fromPoint = (data: TTransactionNotificationData) =>
+  pickupHubs(data)
+    .map((h) => h.code)
+    .join(' or ');
+
+/** "New Jalpaiguri Junction or Bagdogra Airport" */
+const meetAt = (data: TTransactionNotificationData) =>
+  pickupHubs(data)
+    .map((h) => h.name)
+    .join(' or ');
+
 const durationPax = (data: TTransactionNotificationData) => {
   const days =
     Math.round(
@@ -117,25 +124,12 @@ const bookingUrl = (data: TTransactionNotificationData) =>
 const tripPageUrl = (data: TTransactionNotificationData) =>
   `${clientUrl()}/trips/${encodeURIComponent(data.tripSlug)}`;
 
-// Same tiers as utilities/calculate-refund-amount.ts.
-const REFUND_TIERS = [
-  { minDays: 30, percent: 90, label: '30+ days out' },
-  { minDays: 15, percent: 50, label: '15–29 days out' },
-  { minDays: 7, percent: 25, label: '7–14 days out' },
-  { minDays: 0, percent: 0, label: 'under 7 days' },
-];
+/** Share of the amount paid, as stored on the booking: 90 for ₹21,057 of ₹23,397. */
+export const percentOf = (part: string | number, whole: string | number) =>
+  Math.round((Number(part) / Number(whole)) * 100);
 
 export const daysBefore = (start: string, at: string | Date) =>
   (toDate(start).getTime() - toDate(at).getTime()) / DAY_MS;
-
-export const tierFor = (days: number) =>
-  days < 7
-    ? REFUND_TIERS[3]
-    : days <= 14
-      ? REFUND_TIERS[2]
-      : days <= 29
-        ? REFUND_TIERS[1]
-        : REFUND_TIERS[0];
 
 /** "90% back until Wed 17 Feb, 50% until Thu 4 Mar, 25% until Fri 12 Mar" (only tiers still ahead) */
 const cancelPolicy = (start: string, from: string | Date) => {
@@ -149,6 +143,27 @@ const cancelPolicy = (start: string, from: string | Date) => {
   return parts.length
     ? parts.join(', ')
     : 'no refund within 7 days of departure';
+};
+
+/** Whole IST calendar days from one moment to a 'YYYY-MM-DD' departure. */
+const calendarDaysUntil = (start: string, from: string | Date) => {
+  const ist = (d: Date) =>
+    new Intl.DateTimeFormat('en-CA', { timeZone: TIME_ZONE }).format(d);
+  return Math.round(
+    (Date.parse(start) - Date.parse(ist(toDate(from)))) / DAY_MS,
+  );
+};
+
+// The trip pack goes out 7 days before departure (transaction worker cron);
+// inside that, it follows at the next hourly run; the day before, only
+// see-you-tomorrow goes.
+const tripPackNote = (start: string, paidAt: string) => {
+  const daysLeft = calendarDaysUntil(start, paidAt);
+  if (daysLeft > 7)
+    return `Your trip pack, with where to meet and a packing list, arrives on ${shortDate(addDays(start, -7))}.`;
+  if (daysLeft >= 2)
+    return 'Your trip pack, with where to meet and a packing list, follows shortly.';
+  return 'Where to meet is above. See you there.';
 };
 
 const daysText = (days: number) =>
@@ -182,19 +197,15 @@ export const buildTransactionEmailTemplate = (
           DEPARTURE_DATE: shortDate(data.startDate),
           BOOKING_REF: data.bookingCode,
           SEATS_TEXT: plural(data.travelerCount, 'seat'),
-          FROM_POINT: pickupHubs(data)
-            .map((h) => h.code)
-            .join(' or '),
+          FROM_POINT: fromPoint(data),
           DURATION_PAX: durationPax(data),
           DEPARTURE_DATES: dateRange(data.startDate, data.endDate),
-          MEET_AT: pickupHubs(data)
-            .map((h) => h.name)
-            .join(' or '),
+          MEET_AT: meetAt(data),
           AMOUNT_PAID: money(data.amount, data.currency),
           PAYMENT_METHOD: method,
           PAID_DATE: dayMonth(data.paidAt),
           TRIP_URL: bookingUrl(data),
-          TRIP_PACK_DATE: shortDate(addDays(data.startDate, -7)),
+          TRIP_PACK_NOTE: tripPackNote(data.startDate, data.paidAt),
         },
       };
 
@@ -236,7 +247,6 @@ export const buildTransactionEmailTemplate = (
 
     case 'transaction:booking-cancelled': {
       const days = daysBefore(data.startDate, data.cancelledAt);
-      const tier = tierFor(days);
       const refund = Number(data.refundAmount);
       const common = {
         USER_NAME: data.firstName,
@@ -246,7 +256,8 @@ export const buildTransactionEmailTemplate = (
         DAYS_BEFORE: daysText(days),
         CANCELLED_AT: longDateTime(data.cancelledAt),
         AMOUNT_PAID: money(data.amount, data.currency),
-        CHARGE_LABEL: `Cancellation charge · ${100 - tier.percent}% (${tier.label})`,
+        // From the amounts on the booking, not recomputed from dates.
+        CHARGE_LABEL: `Cancellation charge · ${percentOf(data.cancellationFee, data.amount)}%`,
         CHARGE_AMOUNT: `−${money(data.cancellationFee, data.currency)}`,
         TRIP_PAGE_URL: tripPageUrl(data),
       };
@@ -261,10 +272,9 @@ export const buildTransactionEmailTemplate = (
         id: EEMAIL_TEMPLATES.BILLING_BOOKING_CANCELLED,
         variables: {
           ...common,
-          REFUND_PERCENT: `${tier.percent}%`,
+          REFUND_PERCENT: `${percentOf(refund, data.amount)}%`,
           REFUND_AMOUNT: money(refund, data.currency),
           PAYMENT_METHOD: method,
-          LANDS_BY: longDate(addWorkingDays(data.cancelledAt, 7)),
         },
       };
     }
@@ -281,7 +291,6 @@ export const buildTransactionEmailTemplate = (
           TRIP_NAME: data.tripName,
           PAID_AT: longDateTime(data.paidAt),
           PAYMENT_METHOD: method,
-          LANDS_BY: longDate(addWorkingDays(data.paidAt, 7)),
           TRIP_PAGE_URL: tripPageUrl(data),
         },
       };
@@ -295,8 +304,54 @@ export const buildTransactionEmailTemplate = (
           BOOKING_REF: data.bookingCode,
           REFUNDED_AT: longDateTime(data.refundedAt),
           PAYMENT_METHOD: method,
-          CHASE_AFTER: shortDate(addWorkingDays(data.refundedAt, 7)),
           BOOKING_URL: bookingUrl(data),
+        },
+      };
+
+    case 'transaction:trip-pack':
+      return {
+        id: EEMAIL_TEMPLATES.TRIP_PACK,
+        variables: {
+          USER_NAME: data.firstName,
+          TRIP_SHORT: tripShort,
+          DAYS_TO_GO: plural(data.daysToGo, 'day'),
+          DEPARTURE_DATE: shortDate(data.startDate),
+          HERO_IMAGE_URL: data.heroImageUrl,
+          HERO_IMAGE_ALT: data.heroImageAlt,
+          FROM_POINT: fromPoint(data),
+          MEET_AT: meetAt(data),
+          COORDINATOR_NAME: data.coordinatorName,
+          COORDINATOR_PHONE: data.coordinatorPhone,
+          ...itineraryVariables(
+            data.days.slice(0, EMAIL_ROW_SLOTS.DAY).map((d) => ({
+              day: String(d.day).padStart(2, '0'),
+              date: shortDate(addDays(data.startDate, d.day - 1)).toUpperCase(),
+              text: d.title,
+            })),
+          ),
+          HEADS_UP_TITLE: data.headsUp.title,
+          HEADS_UP_BODY: data.headsUp.body,
+          ...packingVariables(data.checklist.slice(0, EMAIL_ROW_SLOTS.PACK)),
+          TRIP_URL: bookingUrl(data),
+        },
+      };
+
+    case 'transaction:departure-tomorrow':
+      return {
+        id: EEMAIL_TEMPLATES.TRIP_DEPARTURE_TOMORROW,
+        variables: {
+          USER_NAME: data.firstName,
+          DEPARTURE_DATE: shortDate(data.startDate).toUpperCase(),
+          TRIP_SHORT: tripShort,
+          BOOKING_REF: data.bookingCode,
+          FROM_POINT: fromPoint(data),
+          MEET_AT: meetAt(data),
+          COORDINATOR_NAME: data.coordinatorName,
+          COORDINATOR_PHONE: data.coordinatorPhone,
+          HEADS_UP_TITLE: data.headsUp.title,
+          HEADS_UP_BODY: data.headsUp.body,
+          ...checklistVariables(data.checklist.slice(0, EMAIL_ROW_SLOTS.CHECK)),
+          TRIP_URL: bookingUrl(data),
         },
       };
 

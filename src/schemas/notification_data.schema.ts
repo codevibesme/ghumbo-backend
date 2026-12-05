@@ -91,6 +91,31 @@ export const RefundFailedData = TransactionBookingData.extend({
   triedAt: z.string(),
 });
 
+// Trip pack (7 days out) and see-you-tomorrow (1 day out). Where to meet comes
+// from the booking's hubs. The coordinator and the trip's packing facts are copied in when the notification is created,
+// so a retry sends the same email even if the trip is edited in between.
+const ChecklistItem = z.object({ title: z.string(), body: z.string() });
+
+const TripBriefingData = TransactionBookingData.extend({
+  coordinatorName: z.string(),
+  coordinatorPhone: z.string(),
+  headsUp: ChecklistItem,
+  checklist: z.array(ChecklistItem),
+});
+
+export const TripPackData = TripBriefingData.extend({
+  category: z.literal('transaction:trip-pack'),
+  /** Whole days from the send date to departure (IST), 2–7. */
+  daysToGo: z.number().int(),
+  heroImageUrl: z.string(),
+  heroImageAlt: z.string(),
+  days: z.array(z.object({ day: z.number(), title: z.string() })),
+});
+
+export const TripDepartureTomorrowData = TripBriefingData.extend({
+  category: z.literal('transaction:departure-tomorrow'),
+});
+
 export const NewSignInData = z.object({
   category: z.literal('security:new-sign-in'),
   firstName: z.string(),
@@ -109,6 +134,8 @@ export const NotificationData = z.discriminatedUnion('category', [
   RefundLatePaymentData,
   RefundSentData,
   RefundFailedData,
+  TripPackData,
+  TripDepartureTomorrowData,
 ]);
 
 export type TNotificationData = z.infer<typeof NotificationData>;

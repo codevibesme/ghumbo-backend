@@ -70,6 +70,24 @@ export class TripDepartureEntity {
   @Column({ name: 'amount', type: 'numeric', precision: 12, scale: 2 })
   amount: string;
 
+  // Who meets the group. Unset until assigned; the trip emails show the
+  // support line instead.
+  @Column({
+    name: 'coordinator_name',
+    type: 'varchar',
+    length: 100,
+    nullable: true,
+  })
+  coordinatorName: string | null;
+
+  @Column({
+    name: 'coordinator_phone',
+    type: 'varchar',
+    length: 20,
+    nullable: true,
+  })
+  coordinatorPhone: string | null;
+
   @CreateDateColumn({ name: 'created_at', type: 'timestamptz' })
   createdAt: Date;
 

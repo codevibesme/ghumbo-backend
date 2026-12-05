@@ -15,6 +15,8 @@ import { TransactionWorker } from './transaction/transaction.worker.js';
 import { NotificationOutboxModule } from '../modules/notification_outboxes/notification_outboxes.module.js';
 import { NotificationWorker } from './notification/notification.worker.js';
 import { UserModule } from '../modules/users/users.module.js';
+import { TripDepartureModule } from '../modules/trip_departures/trip_departures.module.js';
+import { TripModule } from '../modules/trips/trips.module.js';
 
 @Module({
   imports: [
@@ -31,6 +33,8 @@ import { UserModule } from '../modules/users/users.module.js';
     NotificationModule,
     NotificationOutboxModule,
     BillingModule,
+    TripDepartureModule,
+    TripModule,
   ],
   providers: [
     QueueService,

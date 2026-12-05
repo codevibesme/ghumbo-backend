@@ -60,6 +60,10 @@ export class BookingService {
     return await this.repo.getByPaymentCheckoutId(paymentCheckoutId);
   }
 
+  async getByDepartureId(departureId: string): Promise<BookingDto[]> {
+    return await this.repo.getByDepartureId(departureId);
+  }
+
   async getByPaymentReferenceId(
     paymentReferenceId: string,
   ): Promise<BookingDto | null> {

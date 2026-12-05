@@ -151,8 +151,6 @@ export class NotificationService {
     record: CreateNotificationDto,
     transient: TNotificationTransient = {},
   ) {
-    // SQS redelivers after a crash; the outbox sweeper retries whatever this
-    // notification didn't finish, so a second create would only hit the unique key.
     if (record.idempotencyKey) {
       const existing = await this.repo.findExistingNotification(
         record.idempotencyKey,
@@ -301,8 +299,6 @@ export class NotificationService {
         'Max retry attempt reached for this notification',
       );
 
-    // Sign-in codes aren't stored and expire in 5 minutes: close the row (past the
-    // retry cap) instead of retrying. The user taps Resend for a new code.
     if (notification.data.category === 'security:verify-auth') {
       await this.outboxService.update(
         outbox.id,

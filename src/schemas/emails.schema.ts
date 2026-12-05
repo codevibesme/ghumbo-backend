@@ -91,7 +91,7 @@ export const TripSeatConfirmedEmailTemplate = z.object({
     PAYMENT_METHOD: text,
     PAID_DATE: text,
     TRIP_URL: url,
-    TRIP_PACK_DATE: text,
+    TRIP_PACK_NOTE: text,
   }),
 });
 
@@ -100,12 +100,12 @@ export const TripPackEmailTemplate = z.object({
   variables: z.strictObject({
     USER_NAME: optionalText,
     TRIP_SHORT: text,
+    DAYS_TO_GO: text,
     DEPARTURE_DATE: text,
     HERO_IMAGE_URL: url,
     HERO_IMAGE_ALT: text,
-    PICKUP_POINT: text,
-    PICKUP_TIME: text,
-    LEAVES_AT: text,
+    FROM_POINT: text,
+    MEET_AT: text,
     COORDINATOR_NAME: text,
     COORDINATOR_PHONE: text,
     DAY_1_HTML: rowSlot,
@@ -135,10 +135,10 @@ export const TripDepartureTomorrowEmailTemplate = z.object({
   variables: z.strictObject({
     USER_NAME: optionalText,
     DEPARTURE_DATE: text,
+    TRIP_SHORT: text,
     BOOKING_REF: text,
-    PICKUP_TIME: text,
-    LEAVES_AT: text,
-    PICKUP_POINT: text,
+    FROM_POINT: text,
+    MEET_AT: text,
     COORDINATOR_NAME: text,
     COORDINATOR_PHONE: text,
     HEADS_UP_TITLE: text,
@@ -246,7 +246,6 @@ export const BillingBookingCancelledEmailTemplate = z.object({
     REFUND_AMOUNT: text,
     CANCELLED_AT: text,
     PAYMENT_METHOD: text,
-    LANDS_BY: text,
     AMOUNT_PAID: text,
     CHARGE_LABEL: text,
     CHARGE_AMOUNT: text,
@@ -283,7 +282,6 @@ export const BillingRefundLatePaymentEmailTemplate = z.object({
     TRIP_NAME: text,
     PAID_AT: text,
     PAYMENT_METHOD: text,
-    LANDS_BY: text,
     TRIP_PAGE_URL: url,
   }),
 });
@@ -297,7 +295,6 @@ export const BillingRefundSentEmailTemplate = z.object({
     BOOKING_REF: text,
     REFUNDED_AT: text,
     PAYMENT_METHOD: text,
-    CHASE_AFTER: text,
     BOOKING_URL: url,
   }),
 });

@@ -1,14 +1,12 @@
 import type { TNotificationData } from '../schemas/notification_data.schema.js';
 import { formatTimeIST } from './date-format.js';
 import {
-  addWorkingDays,
-  daysBefore,
   money,
+  percentOf,
   plural,
   shortDate,
   supportEmail,
   supportPhone,
-  tierFor,
   toDate,
 } from './transaction-email.js';
 
@@ -79,7 +77,7 @@ export const buildInAppContent = (
         title: 'Payment didn’t go through',
         body: held
           ? `${when}. Your ${seats} ${d.travelerCount === 1 ? 'is' : 'are'} held till ${formatTimeIST(holdUntil)}, so try again.`
-          : `${when}. The hold ended at ${formatTimeIST(holdUntil)} and nothing was charged.`,
+          : `${when}. The hold ended at ${formatTimeIST(holdUntil)}.`,
         action: held ? { label: 'Retry payment', href } : null,
       };
     }
@@ -94,12 +92,11 @@ export const buildInAppContent = (
           title: 'Booking cancelled',
           body: `${trip}. Under 7 days to go, so no refund.`,
         };
-      const tier = tierFor(daysBefore(d.startDate, d.cancelledAt));
       return {
         ...base,
         kind: 'cancel',
         title: `Booking cancelled, ${money(refund, d.currency)} refund started`,
-        body: `${trip}. ${tier.percent}% back, lands by ${shortDate(addWorkingDays(d.cancelledAt, 7))}.`,
+        body: `${trip}. ${percentOf(refund, d.amount)}% back. Banks usually take 5–7 working days.`,
       };
     }
 
@@ -108,21 +105,16 @@ export const buildInAppContent = (
         ...base,
         kind: 'money',
         title: 'Seats had gone, full refund started',
-        body: `${when}. Your payment landed after the hold ended. ${money(d.refundAmount, d.currency)} is back by ${shortDate(addWorkingDays(d.paidAt, 7))}.`,
+        body: `${when}. Your payment landed after the hold ended. ${money(d.refundAmount, d.currency)} is on its way back.`,
       };
 
-    case 'transaction:refund-sent': {
-      const landsBy = addWorkingDays(d.refundedAt, 7);
+    case 'transaction:refund-sent':
       return {
         ...base,
         kind: 'money',
         title: `${money(d.refundAmount, d.currency)} refunded`,
-        body:
-          landsBy.getTime() > now.getTime()
-            ? `${d.tripName} · ${d.bookingCode}. Should reach your ${refundTo(d.paymentMethod)} by ${shortDate(landsBy)}.`
-            : `${d.tripName} · ${d.bookingCode}. Sent to your ${refundTo(d.paymentMethod)} on ${shortDate(d.refundedAt)}.`,
+        body: `${d.tripName} · ${d.bookingCode}. Sent to your ${refundTo(d.paymentMethod)} on ${shortDate(d.refundedAt)}.`,
       };
-    }
 
     case 'transaction:refund-failed':
       return {

@@ -31,6 +31,17 @@ import {
 import { UserDto } from '../../modules/users/users.dto.js';
 import { UserBookingDto } from '../../modules/bookings/bookings.dto.js';
 import { UserService } from '../../modules/users/users.service.js';
+import { TripDepartureService } from '../../modules/trip_departures/trip_departures.service.js';
+import { Cron } from '@nestjs/schedule';
+import { TripDepartureDto } from '../../modules/trip_departures/trip_departures.dto.js';
+import { EMediaType } from '../../schemas/misc.schema.js';
+import { supportPhone } from '../../utilities/transaction-email.js';
+
+const TIME_ZONE = 'Asia/Kolkata';
+const DAY_MS = 24 * 60 * 60 * 1000;
+/** Today's date in IST as 'YYYY-MM-DD' (en-CA formats that way). */
+const istDate = (date: Date) =>
+  new Intl.DateTimeFormat('en-CA', { timeZone: TIME_ZONE }).format(date);
 
 @Injectable()
 export class TransactionWorker {
@@ -39,6 +50,7 @@ export class TransactionWorker {
     private readonly bookingService: BookingService,
     private readonly notificationService: NotificationService,
     private readonly userService: UserService,
+    private readonly departureService: TripDepartureService,
   ) {}
 
   // Every handler re-reads the booking and only sends when its state still
@@ -53,7 +65,6 @@ export class TransactionWorker {
     return { user, details };
   }
 
-  // Booking facts every transaction notification stores (see notification_data.schema.ts).
   private bookingData(user: UserDto, details: UserBookingDto) {
     return {
       bookingId: details.id,
@@ -148,7 +159,6 @@ export class TransactionWorker {
     const { bookingId, paymentId } = event.payload;
     const booking = await this.bookingService.getByIdOrThrow(bookingId);
 
-    // Only while the hold lasts: after it ends there's nothing left to retry.
     if (
       booking.status !== EBookingStatus.PENDING ||
       !booking.userId ||
@@ -163,7 +173,6 @@ export class TransactionWorker {
     await this.notificationService.sendNotification(user.id, {
       category: ENotificationCategory.TRANSACTION,
       channelConfig: this.channels(user),
-      // One email per failed attempt: each retry is a new Razorpay payment.
       idempotencyKey: `booking:${booking.id}:payment-failed:${paymentId}`,
       data: {
         ...this.bookingData(user, details),
@@ -178,7 +187,6 @@ export class TransactionWorker {
     const booking =
       await this.bookingService.getByPaymentReferenceIdOrThrow(paymentId);
 
-    // Only late payments get this email; a cancellation already sent its own.
     const isLatePayment =
       booking.status === EBookingStatus.EXPIRED &&
       !!booking.refundReason?.startsWith('LATE PAYMENT');
@@ -333,5 +341,116 @@ export class TransactionWorker {
   @SqsConsumerEventHandler(QUEUES.TRANSACTIONS.name, 'processing_error')
   onError(error: Error, message: Message) {
     this.logger.error(`Failed ${message.MessageId}: ${error.message}`);
+  }
+
+  // Builds the facts both pre-trip emails need from the trip as it stands now.
+  // null = the trip is missing something the email can't go out without.
+  private tripBriefing(departure: TripDepartureDto) {
+    const trip = departure.trip;
+    const days = [...trip.itinerary.days].sort((a, b) => a.day - b.day);
+    const headsUp = trip.callouts[0];
+    const phone = departure.coordinatorPhone ?? supportPhone();
+    if (!headsUp || !phone) return null;
+
+    const hero = [...trip.assets]
+      .filter((a) => a.type === EMediaType.IMAGE)
+      .sort((a, b) => a.sort_order - b.sort_order)[0];
+
+    return {
+      facts: {
+        // Until a coordinator is assigned, the support line takes the calls.
+        coordinatorName: departure.coordinatorName ?? 'Ghumbo trip desk',
+        coordinatorPhone: phone,
+        headsUp: { title: headsUp.title, body: headsUp.description },
+        checklist: trip.whatToPack.map((p) => ({
+          title: p.title,
+          body: p.description,
+        })),
+      },
+      hero: hero
+        ? {
+            heroImageUrl: hero.url,
+            heroImageAlt: hero.description ?? hero.label ?? trip.name,
+          }
+        : null,
+      days: days.map((d) => ({ day: d.day, title: d.title })),
+    };
+  }
+
+  // Trip pack from 7 days out, see-you-tomorrow the day before. Runs hourly in
+  // daytime IST so nothing lands at 3am; the idempotency keys make every run
+  // after the first a no-op, and anyone who books inside the window still gets
+  // what's left (a booking made 3 days out gets the pack, then tomorrow).
+  @Cron('0 9-20 * * *', { timeZone: TIME_ZONE })
+  async tripUpdates() {
+    const today = istDate(new Date());
+    const departures = await this.departureService.findStartingBetween(
+      istDate(new Date(Date.now() + DAY_MS)),
+      istDate(new Date(Date.now() + 7 * DAY_MS)),
+    );
+
+    for (const departure of departures) {
+      const daysLeft = Math.round(
+        (Date.parse(departure.startDate) - Date.parse(today)) / DAY_MS,
+      );
+      const isTomorrow = daysLeft === 1;
+
+      // A departure holds 15–20 bookings at most.
+      const bookings = (
+        await this.bookingService.getByDepartureId(departure.id)
+      ).filter((b) => b.status === EBookingStatus.CONFIRMED && b.userId);
+      if (!bookings.length) continue;
+
+      const briefing = this.tripBriefing(departure);
+      // What this run sends, minus the per-booking facts.
+      const email = !briefing
+        ? null
+        : isTomorrow
+          ? {
+              key: 'departure-tomorrow',
+              data: {
+                ...briefing.facts,
+                category: 'transaction:departure-tomorrow' as const,
+              },
+            }
+          : briefing.hero
+            ? {
+                key: 'trip-pack',
+                data: {
+                  ...briefing.facts,
+                  ...briefing.hero,
+                  days: briefing.days,
+                  daysToGo: daysLeft,
+                  category: 'transaction:trip-pack' as const,
+                },
+              }
+            : null;
+      if (!email) {
+        this.logger.warn(
+          `Departure ${departure.id} (${departure.trip.slug}, ${departure.startDate}) has no callout, photo or support phone; ${isTomorrow ? 'see-you-tomorrow' : 'trip pack'} not sent`,
+        );
+        continue;
+      }
+
+      for (const booking of bookings) {
+        try {
+          const { user, details } = await this.loadContext(
+            booking.userId!,
+            booking.id,
+          );
+          await this.notificationService.sendNotification(user.id, {
+            category: ENotificationCategory.TRANSACTION,
+            channelConfig: this.channels(user, false),
+            idempotencyKey: `booking:${booking.id}:${email.key}`,
+            data: { ...this.bookingData(user, details), ...email.data },
+          });
+        } catch (err) {
+          // One bad booking shouldn't stop the rest; the next run retries it.
+          this.logger.error(
+            `Pre-trip email failed for booking ${booking.id}: ${(err as Error).message}`,
+          );
+        }
+      }
+    }
   }
 }

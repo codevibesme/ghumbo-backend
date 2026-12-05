@@ -175,6 +175,10 @@ export class BookingRepository {
     return await this.repo.findOneBy({ paymentCheckoutId });
   }
 
+  async getByDepartureId(departureId: string): Promise<BookingDto[]> {
+    return await this.repo.findBy({ departureId });
+  }
+
   async getByPaymentReferenceId(
     paymentReferenceId: string,
   ): Promise<BookingDto | null> {

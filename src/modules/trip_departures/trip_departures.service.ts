@@ -2,6 +2,7 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { TripDepartureRepository } from './trip_departures.repository.js';
 import { TripDepartureDto } from './trip_departures.dto.js';
 import { ETripDepartureStatus } from '../../schemas/trip_departures.schema.js';
+import { PaginationReqDto } from '../misc/dto.js';
 
 @Injectable()
 export class TripDepartureService {
@@ -28,7 +29,13 @@ export class TripDepartureService {
     return data;
   }
 
-  async findUpcoming() {
-    return await this.repo.findUpcoming();
+  async findUpcoming(
+    pageParams: PaginationReqDto,
+  ): Promise<TripDepartureDto[]> {
+    return await this.repo.findUpcoming(pageParams);
+  }
+
+  async findStartingBetween(from: string, to: string) {
+    return await this.repo.findStartingBetween(from, to);
   }
 }

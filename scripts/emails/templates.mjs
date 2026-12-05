@@ -246,7 +246,7 @@ export const templates = [
       PAYMENT_METHOD: { sample: 'UPI' },
       PAID_DATE: { sample: '21 Nov' },
       TRIP_URL: { sample: 'https://ghumbo.com/my-trips/01JDX7Q4MXK2' },
-      TRIP_PACK_DATE: { sample: 'Sat 19 Dec' },
+      TRIP_PACK_NOTE: { sample: 'Your trip pack, with where to meet and a packing list, arrives on Sat 19 Dec.' },
     },
     footer: {
       reason: "You're getting this because your seat on a Ghumbo trip is confirmed.",
@@ -272,7 +272,7 @@ export const templates = [
         ['Receipt', 'Sent separately from billing@'],
       ])}</td></tr>` +
       button(v('TRIP_URL'), 'View my trip →') +
-      note(`Your trip pack, with pickup timings and a packing list, arrives on ${v('TRIP_PACK_DATE')}.`, '0'),
+      note(v('TRIP_PACK_NOTE'), '0'),
   },
 
   // 5 · Trip pack
@@ -280,17 +280,17 @@ export const templates = [
     alias: 'trip-pack',
     name: 'Trips · 5 Trip pack (7 days before)',
     from: SENDERS.trips,
-    subject: `Your ${v('TRIP_SHORT')} trip pack: 7 days to go`,
-    preheader: 'Pickup details, day by day and what to pack.',
+    subject: `Your ${v('TRIP_SHORT')} trip pack: ${v('DAYS_TO_GO')} to go`,
+    preheader: 'Where to meet, day by day and what to pack.',
     variables: {
       ...user,
       TRIP_SHORT: { sample: 'Darjeeling' },
+      DAYS_TO_GO: { sample: '7 days' },
       DEPARTURE_DATE: { sample: 'Sat 26 Dec' },
       HERO_IMAGE_URL: { sample: 'https://placehold.co/1072x480/1F3A5F/F2F4EC/png?text=Trip+hero+photo' },
       HERO_IMAGE_ALT: { sample: 'Kanchenjunga at sunrise from Tiger Hill' },
-      PICKUP_POINT: { sample: 'NJP station / Bagdogra airport' },
-      PICKUP_TIME: { sample: 'SAT 26 DEC · 11:00' },
-      LEAVES_AT: { sample: '11:30 sharp' },
+      FROM_POINT: { sample: 'NJP or IXB' },
+      MEET_AT: { sample: 'New Jalpaiguri Junction or Bagdogra Airport' },
       COORDINATOR_NAME: { sample: 'Pemba Sherpa' },
       COORDINATOR_PHONE: { sample: '+91 98000 00000' },
       ...rowVars('DAY', sampleRows.itinerary([
@@ -316,15 +316,14 @@ export const templates = [
       lines: ["Trip updates can't be turned off before your trip ends."],
     },
     body: () =>
-      kicker('Trip pack · 7 days to go') +
-      h1(`Seven sleeps to ${v('TRIP_SHORT')}`) +
-      p(`Everything for ${v('DEPARTURE_DATE')} in one place, ${v('USER_NAME')}. Screenshot the pickup bit.`) +
+      kicker(`Trip pack · ${v('DAYS_TO_GO')} to go`) +
+      h1(`${v('DAYS_TO_GO')} to ${v('TRIP_SHORT')}`) +
+      p(`Everything for ${v('DEPARTURE_DATE')} in one place, ${v('USER_NAME')}. Screenshot the meeting point.`) +
       photo(v('HERO_IMAGE_URL'), v('HERO_IMAGE_ALT'), v('HERO_IMAGE_ALT'), '0 0 32px') +
-      h2('Pickup') +
+      h2('Where to meet') +
       `<tr><td style="padding:0 0 32px">${kv([
-        ['Where', v('PICKUP_POINT')],
-        ['When', v('PICKUP_TIME'), { mono: true }],
-        ['Leaves', v('LEAVES_AT'), { mono: true }],
+        ['From', v('FROM_POINT'), { mono: true }],
+        ['Meet at', v('MEET_AT')],
         ['Coordinator', v('COORDINATOR_NAME')],
         ['Phone', `<a href="tel:${v('COORDINATOR_PHONE')}" style="color:${C.navy}">${v('COORDINATOR_PHONE')}</a>`, { mono: true }],
       ])}</td></tr>` +
@@ -342,15 +341,15 @@ export const templates = [
     alias: 'trip-departure-tomorrow',
     name: 'Trips · 6 See you tomorrow',
     from: SENDERS.trips,
-    subject: `See you tomorrow at ${v('PICKUP_TIME')}, ${v('USER_NAME')}`,
-    preheader: `Pickup at ${v('PICKUP_POINT')}. Everything for the morning on one screen.`,
+    subject: `Your ${v('TRIP_SHORT')} trip starts tomorrow, ${v('USER_NAME')}`,
+    preheader: `Meet at ${v('MEET_AT')}. Everything for tomorrow on one screen.`,
     variables: {
       ...user,
+      TRIP_SHORT: { sample: 'Darjeeling: Queen of the Hills' },
       DEPARTURE_DATE: { sample: 'SAT 26 DEC' },
       BOOKING_REF: { sample: 'GH-26DEC-4821' },
-      PICKUP_TIME: { sample: '11:00' },
-      LEAVES_AT: { sample: '11:30 sharp' },
-      PICKUP_POINT: { sample: 'NJP station / Bagdogra airport' },
+      FROM_POINT: { sample: 'NJP or IXB' },
+      MEET_AT: { sample: 'New Jalpaiguri Junction or Bagdogra Airport' },
       COORDINATOR_NAME: { sample: 'Pemba Sherpa' },
       COORDINATOR_PHONE: { sample: '+91 98000 00000' },
       HEADS_UP_TITLE: { sample: 'Set a 4 am alarm for Sunday' },
@@ -370,11 +369,11 @@ export const templates = [
     body: () =>
       kicker('Leaves tomorrow') +
       h1(`See you tomorrow, ${v('USER_NAME')}`) +
-      p('Bags packed? Here’s the morning on one screen.') +
+      p('Bags packed? Here’s tomorrow on one screen.') +
       `<tr><td style="padding:0 0 24px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;background:${C.dark};border-radius:6px"><tr><td bgcolor="${C.dark}" style="padding:24px;background:${C.dark};border-radius:6px">` +
       `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse"><tr><td style="font:500 12px/1.2 ${MONO};letter-spacing:0.08em;color:${C.dash}">TOMORROW · ${v('DEPARTURE_DATE')}</td><td style="text-align:right;font:500 12px/1.2 ${MONO};letter-spacing:0.08em;color:${C.dash}">${v('BOOKING_REF')}</td></tr></table>` +
-      `<p style="margin:16px 0 4px;font:500 12px/1.2 ${MONO};letter-spacing:0.08em;color:${C.dash}">PICKUP</p><p style="margin:0 0 16px;font:600 48px/1 ${MONO};color:${C.yellow}">${v('PICKUP_TIME')}</p>` +
-      `<p style="margin:0;padding-top:12px;border-top:1px solid ${C.darkRule};font:500 14px/1.6 ${MONO};letter-spacing:0.04em;text-transform:uppercase;color:${C.paper}">Leaves ${v('LEAVES_AT')}<br>Meet at ${v('PICKUP_POINT')}</p>` +
+      `<p style="margin:16px 0 4px;font:500 12px/1.2 ${MONO};letter-spacing:0.08em;color:${C.dash}">FROM</p><p style="margin:0 0 16px;font:600 40px/1.1 ${MONO};color:${C.yellow}">${v('FROM_POINT')}</p>` +
+      `<p style="margin:0;padding-top:12px;border-top:1px solid ${C.darkRule};font:500 14px/1.6 ${MONO};letter-spacing:0.04em;text-transform:uppercase;color:${C.paper}">Meet at ${v('MEET_AT')}</p>` +
       `</td></tr></table></td></tr>` +
       callout(
         `Your coordinator: ${v('COORDINATOR_NAME')}`,
@@ -590,7 +589,7 @@ export const templates = [
     name: 'Billing · Booking cancelled',
     from: SENDERS.billing,
     subject: `Cancelled. ${v('REFUND_AMOUNT')} is on its way back`,
-    preheader: `Your ${v('TRIP_SHORT')} booking ${v('BOOKING_REF')} is cancelled. The refund lands in 5–7 working days.`,
+    preheader: `Your ${v('TRIP_SHORT')} booking ${v('BOOKING_REF')} is cancelled. Banks usually take 5–7 working days to show a refund.`,
     variables: {
       ...user,
       TRIP_SHORT: { sample: 'Darjeeling' },
@@ -601,9 +600,8 @@ export const templates = [
       REFUND_AMOUNT: { sample: '₹21,057' },
       CANCELLED_AT: { sample: 'Mon 30 Nov 2026 · 09:10 IST' },
       PAYMENT_METHOD: { sample: 'UPI' },
-      LANDS_BY: { sample: 'Mon 7 Dec 2026' },
       AMOUNT_PAID: { sample: '₹23,397' },
-      CHARGE_LABEL: { sample: 'Cancellation charge · 10% (30+ days out)' },
+      CHARGE_LABEL: { sample: 'Cancellation charge · 10%' },
       CHARGE_AMOUNT: { sample: '−₹2,340' },
       TRIP_PAGE_URL: { sample: 'https://ghumbo.com/trips/darjeeling-queen-of-the-hills' },
     },
@@ -623,7 +621,6 @@ export const templates = [
             ['Trip', v('TRIP_NAME')],
             ['Cancelled on', v('CANCELLED_AT'), { mono: true }],
             ['Refund to', v('PAYMENT_METHOD')],
-            ['Lands by', v('LANDS_BY'), { mono: true }],
           ]),
       ) +
       h2('How we worked it out') +
@@ -634,7 +631,7 @@ export const templates = [
       ]) +
       cancellationPolicy() +
       button(v('TRIP_PAGE_URL'), 'Find another date →') +
-      note(`Not in your account by ${v('LANDS_BY')}? Reply with ${v('BOOKING_REF')} and we’ll chase it.`, '0'),
+      note(`Banks usually take 5–7 working days to show a refund. Not there after that? Reply with ${v('BOOKING_REF')} and we’ll chase it.`, '0'),
   },
 
   // booking:cancelled with no refund (under 7 days before departure) (billing@).
@@ -652,7 +649,7 @@ export const templates = [
       DAYS_BEFORE: { sample: '4 days' },
       CANCELLED_AT: { sample: 'Tue 22 Dec 2026 · 09:10 IST' },
       AMOUNT_PAID: { sample: '₹18,998' },
-      CHARGE_LABEL: { sample: 'Cancellation charge · 100% (under 7 days)' },
+      CHARGE_LABEL: { sample: 'Cancellation charge · 100%' },
       CHARGE_AMOUNT: { sample: '−₹18,998' },
       TRIP_PAGE_URL: { sample: 'https://ghumbo.com/trips/darjeeling-queen-of-the-hills' },
     },
@@ -700,7 +697,6 @@ export const templates = [
       TRIP_NAME: { sample: 'Darjeeling: Queen of the Hills' },
       PAID_AT: { sample: 'Sat 21 Nov 2026 · 18:52 IST' },
       PAYMENT_METHOD: { sample: 'UPI' },
-      LANDS_BY: { sample: 'Mon 30 Nov 2026' },
       TRIP_PAGE_URL: { sample: 'https://ghumbo.com/trips/darjeeling-queen-of-the-hills' },
     },
     footer: {
@@ -719,11 +715,10 @@ export const templates = [
             ['Trip', v('TRIP_NAME')],
             ['Paid at', v('PAID_AT'), { mono: true }],
             ['Refund to', v('PAYMENT_METHOD')],
-            ['Lands by', v('LANDS_BY'), { mono: true }],
           ]),
       ) +
       button(v('TRIP_PAGE_URL'), 'See other dates →') +
-      note(`Not in your account by ${v('LANDS_BY')}? Reply with ${v('BOOKING_REF')} and we’ll chase it.`, '0'),
+      note(`Banks usually take 5–7 working days to show a refund. Not there after that? Reply with ${v('BOOKING_REF')} and we’ll chase it.`, '0'),
   },
 
   // booking:refund:processed (billing@).
@@ -739,7 +734,6 @@ export const templates = [
       BOOKING_REF: { sample: 'GH-K7Q4MX' },
       REFUNDED_AT: { sample: 'Wed 2 Dec 2026 · 16:04 IST' },
       PAYMENT_METHOD: { sample: 'UPI' },
-      CHASE_AFTER: { sample: 'Fri 11 Dec' },
       BOOKING_URL: { sample: 'https://ghumbo.com/my-trips/01JDX7Q4MXK2' },
     },
     footer: {
@@ -760,7 +754,7 @@ export const templates = [
           ]),
       ) +
       button(v('BOOKING_URL'), 'View booking →') +
-      note(`Still not there after ${v('CHASE_AFTER')}? Reply with ${v('BOOKING_REF')} and we’ll chase it with the bank.`, '0'),
+      note(`Still not there after 7 working days? Reply with ${v('BOOKING_REF')} and we’ll chase it with the bank.`, '0'),
   },
 
   // booking:refund:failed (billing@). Also alert the team.
