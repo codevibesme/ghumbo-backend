@@ -10,6 +10,10 @@ export const OAUTH_STATE_VALIDITY = 10 * 60 * 1000;
 
 export const OAUTH_STATE_COOKIE = 'ghumbo_oauth_state';
 
+// The client's device id rides the Google redirect here (a full-page navigation
+// can't send x-device-id). Same short life and path as the state cookie.
+export const OAUTH_DEVICE_COOKIE = 'ghumbo_oauth_device';
+
 export const accessCookieOptions: CookieOptions = {
   httpOnly: true,
   secure: isSecure,

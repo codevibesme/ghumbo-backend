@@ -19,6 +19,13 @@ export class AuthSessionService {
     return await this.repo.create(data, txn);
   }
 
+  async getDeviceHistory(
+    userId: string,
+    deviceId: string,
+  ): Promise<{ hasAny: boolean; hasDevice: boolean }> {
+    return await this.repo.getDeviceHistory(userId, deviceId);
+  }
+
   async hasActiveSessions(userId: string): Promise<boolean> {
     return await this.repo.hasActiveSessions(userId);
   }

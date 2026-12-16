@@ -1,14 +1,16 @@
-import { Controller, Get, Param, Res } from '@nestjs/common';
+import { Controller, Get, Param, Query, Res } from '@nestjs/common';
 import {
   ApiBadRequestResponse,
   ApiNotFoundResponse,
   ApiOkResponse,
   ApiParam,
+  ApiQuery,
   ApiTags,
 } from '@nestjs/swagger';
 import { TripDepartureService } from './trip_departures.service.js';
 import type { Response } from 'express';
 import { TripDepartureDto } from './trip_departures.dto.js';
+import { PaginationReqDto } from '../misc/dto.js';
 
 @Controller('departures')
 @ApiTags('departures')
@@ -30,10 +32,14 @@ export class TripDepartureController {
   }
 
   @Get('/upcoming')
+  @ApiQuery({ type: PaginationReqDto })
   @ApiOkResponse({ type: TripDepartureDto, isArray: true })
   @ApiBadRequestResponse({ description: 'Bad request' })
-  async findUpcoming(@Res() res: Response) {
-    const data = await this.service.findUpcoming();
+  async findUpcoming(
+    @Res() res: Response,
+    @Query() pageParams: PaginationReqDto,
+  ) {
+    const data = await this.service.findUpcoming(pageParams);
 
     return res.status(200).send(data);
   }

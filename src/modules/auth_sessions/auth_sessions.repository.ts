@@ -34,6 +34,27 @@ export class AuthSessionRepository {
     return await this.repo.findOneBy({ refreshTokenHash });
   }
 
+  // Any session ever (revoked or expired too), and any on this device.
+  async getDeviceHistory(
+    userId: string,
+    deviceId: string,
+  ): Promise<{ hasAny: boolean; hasDevice: boolean }> {
+    const row = await this.repo
+      .createQueryBuilder('auth_session')
+      .select('COUNT(*)', 'total')
+      .addSelect(
+        'COUNT(*) FILTER (WHERE auth_session.device_id = :deviceId)',
+        'onDevice',
+      )
+      .where('auth_session.userId = :userId', { userId, deviceId })
+      .getRawOne<{ total: string; onDevice: string }>();
+
+    return {
+      hasAny: Number(row?.total ?? 0) > 0,
+      hasDevice: Number(row?.onDevice ?? 0) > 0,
+    };
+  }
+
   async hasActiveSessions(userId: string): Promise<boolean> {
     return await this.repo
       .createQueryBuilder('auth_session')

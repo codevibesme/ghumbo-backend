@@ -67,6 +67,8 @@ export class BookingRepository {
         'trip.name',
         'trip.slug',
         'trip.assets',
+        'trip.sourceHubs',
+        'trip.destinationHub',
         'dest.id',
         'dest.name',
         'dept.id',
@@ -101,6 +103,8 @@ export class BookingRepository {
       tripName: data.departure.trip.name,
       tripSlug: data.departure.trip.slug,
       tripAsset: data.departure.trip.assets?.[0] ?? null,
+      sourceHubs: data.departure.trip.sourceHubs,
+      destinationHub: data.departure.trip.destinationHub,
       destinationName: data.departure.trip.destination.name,
       isPeak: data.departure.isPeak,
       startDate: data.departure.startDate,
@@ -169,6 +173,16 @@ export class BookingRepository {
     paymentCheckoutId: string,
   ): Promise<BookingDto | null> {
     return await this.repo.findOneBy({ paymentCheckoutId });
+  }
+
+  async getByDepartureId(departureId: string): Promise<BookingDto[]> {
+    return await this.repo.findBy({ departureId });
+  }
+
+  async getByPaymentReferenceId(
+    paymentReferenceId: string,
+  ): Promise<BookingDto | null> {
+    return await this.repo.findOneBy({ paymentReferenceId });
   }
 
   async setRefundDetails(

@@ -44,8 +44,12 @@ export class AuthChallengeDto {
   @IsUUID()
   challengeId: string;
 
+  expiresAt: Date;
+
+  /** Seconds until the code expires (the client counts down from this). */
   expiresIn: number;
 
+  /** Seconds before another code can be requested. */
   resendAfter: number;
 }
 
