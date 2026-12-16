@@ -25,13 +25,13 @@ export const sampleRows = {
     days
       .map(([day, date, text], i) => {
         const top = i === 0 ? `2px dashed ${C.dash}` : `1px solid ${C.rule}`;
-        return `<tr><td style="width:96px;padding:12px 12px 12px 0;border-top:${top};vertical-align:top;font:600 13px/1.4 ${MONO};letter-spacing:0.04em;color:${C.navy}">DAY ${day}<br><span style="font-weight:500;color:${C.muted}">${date}</span></td><td style="padding:12px 0;border-top:${top};vertical-align:top;font:400 15px/1.5 ${SANS};color:${C.ink}">${text}</td></tr>`;
+        return `<tr><td class="g-navy g-rule" style="width:96px;padding:12px 12px 12px 0;border-top:${top};vertical-align:top;font:600 13px/1.4 ${MONO};letter-spacing:0.04em;color:${C.navy}">DAY ${day}<br><span class="g-muted" style="font-weight:500;color:${C.muted}">${date}</span></td><td class="g-ink g-rule" style="padding:12px 0;border-top:${top};vertical-align:top;font:400 15px/1.5 ${SANS};color:${C.ink}">${text}</td></tr>`;
       }),
   checklist: (items) =>
     items
       .map(([title, body], i) => {
         const top = i === 0 ? 'none' : `1px solid ${C.rule}`;
-        return `<tr><td style="width:24px;padding:12px 0;border-top:${top};vertical-align:top;font:700 16px/1.4 ${SANS};color:${C.greenFg}">&#10003;</td><td style="padding:12px 0;border-top:${top};vertical-align:top"><p style="margin:0 0 2px;font:600 16px/1.4 ${SANS};color:${C.ink}">${title}</p><p style="margin:0;font:400 14px/1.5 ${SANS};color:${C.muted}">${body}</p></td></tr>`;
+        return `<tr><td class="g-green g-rule" style="width:24px;padding:12px 0;border-top:${top};vertical-align:top;font:700 16px/1.4 ${SANS};color:${C.greenFg}">&#10003;</td><td class="g-rule" style="padding:12px 0;border-top:${top};vertical-align:top"><p class="g-ink" style="margin:0 0 2px;font:600 16px/1.4 ${SANS};color:${C.ink}">${title}</p><p class="g-muted" style="margin:0;font:400 14px/1.5 ${SANS};color:${C.muted}">${body}</p></td></tr>`;
       }),
 };
 
@@ -49,7 +49,7 @@ const rowSlots = (prefix, pad) =>
 
 // Ticket card with a navy header strip (boarding pass).
 const ticket = (headLeft, headRight, inner, pad = '0 0 32px') =>
-  `<tr><td style="padding:${pad}"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:separate;background:${C.white};border:1.5px solid ${C.ink};border-radius:6px">` +
+  `<tr><td style="padding:${pad}"><table class="g-card g-line" role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:separate;background:${C.white};border:1.5px solid ${C.ink};border-radius:6px">` +
   `<tr><td bgcolor="${C.navy}" style="padding:12px 24px;background:${C.navy};border-radius:4px 4px 0 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse"><tr><td style="font:600 12px/1.2 ${MONO};letter-spacing:0.08em;color:${C.paper}">${headLeft}</td><td style="text-align:right;font:600 12px/1.2 ${MONO};letter-spacing:0.08em;color:${C.yellow}">${headRight}</td></tr></table></td></tr>` +
   `<tr><td style="padding:24px">${inner}</td></tr></table></td></tr>`;
 
@@ -63,7 +63,8 @@ const sums = (rows, pad = '0 0 24px') =>
   `<tr><td style="padding:${pad}"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse">${rows
     .map(([l, val, total], i) => {
       const top = total ? `1.5px solid ${C.ink}` : i === 0 ? `2px dashed ${C.dash}` : `1px solid ${C.rule}`;
-      return `<tr><td style="padding:10px 16px 10px 0;border-top:${top};font:${total ? 700 : 400} ${total ? 16 : 15}px/1.5 ${SANS};color:${C.ink}">${l}</td><td style="padding:10px 0;border-top:${top};text-align:right;white-space:nowrap;font:600 ${total ? 16 : 15}px/1.5 ${MONO};color:${C.ink}">${val}</td></tr>`;
+      const edge = total ? 'g-line' : 'g-rule';
+      return `<tr><td class="g-ink ${edge}" style="padding:10px 16px 10px 0;border-top:${top};font:${total ? 700 : 400} ${total ? 16 : 15}px/1.5 ${SANS};color:${C.ink}">${l}</td><td class="g-ink ${edge}" style="padding:10px 0;border-top:${top};text-align:right;white-space:nowrap;font:600 ${total ? 16 : 15}px/1.5 ${MONO};color:${C.ink}">${val}</td></tr>`;
     })
     .join('')}</table></td></tr>`;
 
@@ -140,7 +141,7 @@ export const templates = [
       h1(t.title) +
       p(t.intro) +
       card(
-        `<div style="text-align:center">${label('Your 6-digit code')}<p style="margin:4px 0 16px;font:600 44px/1 ${MONO};letter-spacing:0.18em;color:${C.ink}">${v('CODE')}</p><p style="margin:0;padding-top:12px;border-top:2px dashed ${C.dash};font:500 12px/1.4 ${MONO};letter-spacing:0.04em;text-transform:uppercase;color:${C.muted}">Expires ${v('EXPIRES_AT')} · single use</p></div>`,
+        `<div style="text-align:center">${label('Your 6-digit code')}<p class="g-ink" style="margin:4px 0 16px;font:600 44px/1 ${MONO};letter-spacing:0.18em;color:${C.ink}">${v('CODE')}</p><p class="g-muted g-rule" style="margin:0;padding-top:12px;border-top:2px dashed ${C.dash};font:500 12px/1.4 ${MONO};letter-spacing:0.04em;text-transform:uppercase;color:${C.muted}">Expires ${v('EXPIRES_AT')} · single use</p></div>`,
       ) +
       `<tr><td style="padding:0 0 24px">${kv([
         ['Requested', v('REQUESTED_AT'), { mono: true }],
@@ -259,8 +260,8 @@ export const templates = [
       ticket(
         'BOARDING PASS',
         v('BOOKING_REF'),
-        `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse"><tr><td style="vertical-align:bottom">${label('From')}<p style="margin:0;font:800 24px/1.1 ${SANS};letter-spacing:-0.02em;color:${C.ink}">${v('FROM_POINT')}</p></td><td style="vertical-align:bottom;text-align:right">${label('To')}<p style="margin:0;font:800 24px/1.1 ${SANS};letter-spacing:-0.02em;color:${C.ink}">${v('TRIP_SHORT')}</p></td></tr></table>` +
-          `<p style="margin:12px 0 20px;font:500 12px/1.3 ${MONO};letter-spacing:0.08em;text-transform:uppercase;color:${C.muted}">${v('DURATION_PAX')}</p>` +
+        `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse"><tr><td style="vertical-align:bottom">${label('From')}<p class="g-ink" style="margin:0;font:800 24px/1.1 ${SANS};letter-spacing:-0.02em;color:${C.ink}">${v('FROM_POINT')}</p></td><td style="vertical-align:bottom;text-align:right">${label('To')}<p class="g-ink" style="margin:0;font:800 24px/1.1 ${SANS};letter-spacing:-0.02em;color:${C.ink}">${v('TRIP_SHORT')}</p></td></tr></table>` +
+          `<p class="g-muted" style="margin:12px 0 20px;font:500 12px/1.3 ${MONO};letter-spacing:0.08em;text-transform:uppercase;color:${C.muted}">${v('DURATION_PAX')}</p>` +
           kv([
             ['Dates', v('DEPARTURE_DATES'), { mono: true }],
             ['Meet at', v('MEET_AT')],
@@ -325,7 +326,7 @@ export const templates = [
         ['From', v('FROM_POINT'), { mono: true }],
         ['Meet at', v('MEET_AT')],
         ['Coordinator', v('COORDINATOR_NAME')],
-        ['Phone', `<a href="tel:${v('COORDINATOR_PHONE')}" style="color:${C.navy}">${v('COORDINATOR_PHONE')}</a>`, { mono: true }],
+        ['Phone', `<a class="g-navy" href="tel:${v('COORDINATOR_PHONE')}" style="color:${C.navy}">${v('COORDINATOR_PHONE')}</a>`, { mono: true }],
       ])}</td></tr>` +
       h2('Day by day') +
       rowSlots('DAY', '24px') +
@@ -370,14 +371,14 @@ export const templates = [
       kicker('Leaves tomorrow') +
       h1(`See you tomorrow, ${v('USER_NAME')}`) +
       p('Bags packed? Here’s tomorrow on one screen.') +
-      `<tr><td style="padding:0 0 24px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;background:${C.dark};border-radius:6px"><tr><td bgcolor="${C.dark}" style="padding:24px;background:${C.dark};border-radius:6px">` +
+      `<tr><td style="padding:0 0 24px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;background:${C.dark};border-radius:6px"><tr><td class="g-board" bgcolor="${C.dark}" style="padding:24px;background:${C.dark};border-radius:6px">` +
       `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse"><tr><td style="font:500 12px/1.2 ${MONO};letter-spacing:0.08em;color:${C.dash}">TOMORROW · ${v('DEPARTURE_DATE')}</td><td style="text-align:right;font:500 12px/1.2 ${MONO};letter-spacing:0.08em;color:${C.dash}">${v('BOOKING_REF')}</td></tr></table>` +
       `<p style="margin:16px 0 4px;font:500 12px/1.2 ${MONO};letter-spacing:0.08em;color:${C.dash}">FROM</p><p style="margin:0 0 16px;font:600 40px/1.1 ${MONO};color:${C.yellow}">${v('FROM_POINT')}</p>` +
       `<p style="margin:0;padding-top:12px;border-top:1px solid ${C.darkRule};font:500 14px/1.6 ${MONO};letter-spacing:0.04em;text-transform:uppercase;color:${C.paper}">Meet at ${v('MEET_AT')}</p>` +
       `</td></tr></table></td></tr>` +
       callout(
         `Your coordinator: ${v('COORDINATOR_NAME')}`,
-        `Train running late? Call <a href="tel:${v('COORDINATOR_PHONE')}" style="color:${C.navy};font-weight:600">${v('COORDINATOR_PHONE')}</a>, not the office.`,
+        `Train running late? Call <a class="g-navy" href="tel:${v('COORDINATOR_PHONE')}" style="color:${C.navy};font-weight:600">${v('COORDINATOR_PHONE')}</a>, not the office.`,
         C.navy,
         '0 0 16px',
       ) +
@@ -409,7 +410,7 @@ export const templates = [
       h1('Welcome back from the&#160;hills') +
       p(`Thanks for travelling with us, ${v('USER_NAME')}. We hope ${v('TRIP_SHORT')} was everything you wanted.`) +
       card(
-        `<h2 style="margin:0 0 8px;font:800 22px/1.2 ${SANS};color:${C.ink}">How was ${v('TRIP_SHORT')}?</h2>` +
+        `<h2 class="g-ink" style="margin:0 0 8px;font:800 22px/1.2 ${SANS};color:${C.ink}">How was ${v('TRIP_SHORT')}?</h2>` +
           smallP(`One tap starts your review with the score filled in. It shows on the trip page as ${v('REVIEWER_DISPLAY')} and words and photos are optional.`, C.muted, '0 0 16px') +
           ratingRow(v('REVIEW_URL')),
         '0 0 32px',
@@ -443,8 +444,8 @@ export const templates = [
       h1(`${v('DESTINATION')} is open`) +
       p(`You asked us to tell you first, so we are. ${v('DESTINATION_BLURB')}`) +
       card(
-        `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse"><tr><td style="font:500 12px/1.2 ${MONO};letter-spacing:0.08em;color:${C.red}">NEW ON THE BOARD</td><td style="text-align:right">${badge('Waitlist first', 'amber')}</td></tr></table>` +
-          `<p style="margin:12px 0 16px;font:800 30px/1.1 ${SANS};color:${C.ink}">${v('DESTINATION')}</p>` +
+        `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse"><tr><td class="g-red" style="font:500 12px/1.2 ${MONO};letter-spacing:0.08em;color:${C.red}">NEW ON THE BOARD</td><td style="text-align:right">${badge('Waitlist first', 'amber')}</td></tr></table>` +
+          `<p class="g-ink" style="margin:12px 0 16px;font:800 30px/1.1 ${SANS};color:${C.ink}">${v('DESTINATION')}</p>` +
           kv([
             ['Departures', v('DEPARTURE_DATES'), { mono: true }],
             ['From, per person', v('PRICE_FROM'), { mono: true }],
@@ -482,7 +483,7 @@ export const templates = [
       h1('Two minutes for the next group?') +
       p(`Hi ${v('USER_NAME')}, it’s been ${v('DAYS_SINCE')} days since you got back. Your rating helps the next group pick their dates.`) +
       card(
-        `<h2 style="margin:0 0 8px;font:800 22px/1.2 ${SANS};color:${C.ink}">How was ${v('TRIP_SHORT')}?</h2>` +
+        `<h2 class="g-ink" style="margin:0 0 8px;font:800 22px/1.2 ${SANS};color:${C.ink}">How was ${v('TRIP_SHORT')}?</h2>` +
           smallP(`One tap starts your review with the score filled in. It shows on the trip page as ${v('REVIEWER_DISPLAY')} and words and photos are optional.`, C.muted, '0 0 16px') +
           ratingRow(v('REVIEW_URL')),
       ) +
