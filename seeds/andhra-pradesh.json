@@ -1,0 +1,1360 @@
+{
+  "country": {
+    "code": "IN",
+    "name": "India",
+    "status": "live",
+    "latitude": 20.5937,
+    "longitude": 78.9629,
+    "assets": [
+      {
+        "label": "Taj Mahal, Agra",
+        "description": "The Taj Mahal at sunrise. Photo: Yann; edited by Jim Carter, CC BY-SA 4.0, via Wikimedia Commons",
+        "type": "image",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Taj_Mahal_%28Edited%29.jpeg/1920px-Taj_Mahal_%28Edited%29.jpeg",
+        "thumbnail_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Taj_Mahal_%28Edited%29.jpeg/500px-Taj_Mahal_%28Edited%29.jpeg",
+        "sort_order": 0
+      },
+      {
+        "label": "Hawa Mahal, Jaipur",
+        "description": "East facade of the Hawa Mahal, Jaipur. Photo: Chainwit., CC BY-SA 4.0, via Wikimedia Commons",
+        "type": "image",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg/1920px-East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg",
+        "thumbnail_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg/500px-East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg",
+        "sort_order": 1
+      }
+    ]
+  },
+  "destinations": [
+    {
+      "slug": "andhra-pradesh",
+      "name": "Andhra Pradesh",
+      "status": "live",
+      "best_time": "Oct–Feb",
+      "overview": "North Andhra Pradesh packs a port city and a hill valley into one long weekend. Visakhapatnam, or Vizag, curves around the Bay of Bengal with a beach road, hilltop views from Kailasagiri and a real submarine you can walk through. A few hours inland, the Eastern Ghats rise to the Araku Valley: tribal villages, coffee plantations and green hills reached by a train that crawls through dozens of tunnels. On the way down are the limestone Borra Caves and the Ananthagiri coffee estates. In winter, nearby Lambasingi wakes up to frost and mist. Vizag and Araku run all year, though October to February is the most comfortable time to go.",
+      "latitude": 17.6868,
+      "longitude": 83.2185,
+      "assets": [
+        {
+          "label": "Araku Valley",
+          "description": "Evening light over the terraced hills of Araku Valley. Photo: Moses Gangidesi on Unsplash",
+          "type": "image",
+          "url": "https://cdn.ghumbo.com/catalog/destinations/andhra-pradesh/01-araku-valley.jpg",
+          "thumbnail_url": "https://cdn.ghumbo.com/catalog/destinations/andhra-pradesh/01-araku-valley-640.jpg",
+          "sort_order": 0
+        },
+        {
+          "label": "Vizag coastline",
+          "description": "Green headlands meeting the sea along the Visakhapatnam coast. Photo: Sayantan Das on Pexels",
+          "type": "image",
+          "url": "https://cdn.ghumbo.com/catalog/destinations/andhra-pradesh/02-vizag-coastline.jpg",
+          "thumbnail_url": "https://cdn.ghumbo.com/catalog/destinations/andhra-pradesh/02-vizag-coastline-640.jpg",
+          "sort_order": 1
+        },
+        {
+          "label": "Borra Caves",
+          "description": "Lit stalactite formations inside Borra Caves. Photo: rajaraman sundaram, CC BY 3.0, via Wikimedia Commons",
+          "type": "image",
+          "url": "https://cdn.ghumbo.com/catalog/destinations/andhra-pradesh/03-borra-caves.jpg",
+          "thumbnail_url": "https://cdn.ghumbo.com/catalog/destinations/andhra-pradesh/03-borra-caves-640.jpg",
+          "sort_order": 2
+        },
+        {
+          "label": "Train to Araku",
+          "description": "The train to Araku curving through the Eastern Ghats. Photo: Kiran Guha, CC BY-SA 4.0, via Wikimedia Commons",
+          "type": "image",
+          "url": "https://cdn.ghumbo.com/catalog/destinations/andhra-pradesh/04-train-to-araku.jpg",
+          "thumbnail_url": "https://cdn.ghumbo.com/catalog/destinations/andhra-pradesh/04-train-to-araku-640.jpg",
+          "sort_order": 3
+        }
+      ],
+      "trips": [
+        {
+          "slug": "vizag-araku-valley",
+          "name": "Vizag and Araku Valley",
+          "tagline": "Overnight to the sea, a glass-roofed train up the Eastern Ghats, coffee hills and Borra's caves.",
+          "tier": "standard",
+          "status": "live",
+          "audience": "open",
+          "overview": "A fully planned trip from Howrah to Howrah. The Coromandel Express drops you in Vizag before dawn, and your room is already waiting, so you sleep before a day of ropeway views from Kailasagiri, a walk through a real submarine and sunset on Beach Road. Next morning the Vistadome climbs through dozens of tunnels in the Eastern Ghats to Araku, home of the Tribal and Coffee museums. The road back down takes in Galikonda viewpoint, the Ananthagiri coffee estates and the limestone halls of Borra Caves before the night train home. Stays are APTDC's own Haritha properties in Vizag and Araku. AC 3-tier trains, the Vistadome seat, an AC Tempo Traveller, most meals, entry tickets and a trip lead are all included.",
+          "duration_days": 5,
+          "duration_nights": 4,
+          "is_recommended": false,
+          "source_hubs": [
+            {
+              "name": "Howrah Jn",
+              "type": "station",
+              "city": "Kolkata",
+              "code": "HWH"
+            }
+          ],
+          "destination_hub": {
+            "name": "Visakhapatnam Jn",
+            "type": "station",
+            "city": "Visakhapatnam",
+            "code": "VSKP"
+          },
+          "stops": [
+            "Vizag",
+            "Araku Valley",
+            "Borra Caves"
+          ],
+          "best_time": "Oct–Feb",
+          "tags": [
+            {
+              "label": "Hills",
+              "description": null
+            },
+            {
+              "label": "Beach",
+              "description": null
+            },
+            {
+              "label": "Train journey",
+              "description": null
+            }
+          ],
+          "highlights": [
+            {
+              "title": "DAY 2 · 10:30",
+              "description": "A ropeway up Kailasagiri for the long view over the Bay of Bengal."
+            },
+            {
+              "title": "DAY 2 · 14:15",
+              "description": "Squeeze through INS Kursura, a real Navy submarine parked on the beach."
+            },
+            {
+              "title": "DAY 3 · 07:00",
+              "description": "The glass-roofed Vistadome through dozens of Eastern Ghats tunnels to Araku."
+            },
+            {
+              "title": "DAY 4 · 08:00",
+              "description": "Morning views over the hills from Galikonda, the highest point around Araku."
+            },
+            {
+              "title": "DAY 4 · 11:00",
+              "description": "Down into Borra Caves' huge limestone halls of stalactites."
+            }
+          ],
+          "callouts": [
+            {
+              "title": "Vistadome seats go fast",
+              "description": "We book the Vistadome (EV coach) the moment the booking window opens. If it still sells out, you ride the same train in a regular coach, with the same tunnels and views through a normal window."
+            },
+            {
+              "title": "Monsoon can stop the Araku train",
+              "description": "Landslides have cancelled the Araku line in past monsoons. If the train doesn't run, we drive up the ghat road instead (about 3.5–4 hours) and keep the rest of the plan."
+            },
+            {
+              "title": "Mondays and Borra's lunch break",
+              "description": "INS Kursura is closed on Mondays, so the Vizag day never falls on one. Borra's ticket counter shuts 13:00–14:00, so we reach the caves by late morning."
+            },
+            {
+              "title": "Cyclone season, Oct–Nov",
+              "description": "Oct–Nov departures sit in the Bay of Bengal cyclone window. If a storm or a road closure stops the trip, you get a free move to another date or a refund of everything not yet spent."
+            }
+          ],
+          "what_to_pack": [
+            {
+              "title": "Photo ID for the trains",
+              "description": "The original Aadhaar, passport or similar. The TTE checks it against the reservation."
+            },
+            {
+              "title": "A warm layer",
+              "description": "Araku is noticeably cooler than Vizag, especially on winter evenings and in the morning at Galikonda."
+            },
+            {
+              "title": "Shoes with grip",
+              "description": "Borra Caves is damp and uneven underfoot, and the coffee estates are muddy after rain."
+            },
+            {
+              "title": "Sunscreen, cap and sunglasses",
+              "description": "Beach Road and Kailasagiri get bright, even in winter."
+            },
+            {
+              "title": "Small cash",
+              "description": "Roasted corn, coffee, tribal crafts and tips go smoother with ₹10–100 notes."
+            }
+          ],
+          "meeting_instructions": [
+            {
+              "title": "Meet at Howrah at 14:25",
+              "description": "Meet your trip lead at Howrah Jn 45 minutes before the 15:10 Coromandel Express. The exact spot and platform are in your trip pack and on WhatsApp that morning."
+            },
+            {
+              "title": "Getting to Howrah",
+              "description": "Leave plenty of time: the bridge traffic is unpredictable in the afternoon. The ferry or Metro to Howrah Maidan is often faster than a cab."
+            },
+            {
+              "title": "Bring your photo ID",
+              "description": "Carry the original ID you booked with. The TTE checks it on the train."
+            },
+            {
+              "title": "Running late",
+              "description": "Call your trip lead (the number is in your trip pack). Your berth is yours, but the train won't wait."
+            }
+          ],
+          "faq": [
+            {
+              "question": "Are the train times final?",
+              "answer": "Train numbers and times are from current timetables, and we re-check them before every departure. Your coach and berth numbers come in your trip pack."
+            },
+            {
+              "question": "We reach Vizag at 04:20. Where do we sleep?",
+              "answer": "In your own room. We book the Vizag room from the night before, so you check in on arrival and sleep until breakfast."
+            },
+            {
+              "question": "Can I eat vegetarian?",
+              "answer": "Easily. Andhra food is very veg-friendly. Tell your trip lead on Day 1."
+            },
+            {
+              "question": "How cold is Araku?",
+              "answer": "Days are pleasant. Evenings and early mornings are cool year-round and properly chilly in Dec–Jan, so pack a warm layer."
+            },
+            {
+              "question": "What if the weather or Ghumbo cancels?",
+              "answer": "If we cancel, you choose a full refund or a free move to another date. If weather, a landslide or a road closure stops the trip, you get a free move or a refund of everything not yet spent."
+            },
+            {
+              "question": "Is there a child fare?",
+              "answer": "No. It's one price per seat, taxes included."
+            }
+          ],
+          "itinerary": {
+            "days": [
+              {
+                "day": 1,
+                "title": "Howrah to the Coast on the Coromandel",
+                "location": "Howrah Jn",
+                "overview": "Meet your trip lead at Howrah and roll south overnight on the Coromandel Express, along the Odisha coast to Visakhapatnam.",
+                "activities": [
+                  {
+                    "title": "Meet at Howrah station",
+                    "description": "Find your trip lead at Howrah Jn 45 minutes before departure. The platform and meeting spot are in your trip pack and on WhatsApp that morning.",
+                    "start_time": "14:25",
+                    "end_time": "15:10",
+                    "location": "Howrah Jn",
+                    "type": "other",
+                    "included": true
+                  },
+                  {
+                    "title": "12841 Coromandel Express to Visakhapatnam",
+                    "description": "AC 3-tier berths, bedding provided. Sunset over the Bengal and Odisha flatlands, then lights out. Food on the train is on you.",
+                    "start_time": "15:10",
+                    "end_time": null,
+                    "location": "Howrah to Visakhapatnam",
+                    "type": "transfer",
+                    "included": true
+                  }
+                ],
+                "meals": [],
+                "accommodation": "Overnight on the 12841 Coromandel Express (AC 3-tier berth)"
+              },
+              {
+                "day": 2,
+                "title": "Vizag: Ropeway, Submarine and a Beach Road Sunset",
+                "location": "Visakhapatnam",
+                "overview": "Roll into Vizag before dawn and go straight to bed: your room is booked from the night before. Then a hilltop ropeway, a real submarine on the beach and sunset on Beach Road.",
+                "activities": [
+                  {
+                    "title": "Arrive Visakhapatnam and straight to bed",
+                    "description": "The Coromandel pulls in at 04:20. A short transfer to Haritha Yatri Nivas, where your room has been held since the night before. Check in and sleep.",
+                    "start_time": "04:20",
+                    "end_time": "05:15",
+                    "location": "Visakhapatnam Jn to Haritha Yatri Nivas",
+                    "type": "accommodation",
+                    "included": true
+                  },
+                  {
+                    "title": "Late breakfast",
+                    "description": "South Indian breakfast once you're up: idli, vada, pesarattu and filter coffee.",
+                    "start_time": "09:00",
+                    "end_time": "10:00",
+                    "location": "Visakhapatnam",
+                    "type": "meal",
+                    "included": true
+                  },
+                  {
+                    "title": "Kailasagiri hilltop and ropeway",
+                    "description": "Ropeway up the hill (it runs 11:00–13:00) for the long view over the bay and the city's curve of beaches. The ropeway shuts for maintenance some weeks; if it's down, we drive up.",
+                    "start_time": "10:30",
+                    "end_time": "12:45",
+                    "location": "Kailasagiri",
+                    "type": "sightseeing",
+                    "included": true
+                  },
+                  {
+                    "title": "Andhra lunch",
+                    "description": "Rice, pappu, gongura pickle and a fish fry if you want it.",
+                    "start_time": "13:00",
+                    "end_time": "14:00",
+                    "location": "Beach Road",
+                    "type": "meal",
+                    "included": true
+                  },
+                  {
+                    "title": "INS Kursura submarine museum",
+                    "description": "Walk through a real Navy submarine parked on the sand. Closed Mondays.",
+                    "start_time": "14:15",
+                    "end_time": "15:15",
+                    "location": "INS Kursura, RK Beach",
+                    "type": "sightseeing",
+                    "included": true
+                  },
+                  {
+                    "title": "TU-142 aircraft museum",
+                    "description": "A retired Navy long-range patrol plane just across the road. Walk through it with the audio guide.",
+                    "start_time": "15:15",
+                    "end_time": "16:15",
+                    "location": "TU-142 Aircraft Museum, Beach Road",
+                    "type": "sightseeing",
+                    "included": true
+                  },
+                  {
+                    "title": "RK Beach and Beach Road at sunset",
+                    "description": "Walk the promenade, grab roasted corn and watch the light go pink over the Bay of Bengal. No swimming: paddling only.",
+                    "start_time": "16:30",
+                    "end_time": "18:15",
+                    "location": "RK Beach / Beach Road",
+                    "type": "free_time",
+                    "included": true
+                  },
+                  {
+                    "title": "Dinner",
+                    "description": "Seafood or veg Andhra thali in town, then back to the hotel.",
+                    "start_time": "19:30",
+                    "end_time": "21:00",
+                    "location": "Visakhapatnam",
+                    "type": "meal",
+                    "included": true
+                  }
+                ],
+                "meals": [
+                  "breakfast",
+                  "lunch",
+                  "dinner"
+                ],
+                "accommodation": "APTDC Haritha Yatri Nivas, Vizag (Deluxe AC twin room)"
+              },
+              {
+                "day": 3,
+                "title": "Vistadome Through the Eastern Ghats to Araku",
+                "location": "Araku Valley",
+                "overview": "The best seat in the trip: a glass-roofed Vistadome coach climbing through tunnels, bridges and coffee-green hills to Araku. Afternoon in the Tribal and Coffee museums.",
+                "activities": [
+                  {
+                    "title": "Check out with a packed breakfast",
+                    "description": "Early start. Bags go in the van, breakfast comes with you.",
+                    "start_time": "06:15",
+                    "end_time": "06:40",
+                    "location": "Haritha Yatri Nivas",
+                    "type": "meal",
+                    "included": true
+                  },
+                  {
+                    "title": "58501 Vistadome to Araku",
+                    "description": "Glass roof, big windows, dozens of tunnels through the Eastern Ghats. A 5-minute halt at Borra Guhalu around 09:40 (stay on board; we visit the caves on the way down).",
+                    "start_time": "07:00",
+                    "end_time": "11:00",
+                    "location": "Visakhapatnam to Araku",
+                    "type": "transfer",
+                    "included": true
+                  },
+                  {
+                    "title": "Check in and lunch",
+                    "description": "Our van meets the train at Araku and takes you to Haritha Hill Resort Mayuri. Lunch at the resort.",
+                    "start_time": "11:15",
+                    "end_time": "13:30",
+                    "location": "Haritha Hill Resort Mayuri, Araku",
+                    "type": "accommodation",
+                    "included": true
+                  },
+                  {
+                    "title": "Tribal Museum",
+                    "description": "The homes, crafts and dances of the valley's Adivasi communities.",
+                    "start_time": "14:30",
+                    "end_time": "15:45",
+                    "location": "Tribal Museum, Araku",
+                    "type": "sightseeing",
+                    "included": true
+                  },
+                  {
+                    "title": "Coffee Museum",
+                    "description": "The story of Araku coffee, from hill farms to cup. Coffee and chocolate to buy are on you.",
+                    "start_time": "16:00",
+                    "end_time": "17:15",
+                    "location": "Coffee Museum, Araku",
+                    "type": "sightseeing",
+                    "included": true
+                  },
+                  {
+                    "title": "Evening at the resort",
+                    "description": "Cool hill air, chai and an early night. Dinner at the resort.",
+                    "start_time": "17:30",
+                    "end_time": null,
+                    "location": "Haritha Hill Resort Mayuri",
+                    "type": "free_time",
+                    "included": true
+                  }
+                ],
+                "meals": [
+                  "breakfast",
+                  "lunch",
+                  "dinner"
+                ],
+                "accommodation": "APTDC Haritha Hill Resort Mayuri, Araku (Deluxe AC twin room)"
+              },
+              {
+                "day": 4,
+                "title": "Galikonda, Coffee Country and Borra Caves",
+                "location": "Araku to Visakhapatnam",
+                "overview": "The road down: the highest viewpoint around Araku, coffee estates at Ananthagiri, then deep into the limestone of Borra Caves before the Coromandel home.",
+                "activities": [
+                  {
+                    "title": "Breakfast and check-out",
+                    "description": null,
+                    "start_time": "06:45",
+                    "end_time": "07:30",
+                    "location": "Haritha Hill Resort Mayuri",
+                    "type": "meal",
+                    "included": true
+                  },
+                  {
+                    "title": "Galikonda viewpoint",
+                    "description": "About 17 km out of Araku, the highest point around: a wide view over hill ridges in the morning light.",
+                    "start_time": "08:00",
+                    "end_time": "08:45",
+                    "location": "Galikonda",
+                    "type": "sightseeing",
+                    "included": true
+                  },
+                  {
+                    "title": "Ananthagiri coffee plantations",
+                    "description": "A walk through the coffee estates on the slopes around Ananthagiri.",
+                    "start_time": "09:30",
+                    "end_time": "10:30",
+                    "location": "Ananthagiri",
+                    "type": "sightseeing",
+                    "included": true
+                  },
+                  {
+                    "title": "Borra Caves",
+                    "description": "Down into a huge limestone cave of stalactites and stalagmites. We get there before the ticket counter's 13:00–14:00 break.",
+                    "start_time": "11:00",
+                    "end_time": "12:45",
+                    "location": "Borra Caves",
+                    "type": "sightseeing",
+                    "included": true
+                  },
+                  {
+                    "title": "Lunch",
+                    "description": "Bamboo chicken is the local classic; veg options too.",
+                    "start_time": "13:00",
+                    "end_time": "14:00",
+                    "location": "Near Borra Caves",
+                    "type": "meal",
+                    "included": true
+                  },
+                  {
+                    "title": "Drive down the ghats to Vizag",
+                    "description": "About 3.5 hours by road.",
+                    "start_time": "14:00",
+                    "end_time": "17:45",
+                    "location": "Borra Caves to Visakhapatnam",
+                    "type": "transfer",
+                    "included": true
+                  },
+                  {
+                    "title": "Early dinner near the station",
+                    "description": null,
+                    "start_time": "18:00",
+                    "end_time": "18:50",
+                    "location": "Visakhapatnam",
+                    "type": "meal",
+                    "included": true
+                  },
+                  {
+                    "title": "12842 Coromandel Express to Howrah",
+                    "description": "Be on the platform by 19:15. AC 3-tier berths, bedding provided.",
+                    "start_time": "19:45",
+                    "end_time": null,
+                    "location": "Visakhapatnam to Howrah",
+                    "type": "transfer",
+                    "included": true
+                  }
+                ],
+                "meals": [
+                  "breakfast",
+                  "lunch",
+                  "dinner"
+                ],
+                "accommodation": "Overnight on the 12842 Coromandel Express (AC 3-tier berth)"
+              },
+              {
+                "day": 5,
+                "title": "Back at Howrah",
+                "location": "Howrah Jn",
+                "overview": "Wake up to Odisha and Bengal sliding past, and pull into Howrah late morning.",
+                "activities": [
+                  {
+                    "title": "Arrive Howrah",
+                    "description": "The Coromandel reaches Howrah at 11:00. The trip ends on the platform. Breakfast on the train is on you.",
+                    "start_time": null,
+                    "end_time": "11:00",
+                    "location": "Howrah Jn",
+                    "type": "transfer",
+                    "included": true
+                  }
+                ],
+                "meals": [],
+                "accommodation": null
+              }
+            ]
+          },
+          "inclusions": [
+            {
+              "title": "AC 3-tier trains both ways",
+              "description": "12841 Coromandel Express Howrah–Visakhapatnam and 12842 back, booked as soon as the booking window opens."
+            },
+            {
+              "title": "Vistadome seat to Araku",
+              "description": "EV coach on the 58501 from Visakhapatnam to Araku, or a regular coach on the same train if EV sells out."
+            },
+            {
+              "title": "2 hotel nights, twin sharing",
+              "description": "APTDC Haritha Yatri Nivas in Vizag (booked from the night before for the 04:20 arrival) and Haritha Hill Resort Mayuri in Araku."
+            },
+            {
+              "title": "Meals as listed",
+              "description": "3 breakfasts, 3 lunches and 3 dinners, from the Vizag breakfast on Day 2 to the early dinner on Day 4."
+            },
+            {
+              "title": "AC Tempo Traveller with driver",
+              "description": "All transfers and sightseeing in Vizag and Araku, and the road down via Borra Caves."
+            },
+            {
+              "title": "Entry tickets",
+              "description": "Kailasagiri ropeway, INS Kursura, TU-142 aircraft museum, Tribal Museum, Coffee Museum and Borra Caves."
+            },
+            {
+              "title": "Ghumbo trip lead",
+              "description": "With you from Howrah to Howrah."
+            }
+          ],
+          "exclusions": [
+            {
+              "title": "Food on the trains",
+              "description": "Meals and snacks on the Coromandel both ways."
+            },
+            {
+              "title": "Getting to Howrah",
+              "description": "Your own travel to the station on Day 1 and home from it on the last day."
+            },
+            {
+              "title": "Camera fees",
+              "description": "Phone or camera charges where levied, e.g. approx ₹25 at Borra Caves."
+            },
+            {
+              "title": "Shopping",
+              "description": "Araku coffee, chocolate and tribal crafts."
+            },
+            {
+              "title": "Personal expenses and tips",
+              "description": "Snacks, drinks, laundry and tips."
+            },
+            {
+              "title": "Travel insurance",
+              "description": "Recommended, not included."
+            }
+          ],
+          "assets": [
+            {
+              "label": "Araku from above",
+              "description": "Green hills and valley under cloud near Araku. Photo: Anshuman Panda on Pexels",
+              "type": "image",
+              "url": "https://cdn.ghumbo.com/catalog/trips/vizag-araku-valley/01-araku-from-above.jpg",
+              "thumbnail_url": "https://cdn.ghumbo.com/catalog/trips/vizag-araku-valley/01-araku-from-above-640.jpg",
+              "sort_order": 0
+            },
+            {
+              "label": "Train to Araku",
+              "description": "The train to Araku curving through the Eastern Ghats. Photo: Kiran Guha, CC BY-SA 4.0, via Wikimedia Commons",
+              "type": "image",
+              "url": "https://cdn.ghumbo.com/catalog/trips/vizag-araku-valley/02-train-to-araku.jpg",
+              "thumbnail_url": "https://cdn.ghumbo.com/catalog/trips/vizag-araku-valley/02-train-to-araku-640.jpg",
+              "sort_order": 1
+            },
+            {
+              "label": "Borra Caves",
+              "description": "Lit stalactite formations inside Borra Caves. Photo: rajaraman sundaram, CC BY 3.0, via Wikimedia Commons",
+              "type": "image",
+              "url": "https://cdn.ghumbo.com/catalog/trips/vizag-araku-valley/03-borra-caves.jpg",
+              "thumbnail_url": "https://cdn.ghumbo.com/catalog/trips/vizag-araku-valley/03-borra-caves-640.jpg",
+              "sort_order": 2
+            },
+            {
+              "label": "Hills around Araku",
+              "description": "Forested Eastern Ghats slopes on the way to Araku. Photo: Ebenezer Paul on Unsplash",
+              "type": "image",
+              "url": "https://cdn.ghumbo.com/catalog/trips/vizag-araku-valley/04-hills-around-araku.jpg",
+              "thumbnail_url": "https://cdn.ghumbo.com/catalog/trips/vizag-araku-valley/04-hills-around-araku-640.jpg",
+              "sort_order": 3
+            },
+            {
+              "label": "Vizag coastline",
+              "description": "Green headlands meeting the sea along the Visakhapatnam coast. Photo: Sayantan Das on Pexels",
+              "type": "image",
+              "url": "https://cdn.ghumbo.com/catalog/trips/vizag-araku-valley/05-vizag-coastline.jpg",
+              "thumbnail_url": "https://cdn.ghumbo.com/catalog/trips/vizag-araku-valley/05-vizag-coastline-640.jpg",
+              "sort_order": 4
+            },
+            {
+              "label": "INS Kursura",
+              "description": "The INS Kursura submarine museum on Beach Road, Visakhapatnam. Photo: Vizag Explore on Unsplash",
+              "type": "image",
+              "url": "https://cdn.ghumbo.com/catalog/trips/vizag-araku-valley/06-ins-kursura.jpg",
+              "thumbnail_url": "https://cdn.ghumbo.com/catalog/trips/vizag-araku-valley/06-ins-kursura-640.jpg",
+              "sort_order": 5
+            }
+          ],
+          "departures": [
+            {
+              "start_date": "2027-01-21",
+              "end_date": "2027-01-25",
+              "status": "open",
+              "is_peak": false,
+              "capacity": 12,
+              "currency": "inr",
+              "amount": "16599.00"
+            },
+            {
+              "start_date": "2027-02-11",
+              "end_date": "2027-02-15",
+              "status": "open",
+              "is_peak": false,
+              "capacity": 12,
+              "currency": "inr",
+              "amount": "16599.00"
+            },
+            {
+              "start_date": "2027-03-19",
+              "end_date": "2027-03-23",
+              "status": "open",
+              "is_peak": true,
+              "capacity": 12,
+              "currency": "inr",
+              "amount": "16599.00"
+            },
+            {
+              "start_date": "2027-07-02",
+              "end_date": "2027-07-06",
+              "status": "open",
+              "is_peak": false,
+              "capacity": 12,
+              "currency": "inr",
+              "amount": "16599.00"
+            },
+            {
+              "start_date": "2027-08-13",
+              "end_date": "2027-08-17",
+              "status": "open",
+              "is_peak": false,
+              "capacity": 12,
+              "currency": "inr",
+              "amount": "16599.00"
+            },
+            {
+              "start_date": "2027-10-27",
+              "end_date": "2027-10-31",
+              "status": "open",
+              "is_peak": true,
+              "capacity": 12,
+              "currency": "inr",
+              "amount": "16599.00"
+            },
+            {
+              "start_date": "2027-11-03",
+              "end_date": "2027-11-07",
+              "status": "open",
+              "is_peak": false,
+              "capacity": 12,
+              "currency": "inr",
+              "amount": "16599.00"
+            },
+            {
+              "start_date": "2027-12-09",
+              "end_date": "2027-12-13",
+              "status": "open",
+              "is_peak": false,
+              "capacity": 12,
+              "currency": "inr",
+              "amount": "16599.00"
+            }
+          ]
+        },
+        {
+          "slug": "vizag-araku-lambasingi-winter",
+          "name": "Vizag, Araku and Lambasingi: Winter Special",
+          "tagline": "Vizag's beaches, the Araku Vistadome, frosty Lambasingi and a Vanjangi hilltop sunrise.",
+          "tier": "standard",
+          "status": "live",
+          "audience": "open",
+          "overview": "A fully planned winter trip from Howrah to Howrah, run only from mid-December to January, when the Eastern Ghats turn cold. Vizag first: ropeway views, a real submarine and sunset on Beach Road, with your room ready for the 04:20 arrival. Then the Vistadome climbs through the ghats to Araku. On the way down you take in Galikonda, Chaparai falls, the Ananthagiri coffee estates and Borra Caves, then head deeper into the hills to Lambasingi, where nights drop close to freezing. Before dawn a jeep takes you up Vanjangi hill to watch the sun come up, often over a sea of cloud, then it's frost-white fields and Thajangi reservoir before the drive back to Vizag and the night train home. AC 3-tier trains, the Vistadome seat, three APTDC Haritha stays, most meals, entry tickets and a trip lead are all included.",
+          "duration_days": 6,
+          "duration_nights": 5,
+          "is_recommended": false,
+          "source_hubs": [
+            {
+              "name": "Howrah Jn",
+              "type": "station",
+              "city": "Kolkata",
+              "code": "HWH"
+            }
+          ],
+          "destination_hub": {
+            "name": "Visakhapatnam Jn",
+            "type": "station",
+            "city": "Visakhapatnam",
+            "code": "VSKP"
+          },
+          "stops": [
+            "Vizag",
+            "Araku Valley",
+            "Lambasingi"
+          ],
+          "best_time": "Dec–Jan",
+          "tags": [
+            {
+              "label": "Hills",
+              "description": null
+            },
+            {
+              "label": "Winter",
+              "description": null
+            },
+            {
+              "label": "Train journey",
+              "description": null
+            }
+          ],
+          "highlights": [
+            {
+              "title": "DAY 2 · 14:15",
+              "description": "Squeeze through INS Kursura, a real Navy submarine parked on the beach."
+            },
+            {
+              "title": "DAY 3 · 07:00",
+              "description": "The glass-roofed Vistadome through dozens of Eastern Ghats tunnels to Araku."
+            },
+            {
+              "title": "DAY 4 · 11:15",
+              "description": "Down into Borra Caves' huge limestone halls of stalactites."
+            },
+            {
+              "title": "DAY 5 · 04:00",
+              "description": "Sunrise from Vanjangi hill, often above a sea of cloud on winter mornings."
+            },
+            {
+              "title": "DAY 5 · 09:30",
+              "description": "Frost-white fields around Lambasingi, one of the coldest corners of Andhra."
+            }
+          ],
+          "callouts": [
+            {
+              "title": "Vanjangi: we confirm it's open",
+              "description": "Vanjangi was briefly closed after storm damage in December 2026. We confirm it's open before every departure. If it isn't, we watch sunrise at Thajangi reservoir near Lambasingi instead."
+            },
+            {
+              "title": "Vistadome seats go fast",
+              "description": "We book the Vistadome (EV coach) the moment the booking window opens. If it still sells out, you ride the same train in a regular coach, with the same tunnels and views."
+            },
+            {
+              "title": "It gets properly cold",
+              "description": "Lambasingi can drop close to 0°C on the coldest nights. Frost and cloud depend on the weather, so we can't promise either."
+            },
+            {
+              "title": "Mondays and Borra's lunch break",
+              "description": "INS Kursura is closed on Mondays, so the Vizag day never falls on one. Borra's ticket counter shuts 13:00–14:00, so we reach the caves by late morning."
+            }
+          ],
+          "what_to_pack": [
+            {
+              "title": "Photo ID for the trains",
+              "description": "The original Aadhaar, passport or similar. The TTE checks it against the reservation."
+            },
+            {
+              "title": "Real winter layers",
+              "description": "Thermals, a fleece or down jacket, a beanie and gloves for the 02:30 start and Lambasingi's near-freezing nights."
+            },
+            {
+              "title": "Head torch",
+              "description": "For the climb up Vanjangi in the dark."
+            },
+            {
+              "title": "Shoes with grip",
+              "description": "Borra Caves is damp and uneven underfoot, and the coffee estates are muddy after rain."
+            },
+            {
+              "title": "Sunscreen, cap and sunglasses",
+              "description": "Beach Road and Kailasagiri get bright, even in winter."
+            },
+            {
+              "title": "Small cash",
+              "description": "Roasted corn, coffee, tribal crafts and tips go smoother with ₹10–100 notes."
+            }
+          ],
+          "meeting_instructions": [
+            {
+              "title": "Meet at Howrah at 14:25",
+              "description": "Meet your trip lead at Howrah Jn 45 minutes before the 15:10 Coromandel Express. The exact spot and platform are in your trip pack and on WhatsApp that morning."
+            },
+            {
+              "title": "Getting to Howrah",
+              "description": "Leave plenty of time: the bridge traffic is unpredictable in the afternoon. The ferry or Metro to Howrah Maidan is often faster than a cab."
+            },
+            {
+              "title": "Bring your photo ID",
+              "description": "Carry the original ID you booked with. The TTE checks it on the train."
+            },
+            {
+              "title": "Running late",
+              "description": "Call your trip lead (the number is in your trip pack). Your berth is yours, but the train won't wait."
+            }
+          ],
+          "faq": [
+            {
+              "question": "Are the train times final?",
+              "answer": "Train numbers and times are from current timetables, and we re-check them before every departure. Your coach and berth numbers come in your trip pack."
+            },
+            {
+              "question": "We reach Vizag at 04:20. Where do we sleep?",
+              "answer": "In your own room. We book the Vizag room from the night before, so you check in on arrival and sleep until breakfast."
+            },
+            {
+              "question": "How hard is the Vanjangi climb?",
+              "answer": "A steady uphill walk on a forest trail in the dark, at an easy pace with your trip lead. Bring a head torch and good shoes."
+            },
+            {
+              "question": "Why only mid-December to January?",
+              "answer": "That's when Lambasingi is coldest and Vanjangi's sunrise clouds are at their best. The rest of the year, take our Vizag and Araku Valley trip."
+            },
+            {
+              "question": "Can I eat vegetarian?",
+              "answer": "Easily. Andhra food is very veg-friendly. Tell your trip lead on Day 1."
+            },
+            {
+              "question": "What if the weather or Ghumbo cancels?",
+              "answer": "If we cancel, you choose a full refund or a free move to another date. If weather, a landslide or a road closure stops the trip, you get a free move or a refund of everything not yet spent."
+            },
+            {
+              "question": "Is there a child fare?",
+              "answer": "No. It's one price per seat, taxes included."
+            }
+          ],
+          "itinerary": {
+            "days": [
+              {
+                "day": 1,
+                "title": "Howrah to the Coast on the Coromandel",
+                "location": "Howrah Jn",
+                "overview": "Meet your trip lead at Howrah and roll south overnight on the Coromandel Express, along the Odisha coast to Visakhapatnam.",
+                "activities": [
+                  {
+                    "title": "Meet at Howrah station",
+                    "description": "Find your trip lead at Howrah Jn 45 minutes before departure. The platform and meeting spot are in your trip pack and on WhatsApp that morning.",
+                    "start_time": "14:25",
+                    "end_time": "15:10",
+                    "location": "Howrah Jn",
+                    "type": "other",
+                    "included": true
+                  },
+                  {
+                    "title": "12841 Coromandel Express to Visakhapatnam",
+                    "description": "AC 3-tier berths, bedding provided. Sunset over the Bengal and Odisha flatlands, then lights out. Food on the train is on you.",
+                    "start_time": "15:10",
+                    "end_time": null,
+                    "location": "Howrah to Visakhapatnam",
+                    "type": "transfer",
+                    "included": true
+                  }
+                ],
+                "meals": [],
+                "accommodation": "Overnight on the 12841 Coromandel Express (AC 3-tier berth)"
+              },
+              {
+                "day": 2,
+                "title": "Vizag: Ropeway, Submarine and a Beach Road Sunset",
+                "location": "Visakhapatnam",
+                "overview": "Roll into Vizag before dawn and go straight to bed: your room is booked from the night before. Then a hilltop ropeway, a real submarine on the beach and sunset on Beach Road.",
+                "activities": [
+                  {
+                    "title": "Arrive Visakhapatnam and straight to bed",
+                    "description": "The Coromandel pulls in at 04:20. A short transfer to Haritha Yatri Nivas, where your room has been held since the night before. Check in and sleep.",
+                    "start_time": "04:20",
+                    "end_time": "05:15",
+                    "location": "Visakhapatnam Jn to Haritha Yatri Nivas",
+                    "type": "accommodation",
+                    "included": true
+                  },
+                  {
+                    "title": "Late breakfast",
+                    "description": "South Indian breakfast once you're up: idli, vada, pesarattu and filter coffee.",
+                    "start_time": "09:00",
+                    "end_time": "10:00",
+                    "location": "Visakhapatnam",
+                    "type": "meal",
+                    "included": true
+                  },
+                  {
+                    "title": "Kailasagiri hilltop and ropeway",
+                    "description": "Ropeway up the hill (it runs 11:00–13:00) for the long view over the bay and the city's curve of beaches. The ropeway shuts for maintenance some weeks; if it's down, we drive up.",
+                    "start_time": "10:30",
+                    "end_time": "12:45",
+                    "location": "Kailasagiri",
+                    "type": "sightseeing",
+                    "included": true
+                  },
+                  {
+                    "title": "Andhra lunch",
+                    "description": "Rice, pappu, gongura pickle and a fish fry if you want it.",
+                    "start_time": "13:00",
+                    "end_time": "14:00",
+                    "location": "Beach Road",
+                    "type": "meal",
+                    "included": true
+                  },
+                  {
+                    "title": "INS Kursura submarine museum",
+                    "description": "Walk through a real Navy submarine parked on the sand. Closed Mondays.",
+                    "start_time": "14:15",
+                    "end_time": "15:15",
+                    "location": "INS Kursura, RK Beach",
+                    "type": "sightseeing",
+                    "included": true
+                  },
+                  {
+                    "title": "TU-142 aircraft museum",
+                    "description": "A retired Navy long-range patrol plane just across the road. Walk through it with the audio guide.",
+                    "start_time": "15:15",
+                    "end_time": "16:15",
+                    "location": "TU-142 Aircraft Museum, Beach Road",
+                    "type": "sightseeing",
+                    "included": true
+                  },
+                  {
+                    "title": "RK Beach and Beach Road at sunset",
+                    "description": "Walk the promenade, grab roasted corn and watch the light go pink over the Bay of Bengal. No swimming: paddling only.",
+                    "start_time": "16:30",
+                    "end_time": "18:15",
+                    "location": "RK Beach / Beach Road",
+                    "type": "free_time",
+                    "included": true
+                  },
+                  {
+                    "title": "Dinner",
+                    "description": "Seafood or veg Andhra thali in town, then back to the hotel.",
+                    "start_time": "19:30",
+                    "end_time": "21:00",
+                    "location": "Visakhapatnam",
+                    "type": "meal",
+                    "included": true
+                  }
+                ],
+                "meals": [
+                  "breakfast",
+                  "lunch",
+                  "dinner"
+                ],
+                "accommodation": "APTDC Haritha Yatri Nivas, Vizag (Deluxe AC twin room)"
+              },
+              {
+                "day": 3,
+                "title": "Vistadome Through the Eastern Ghats to Araku",
+                "location": "Araku Valley",
+                "overview": "The best seat in the trip: a glass-roofed Vistadome coach climbing through tunnels, bridges and coffee-green hills to Araku. Afternoon in the Tribal and Coffee museums.",
+                "activities": [
+                  {
+                    "title": "Check out with a packed breakfast",
+                    "description": "Early start. Bags go in the van, breakfast comes with you.",
+                    "start_time": "06:15",
+                    "end_time": "06:40",
+                    "location": "Haritha Yatri Nivas",
+                    "type": "meal",
+                    "included": true
+                  },
+                  {
+                    "title": "58501 Vistadome to Araku",
+                    "description": "Glass roof, big windows, dozens of tunnels through the Eastern Ghats. A 5-minute halt at Borra Guhalu around 09:40 (stay on board; we visit the caves on the way down).",
+                    "start_time": "07:00",
+                    "end_time": "11:00",
+                    "location": "Visakhapatnam to Araku",
+                    "type": "transfer",
+                    "included": true
+                  },
+                  {
+                    "title": "Check in and lunch",
+                    "description": "Our van meets the train at Araku and takes you to Haritha Hill Resort Mayuri. Lunch at the resort.",
+                    "start_time": "11:15",
+                    "end_time": "13:30",
+                    "location": "Haritha Hill Resort Mayuri, Araku",
+                    "type": "accommodation",
+                    "included": true
+                  },
+                  {
+                    "title": "Tribal Museum",
+                    "description": "The homes, crafts and dances of the valley's Adivasi communities.",
+                    "start_time": "14:30",
+                    "end_time": "15:45",
+                    "location": "Tribal Museum, Araku",
+                    "type": "sightseeing",
+                    "included": true
+                  },
+                  {
+                    "title": "Coffee Museum",
+                    "description": "The story of Araku coffee, from hill farms to cup. Coffee and chocolate to buy are on you.",
+                    "start_time": "16:00",
+                    "end_time": "17:15",
+                    "location": "Coffee Museum, Araku",
+                    "type": "sightseeing",
+                    "included": true
+                  },
+                  {
+                    "title": "Evening at the resort",
+                    "description": "Cool hill air, chai and an early night. Dinner at the resort.",
+                    "start_time": "17:30",
+                    "end_time": null,
+                    "location": "Haritha Hill Resort Mayuri",
+                    "type": "free_time",
+                    "included": true
+                  }
+                ],
+                "meals": [
+                  "breakfast",
+                  "lunch",
+                  "dinner"
+                ],
+                "accommodation": "APTDC Haritha Hill Resort Mayuri, Araku (Deluxe AC twin room)"
+              },
+              {
+                "day": 4,
+                "title": "Galikonda, Borra Caves and Up to Lambasingi",
+                "location": "Araku to Lambasingi",
+                "overview": "Viewpoint, waterfall, coffee and caves around Araku, then a long drive deeper into the hills to Lambasingi for the coldest night of the trip.",
+                "activities": [
+                  {
+                    "title": "Breakfast and check-out",
+                    "description": null,
+                    "start_time": "06:30",
+                    "end_time": "07:15",
+                    "location": "Haritha Hill Resort Mayuri",
+                    "type": "meal",
+                    "included": true
+                  },
+                  {
+                    "title": "Galikonda viewpoint",
+                    "description": "About 17 km out of Araku, the highest point around: ridge after ridge in the morning haze.",
+                    "start_time": "07:45",
+                    "end_time": "08:15",
+                    "location": "Galikonda",
+                    "type": "sightseeing",
+                    "included": true
+                  },
+                  {
+                    "title": "Chaparai falls",
+                    "description": "A short stop at the falls near Dumbriguda. The rocks are slippery, so we look rather than wade.",
+                    "start_time": "08:45",
+                    "end_time": "09:30",
+                    "location": "Chaparai, Dumbriguda",
+                    "type": "sightseeing",
+                    "included": true
+                  },
+                  {
+                    "title": "Ananthagiri coffee plantations",
+                    "description": "A walk through the coffee estates on the slopes around Ananthagiri.",
+                    "start_time": "10:15",
+                    "end_time": "11:00",
+                    "location": "Ananthagiri",
+                    "type": "sightseeing",
+                    "included": true
+                  },
+                  {
+                    "title": "Borra Caves",
+                    "description": "Down into a huge limestone cave of stalactites and stalagmites, before the ticket counter's 13:00–14:00 break.",
+                    "start_time": "11:15",
+                    "end_time": "12:45",
+                    "location": "Borra Caves",
+                    "type": "sightseeing",
+                    "included": true
+                  },
+                  {
+                    "title": "Lunch",
+                    "description": "Bamboo chicken is the local classic; veg options too.",
+                    "start_time": "13:00",
+                    "end_time": "14:00",
+                    "location": "Near Borra Caves",
+                    "type": "meal",
+                    "included": true
+                  },
+                  {
+                    "title": "Drive to Lambasingi",
+                    "description": "A long, winding afternoon drive through the hills (approx 4 hours). We reach after dark.",
+                    "start_time": "14:00",
+                    "end_time": "18:15",
+                    "location": "Borra Caves to Lambasingi",
+                    "type": "transfer",
+                    "included": true
+                  },
+                  {
+                    "title": "Check in, bonfire-weather dinner and early night",
+                    "description": "It gets close to freezing here on the coldest nights. Dinner at the resort, then sleep: the alarm is at 02:00.",
+                    "start_time": "18:15",
+                    "end_time": null,
+                    "location": "Haritha Hill Resort, Lambasingi",
+                    "type": "accommodation",
+                    "included": true
+                  }
+                ],
+                "meals": [
+                  "breakfast",
+                  "lunch",
+                  "dinner"
+                ],
+                "accommodation": "APTDC Haritha Hill Resort, Lambasingi (AC cottage, twin sharing)"
+              },
+              {
+                "day": 5,
+                "title": "Vanjangi Sunrise, Lambasingi Frost, Train Home",
+                "location": "Lambasingi to Visakhapatnam",
+                "overview": "A pre-dawn jeep and climb up Vanjangi hill for sunrise, back to Lambasingi's frosty fields, then down to Vizag for the night train.",
+                "activities": [
+                  {
+                    "title": "Pre-dawn start for Vanjangi",
+                    "description": "Hot tea and out the door. We confirm the exact time with the forest checkpost the evening before; walking is only allowed from 03:00.",
+                    "start_time": "02:30",
+                    "end_time": "04:00",
+                    "location": "Lambasingi to Vanjangi",
+                    "type": "transfer",
+                    "included": true
+                  },
+                  {
+                    "title": "Vanjangi hill sunrise",
+                    "description": "Jeep up the ghat road (private vehicles aren't allowed), then a climb on foot in the dark to the top. On many winter mornings the valleys below fill with cloud. It's weather, so no promises. No plastic allowed.",
+                    "start_time": "04:00",
+                    "end_time": "07:30",
+                    "location": "Vanjangi, near Paderu",
+                    "type": "activity",
+                    "included": true
+                  },
+                  {
+                    "title": "Breakfast back at the resort",
+                    "description": "Warm up with a hot breakfast and check out.",
+                    "start_time": "08:30",
+                    "end_time": "09:30",
+                    "location": "Haritha Hill Resort, Lambasingi",
+                    "type": "meal",
+                    "included": true
+                  },
+                  {
+                    "title": "Lambasingi fields and Thajangi reservoir",
+                    "description": "On the coldest mornings the grass around Lambasingi stays white with frost. Then a walk by Thajangi reservoir.",
+                    "start_time": "09:30",
+                    "end_time": "11:00",
+                    "location": "Lambasingi",
+                    "type": "sightseeing",
+                    "included": true
+                  },
+                  {
+                    "title": "Drive down to Vizag via Narsipatnam",
+                    "description": "About 115 km (approx 3–4 hours), with lunch on the way. We leave a generous buffer for the train.",
+                    "start_time": "11:00",
+                    "end_time": "16:30",
+                    "location": "Lambasingi to Visakhapatnam",
+                    "type": "transfer",
+                    "included": true
+                  },
+                  {
+                    "title": "Lunch on the way",
+                    "description": null,
+                    "start_time": "13:00",
+                    "end_time": "14:00",
+                    "location": "Narsipatnam area",
+                    "type": "meal",
+                    "included": true
+                  },
+                  {
+                    "title": "Early dinner near the station",
+                    "description": null,
+                    "start_time": "18:00",
+                    "end_time": "18:50",
+                    "location": "Visakhapatnam",
+                    "type": "meal",
+                    "included": true
+                  },
+                  {
+                    "title": "12842 Coromandel Express to Howrah",
+                    "description": "Be on the platform by 19:15. AC 3-tier berths, bedding provided.",
+                    "start_time": "19:45",
+                    "end_time": null,
+                    "location": "Visakhapatnam to Howrah",
+                    "type": "transfer",
+                    "included": true
+                  }
+                ],
+                "meals": [
+                  "breakfast",
+                  "lunch",
+                  "dinner"
+                ],
+                "accommodation": "Overnight on the 12842 Coromandel Express (AC 3-tier berth)"
+              },
+              {
+                "day": 6,
+                "title": "Back at Howrah",
+                "location": "Howrah Jn",
+                "overview": "Wake up to Odisha and Bengal sliding past, and pull into Howrah late morning.",
+                "activities": [
+                  {
+                    "title": "Arrive Howrah",
+                    "description": "The Coromandel reaches Howrah at 11:00. The trip ends on the platform. Breakfast on the train is on you.",
+                    "start_time": null,
+                    "end_time": "11:00",
+                    "location": "Howrah Jn",
+                    "type": "transfer",
+                    "included": true
+                  }
+                ],
+                "meals": [],
+                "accommodation": null
+              }
+            ]
+          },
+          "inclusions": [
+            {
+              "title": "AC 3-tier trains both ways",
+              "description": "12841 Coromandel Express Howrah–Visakhapatnam and 12842 back, booked as soon as the booking window opens."
+            },
+            {
+              "title": "Vistadome seat to Araku",
+              "description": "EV coach on the 58501 from Visakhapatnam to Araku, or a regular coach on the same train if EV sells out."
+            },
+            {
+              "title": "3 hotel nights, twin sharing",
+              "description": "APTDC Haritha Yatri Nivas in Vizag (booked from the night before for the 04:20 arrival), Haritha Hill Resort Mayuri in Araku and Haritha Hill Resort in Lambasingi."
+            },
+            {
+              "title": "Meals as listed",
+              "description": "4 breakfasts, 4 lunches and 4 dinners, from the Vizag breakfast on Day 2 to the early dinner on Day 5."
+            },
+            {
+              "title": "AC Tempo Traveller with driver",
+              "description": "All transfers and sightseeing in Vizag, Araku and Lambasingi, and the drive back down to Vizag."
+            },
+            {
+              "title": "Entry tickets and the Vanjangi jeep",
+              "description": "Kailasagiri ropeway, INS Kursura, TU-142 aircraft museum, Tribal Museum, Coffee Museum, Borra Caves, plus Vanjangi entry and the forest jeep."
+            },
+            {
+              "title": "Ghumbo trip lead",
+              "description": "With you from Howrah to Howrah."
+            }
+          ],
+          "exclusions": [
+            {
+              "title": "Food on the trains",
+              "description": "Meals and snacks on the Coromandel both ways."
+            },
+            {
+              "title": "Getting to Howrah",
+              "description": "Your own travel to the station on Day 1 and home from it on the last day."
+            },
+            {
+              "title": "Camera fees",
+              "description": "Phone or camera charges where levied, e.g. approx ₹25 at Borra Caves."
+            },
+            {
+              "title": "Shopping",
+              "description": "Araku coffee, chocolate and tribal crafts."
+            },
+            {
+              "title": "Personal expenses and tips",
+              "description": "Snacks, drinks, laundry and tips."
+            },
+            {
+              "title": "Travel insurance",
+              "description": "Recommended, not included."
+            }
+          ],
+          "assets": [
+            {
+              "label": "Araku from above",
+              "description": "Green hills and valley under cloud near Araku. Photo: Anshuman Panda on Pexels",
+              "type": "image",
+              "url": "https://cdn.ghumbo.com/catalog/trips/vizag-araku-valley/01-araku-from-above.jpg",
+              "thumbnail_url": "https://cdn.ghumbo.com/catalog/trips/vizag-araku-valley/01-araku-from-above-640.jpg",
+              "sort_order": 0
+            },
+            {
+              "label": "Train to Araku",
+              "description": "The train to Araku curving through the Eastern Ghats. Photo: Kiran Guha, CC BY-SA 4.0, via Wikimedia Commons",
+              "type": "image",
+              "url": "https://cdn.ghumbo.com/catalog/trips/vizag-araku-valley/02-train-to-araku.jpg",
+              "thumbnail_url": "https://cdn.ghumbo.com/catalog/trips/vizag-araku-valley/02-train-to-araku-640.jpg",
+              "sort_order": 1
+            },
+            {
+              "label": "Borra Caves",
+              "description": "Lit stalactite formations inside Borra Caves. Photo: rajaraman sundaram, CC BY 3.0, via Wikimedia Commons",
+              "type": "image",
+              "url": "https://cdn.ghumbo.com/catalog/trips/vizag-araku-valley/03-borra-caves.jpg",
+              "thumbnail_url": "https://cdn.ghumbo.com/catalog/trips/vizag-araku-valley/03-borra-caves-640.jpg",
+              "sort_order": 2
+            },
+            {
+              "label": "Hills around Araku",
+              "description": "Forested Eastern Ghats slopes on the way to Araku. Photo: Ebenezer Paul on Unsplash",
+              "type": "image",
+              "url": "https://cdn.ghumbo.com/catalog/trips/vizag-araku-valley/04-hills-around-araku.jpg",
+              "thumbnail_url": "https://cdn.ghumbo.com/catalog/trips/vizag-araku-valley/04-hills-around-araku-640.jpg",
+              "sort_order": 3
+            },
+            {
+              "label": "Vizag coastline",
+              "description": "Green headlands meeting the sea along the Visakhapatnam coast. Photo: Sayantan Das on Pexels",
+              "type": "image",
+              "url": "https://cdn.ghumbo.com/catalog/trips/vizag-araku-valley/05-vizag-coastline.jpg",
+              "thumbnail_url": "https://cdn.ghumbo.com/catalog/trips/vizag-araku-valley/05-vizag-coastline-640.jpg",
+              "sort_order": 4
+            },
+            {
+              "label": "INS Kursura",
+              "description": "The INS Kursura submarine museum on Beach Road, Visakhapatnam. Photo: Vizag Explore on Unsplash",
+              "type": "image",
+              "url": "https://cdn.ghumbo.com/catalog/trips/vizag-araku-valley/06-ins-kursura.jpg",
+              "thumbnail_url": "https://cdn.ghumbo.com/catalog/trips/vizag-araku-valley/06-ins-kursura-640.jpg",
+              "sort_order": 5
+            }
+          ],
+          "departures": [
+            {
+              "start_date": "2027-01-20",
+              "end_date": "2027-01-25",
+              "status": "open",
+              "is_peak": false,
+              "capacity": 12,
+              "currency": "inr",
+              "amount": "22599.00"
+            },
+            {
+              "start_date": "2027-12-22",
+              "end_date": "2027-12-27",
+              "status": "open",
+              "is_peak": true,
+              "capacity": 12,
+              "currency": "inr",
+              "amount": "22599.00"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

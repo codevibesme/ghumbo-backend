@@ -1,0 +1,2043 @@
+{
+  "country": {
+    "code": "IN",
+    "name": "India",
+    "status": "live",
+    "latitude": 20.5937,
+    "longitude": 78.9629,
+    "assets": [
+      {
+        "label": "Taj Mahal, Agra",
+        "description": "The Taj Mahal at sunrise. Photo: Yann; edited by Jim Carter, CC BY-SA 4.0, via Wikimedia Commons",
+        "type": "image",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Taj_Mahal_%28Edited%29.jpeg/1920px-Taj_Mahal_%28Edited%29.jpeg",
+        "thumbnail_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Taj_Mahal_%28Edited%29.jpeg/500px-Taj_Mahal_%28Edited%29.jpeg",
+        "sort_order": 0
+      },
+      {
+        "label": "Hawa Mahal, Jaipur",
+        "description": "East facade of the Hawa Mahal, Jaipur. Photo: Chainwit., CC BY-SA 4.0, via Wikimedia Commons",
+        "type": "image",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg/1920px-East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg",
+        "thumbnail_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg/500px-East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg",
+        "sort_order": 1
+      }
+    ]
+  },
+  "destinations": [
+    {
+      "slug": "odisha",
+      "name": "Odisha",
+      "status": "live",
+      "best_time": "Nov–Feb",
+      "overview": "Odisha is one overnight train from Howrah and feels a world away. On the coast, Puri's Jagannath Temple and its long beach sit an hour from the 13th-century Sun Temple at Konark, carved as a giant stone chariot with twenty-four wheels. Just south, Chilika is Asia's largest brackish-water lagoon, where Irrawaddy dolphins surface off Satapada and fishing boats drift past island shrines. Further down the coast, Gopalpur-on-Sea is an old port town gone quiet and breezy. Inland, the Eastern Ghats climb to Daringbadi, with pine forests, coffee gardens and frost on winter mornings. Come between November and February, when the coast is cool and dry and the hills are at their crispest.",
+      "latitude": 20.2961,
+      "longitude": 85.8245,
+      "assets": [
+        {
+          "label": "Konark Sun Temple",
+          "description": "The 13th-century Konark Sun Temple, Puri district. Photo: Ravi Mittal on Pexels",
+          "type": "image",
+          "url": "https://cdn.ghumbo.com/catalog/destinations/odisha/01-konark-sun-temple.jpg",
+          "thumbnail_url": "https://cdn.ghumbo.com/catalog/destinations/odisha/01-konark-sun-temple-640.jpg",
+          "sort_order": 0
+        },
+        {
+          "label": "Sunrise on Puri beach",
+          "description": "First light over the breaking waves on Puri beach. Photo: Rcrahul29, CC BY-SA 4.0, via Wikimedia Commons",
+          "type": "image",
+          "url": "https://cdn.ghumbo.com/catalog/destinations/odisha/02-sunrise-on-puri-beach.jpg",
+          "thumbnail_url": "https://cdn.ghumbo.com/catalog/destinations/odisha/02-sunrise-on-puri-beach-640.jpg",
+          "sort_order": 1
+        },
+        {
+          "label": "Kalijai Island, Chilika",
+          "description": "Kalijai Island and its temple in the middle of Chilika Lake, from above. Photo: Neeraj Pramanik on Unsplash",
+          "type": "image",
+          "url": "https://cdn.ghumbo.com/catalog/destinations/odisha/03-kalijai-island-chilika.jpg",
+          "thumbnail_url": "https://cdn.ghumbo.com/catalog/destinations/odisha/03-kalijai-island-chilika-640.jpg",
+          "sort_order": 2
+        },
+        {
+          "label": "Daringbadi mornings",
+          "description": "Mist over the forested valleys around Daringbadi. Photo: Shamba Datta on Pexels",
+          "type": "image",
+          "url": "https://cdn.ghumbo.com/catalog/destinations/odisha/04-daringbadi-mornings.jpg",
+          "thumbnail_url": "https://cdn.ghumbo.com/catalog/destinations/odisha/04-daringbadi-mornings-640.jpg",
+          "sort_order": 3
+        }
+      ],
+      "trips": [
+        {
+          "slug": "puri-konark-chilika",
+          "name": "Puri, Konark and Chilika",
+          "tagline": "Night train to the sea, a stone sun chariot at Konark and a dawn boat on Chilika.",
+          "tier": "standard",
+          "audience": "open",
+          "status": "live",
+          "overview": "Board the 12837 at Howrah after work and wake up in Puri. Your sea-beach room at OTDC Panthanivas is booked from the night before, so you check in straight off the train, shower and head out. Day one is Puri itself: the Jagannath Temple for Hindu travellers, and a real plan for everyone else, then sand, chai and the Swargadwar beachfront at dusk. Next morning we beat the heat to the Konark Sun Temple, a 13th-century chariot carved in stone, then hit Chandrabhaga beach and roll home along the Marine Drive. The last dawn is on Chilika: a country boat out of Satapada to look for Irrawaddy dolphins. The room stays yours until we leave for the 20:15 train, and you're back at Howrah by 05:15. 3A trains both ways, all meals in Odisha, an AC vehicle and a Ghumbo trip lead are in. A fully planned trip, taxes included.",
+          "duration_days": 5,
+          "duration_nights": 4,
+          "is_recommended": false,
+          "source_hubs": [
+            {
+              "name": "Howrah Jn",
+              "type": "station",
+              "city": "Kolkata",
+              "code": "HWH"
+            }
+          ],
+          "destination_hub": {
+            "name": "Puri",
+            "type": "station",
+            "city": "Puri",
+            "code": "PURI"
+          },
+          "stops": [
+            "Konark",
+            "Chilika"
+          ],
+          "best_time": "Oct–Mar",
+          "tags": [
+            {
+              "label": "Beach",
+              "description": null
+            },
+            {
+              "label": "Heritage",
+              "description": null
+            },
+            {
+              "label": "Wildlife",
+              "description": null
+            },
+            {
+              "label": "Train",
+              "description": null
+            }
+          ],
+          "highlights": [
+            {
+              "title": "DAY 2 · 09:30",
+              "description": "Lion's Gate and the Jagannath Temple, or a beach-and-bazaar morning if you're not Hindu."
+            },
+            {
+              "title": "DAY 2 · 16:30",
+              "description": "Swargadwar at dusk: salty wind, fried snacks and the whole town out on the sand."
+            },
+            {
+              "title": "DAY 3 · 08:00",
+              "description": "Konark's stone chariot wheels in soft morning light, before the crowds and the heat."
+            },
+            {
+              "title": "DAY 3 · 11:00",
+              "description": "Chandrabhaga beach, then the Marine Drive back to Puri with casuarinas on one side and surf on the other."
+            },
+            {
+              "title": "DAY 4 · 08:30",
+              "description": "A country boat out of Satapada where Chilika meets the sea, looking for Irrawaddy dolphins."
+            }
+          ],
+          "callouts": [
+            {
+              "title": "Jagannath Temple admits Hindus only",
+              "description": "Entry is for Hindus only, with no phones, cameras, leather or footwear inside. Free shoe and phone stands are near Lion's Gate. Darshan pauses for rituals, so timings shift. Non-Hindu travellers spend the morning with the trip lead on the beach and in the Swargadwar market instead."
+            },
+            {
+              "title": "Dolphins are wild",
+              "description": "Irrawaddy dolphins live in the Chilika mouth near Satapada, but sightings are never guaranteed. You get the boat ride either way, and we don't chase or crowd them."
+            },
+            {
+              "title": "Cyclone season, Oct–Nov",
+              "description": "October and November are the peak cyclone months on the Odisha coast. If a storm warning shuts the coast, you get a free move to another date or a refund of everything not yet spent."
+            },
+            {
+              "title": "Train times are re-checked",
+              "description": "The 12837 and 12838 times come from aggregator timetables. We re-check them before departure, and your coach and berth numbers are in the trip pack."
+            }
+          ],
+          "what_to_pack": [
+            {
+              "title": "Slip-on sandals",
+              "description": "Shoes come off at the temple and you'll be in and out of sand all day."
+            },
+            {
+              "title": "Modest temple clothes",
+              "description": "Cotton that covers shoulders and knees, and no leather belts or wallets for the temple."
+            },
+            {
+              "title": "Sun kit",
+              "description": "Cap, sunglasses and sunscreen for Konark's open courtyard and the Chilika boat."
+            },
+            {
+              "title": "A light jacket",
+              "description": "The 06:30 drive to Satapada and the open water can be cool in Dec–Jan."
+            },
+            {
+              "title": "Small cash",
+              "description": "₹10–100 notes for chai, snacks and the Swargadwar stalls."
+            }
+          ],
+          "meeting_instructions": [
+            {
+              "title": "Meet at Howrah at 21:45",
+              "description": "Meet your trip lead at Howrah Jn 45 minutes before the 12837 leaves at 22:30. The exact meeting point is in your trip pack."
+            },
+            {
+              "title": "Carry your ID",
+              "description": "Bring the photo ID you booked with. It's checked on the train."
+            },
+            {
+              "title": "Eat before you board",
+              "description": "Dinner on Day 1 is on you, so grab something before the train."
+            },
+            {
+              "title": "Running late",
+              "description": "Call your trip lead (the number is in your trip pack). The train won't wait, so aim to be at the platform by 22:00."
+            }
+          ],
+          "faq": [
+            {
+              "question": "I'm not Hindu. What do I do while others visit the temple?",
+              "answer": "The trip lead takes you along the beach and through the Swargadwar market and stalls near the temple. The Raghunandan Library rooftop is often cited as a view over the temple; we try it, but access isn't guaranteed."
+            },
+            {
+              "question": "Are the trains included?",
+              "answer": "Yes. 3A (AC 3-tier) both ways: 12837 Howrah 22:30 → Puri 07:30, and 12838 Puri 20:15 → Howrah 05:15. Tickets are booked as soon as the booking window opens, and your coach and berth are in the trip pack."
+            },
+            {
+              "question": "Where do I rest on the last day?",
+              "answer": "Your Panthanivas room is kept until we leave for the 20:15 train, so you can nap and shower after the Chilika morning."
+            },
+            {
+              "question": "When should I go?",
+              "answer": "Oct–Mar is the best weather. Oct–Nov carries a cyclone risk, covered by our weather terms. Rath Yatra (5 July 2027) brings huge crowds to Puri."
+            },
+            {
+              "question": "Is there a child fare?",
+              "answer": "No. It's one price per seat, and rooms are twin sharing."
+            },
+            {
+              "question": "What if Ghumbo cancels or the weather turns?",
+              "answer": "If we cancel, you choose a full refund or a free move to another date. If weather or road closures stop the trip, you get a free move or a refund of everything not yet spent."
+            }
+          ],
+          "itinerary": {
+            "days": [
+              {
+                "day": 1,
+                "title": "Night Train from Howrah",
+                "location": "Howrah",
+                "overview": "Meet your trip lead at Howrah and board the 12837 overnight to Puri.",
+                "activities": [
+                  {
+                    "title": "Meet at Howrah Jn",
+                    "description": "Find your trip lead at the meeting point in your trip pack. ID check and a quick hello with your fellow travellers.",
+                    "start_time": "21:45",
+                    "end_time": "22:15",
+                    "location": "Howrah Jn",
+                    "type": "other",
+                    "included": true
+                  },
+                  {
+                    "title": "12837 to Puri, 3A",
+                    "description": "Overnight in AC 3-tier. Bedding is provided on board.",
+                    "start_time": "22:30",
+                    "end_time": null,
+                    "location": "Howrah to Puri",
+                    "type": "transfer",
+                    "included": true
+                  }
+                ],
+                "meals": [],
+                "accommodation": "Overnight train, 3A (12837)"
+              },
+              {
+                "day": 2,
+                "title": "Jagannath, Sand and Swargadwar",
+                "location": "Puri",
+                "overview": "Straight from the train into your sea-beach room, then the temple (or the beach and bazaar) and a lazy afternoon by the water.",
+                "activities": [
+                  {
+                    "title": "Arrive Puri and check in",
+                    "description": "The 12837 is due at 07:30. A short AC transfer to OTDC Panthanivas. The room is booked from the night before, so it's ready when you walk in.",
+                    "start_time": "07:30",
+                    "end_time": "08:30",
+                    "location": "Puri station to Panthanivas",
+                    "type": "accommodation",
+                    "included": true
+                  },
+                  {
+                    "title": "Breakfast",
+                    "description": "Breakfast at the Panthanivas.",
+                    "start_time": "08:30",
+                    "end_time": "09:15",
+                    "location": "OTDC Panthanivas Puri",
+                    "type": "meal",
+                    "included": true
+                  },
+                  {
+                    "title": "Jagannath Temple (Hindus only)",
+                    "description": "The trip lead walks you to Lion's Gate and the free shoe and phone stands. No phones, cameras or leather inside. Darshan pauses for rituals, so timing can shift.",
+                    "start_time": "09:30",
+                    "end_time": "12:00",
+                    "location": "Jagannath Temple, Puri",
+                    "type": "sightseeing",
+                    "included": true
+                  },
+                  {
+                    "title": "Beach and bazaar morning (non-Hindu travellers)",
+                    "description": "A walk on the beach and through the Swargadwar market with the trip lead. We try the Raghunandan Library rooftop for a view over the temple, but access isn't guaranteed.",
+                    "start_time": "09:30",
+                    "end_time": "12:00",
+                    "location": "Puri beach and Swargadwar",
+                    "type": "activity",
+                    "included": true
+                  },
+                  {
+                    "title": "Odia lunch",
+                    "description": "Dalma, fish curry or a veg thali at a local restaurant.",
+                    "start_time": "12:30",
+                    "end_time": "13:30",
+                    "location": "Puri",
+                    "type": "meal",
+                    "included": true
+                  },
+                  {
+                    "title": "Rest at the Panthanivas",
+                    "description": "Nap off the train night in your room by the sea.",
+                    "start_time": "13:30",
+                    "end_time": "16:00",
+                    "location": "OTDC Panthanivas Puri",
+                    "type": "free_time",
+                    "included": true
+                  },
+                  {
+                    "title": "Puri beach and Swargadwar at dusk",
+                    "description": "Walk the sand to Swargadwar as the town comes out: snack stalls, chai and the sun dropping over the water. Paddle only, and stay where the lifeguards are.",
+                    "start_time": "16:30",
+                    "end_time": "19:00",
+                    "location": "Swargadwar, Puri",
+                    "type": "sightseeing",
+                    "included": true
+                  },
+                  {
+                    "title": "Dinner",
+                    "description": "Seafood or veg dinner near the beach.",
+                    "start_time": "20:00",
+                    "end_time": "21:00",
+                    "location": "Puri",
+                    "type": "meal",
+                    "included": true
+                  }
+                ],
+                "meals": [
+                  "breakfast",
+                  "lunch",
+                  "dinner"
+                ],
+                "accommodation": "OTDC Panthanivas Puri, sea beach (AC twin, booked from the night before)"
+              },
+              {
+                "day": 3,
+                "title": "Konark Sun Temple and the Marine Drive",
+                "location": "Konark & Marine Drive",
+                "overview": "An early run up the coast to Konark's stone chariot, a stop at Chandrabhaga beach and the scenic Marine Drive back.",
+                "activities": [
+                  {
+                    "title": "Early breakfast",
+                    "description": "Breakfast at the Panthanivas before the heat builds.",
+                    "start_time": "06:15",
+                    "end_time": "07:00",
+                    "location": "OTDC Panthanivas Puri",
+                    "type": "meal",
+                    "included": true
+                  },
+                  {
+                    "title": "Drive to Konark",
+                    "description": "AC vehicle along the coast, about 35 km.",
+                    "start_time": "07:00",
+                    "end_time": "08:00",
+                    "location": "Puri to Konark",
+                    "type": "transfer",
+                    "included": true
+                  },
+                  {
+                    "title": "Konark Sun Temple",
+                    "description": "The 13th-century temple built as the sun god's chariot: 24 carved wheels, seven stone horses and walls covered in carvings. Your trip lead walks you round.",
+                    "start_time": "08:00",
+                    "end_time": "10:30",
+                    "location": "Konark Sun Temple",
+                    "type": "sightseeing",
+                    "included": true
+                  },
+                  {
+                    "title": "Chandrabhaga beach",
+                    "description": "A wide, quiet beach where the Chandrabhaga meets the sea, a few minutes from the temple. Coconut water and a stretch on the sand.",
+                    "start_time": "10:45",
+                    "end_time": "11:45",
+                    "location": "Chandrabhaga, Konark",
+                    "type": "sightseeing",
+                    "included": true
+                  },
+                  {
+                    "title": "Marine Drive back to Puri",
+                    "description": "The coast road between casuarina groves and the sea, with photo stops on the way.",
+                    "start_time": "11:45",
+                    "end_time": "13:00",
+                    "location": "Konark–Puri Marine Drive",
+                    "type": "transfer",
+                    "included": true
+                  },
+                  {
+                    "title": "Lunch",
+                    "description": "Lunch back in Puri.",
+                    "start_time": "13:00",
+                    "end_time": "14:00",
+                    "location": "Puri",
+                    "type": "meal",
+                    "included": true
+                  },
+                  {
+                    "title": "Free afternoon",
+                    "description": "Beach, a nap or shopping for pattachitra and Puri's sweets. The trip lead has tips.",
+                    "start_time": "14:00",
+                    "end_time": "19:30",
+                    "location": "Puri",
+                    "type": "free_time",
+                    "included": true
+                  },
+                  {
+                    "title": "Dinner",
+                    "description": "Dinner together in Puri.",
+                    "start_time": "20:00",
+                    "end_time": "21:00",
+                    "location": "Puri",
+                    "type": "meal",
+                    "included": true
+                  }
+                ],
+                "meals": [
+                  "breakfast",
+                  "lunch",
+                  "dinner"
+                ],
+                "accommodation": "OTDC Panthanivas Puri, sea beach (AC twin)"
+              },
+              {
+                "day": 4,
+                "title": "Dawn on Chilika and the Train Home",
+                "location": "Satapada (Chilika) & Puri",
+                "overview": "An early drive to Satapada for a boat out to the Chilika mouth, then a slow afternoon in your room before the night train.",
+                "activities": [
+                  {
+                    "title": "Drive to Satapada",
+                    "description": "Leave at 06:30 with a packed breakfast. About 50 km, roughly 1.5 h.",
+                    "start_time": "06:30",
+                    "end_time": "08:00",
+                    "location": "Puri to Satapada",
+                    "type": "transfer",
+                    "included": true
+                  },
+                  {
+                    "title": "Chilika dolphin boat",
+                    "description": "A shared country boat from Satapada towards the lake mouth, where Irrawaddy dolphins live. Sightings aren't guaranteed; the lagoon at morning is worth it anyway.",
+                    "start_time": "08:30",
+                    "end_time": "10:00",
+                    "location": "Satapada, Chilika Lake",
+                    "type": "activity",
+                    "included": true
+                  },
+                  {
+                    "title": "Drive back to Puri",
+                    "description": "Back to the Panthanivas by about 13:00.",
+                    "start_time": "10:30",
+                    "end_time": "12:30",
+                    "location": "Satapada to Puri",
+                    "type": "transfer",
+                    "included": true
+                  },
+                  {
+                    "title": "Lunch",
+                    "description": "Lunch in Puri.",
+                    "start_time": "13:00",
+                    "end_time": "14:00",
+                    "location": "Puri",
+                    "type": "meal",
+                    "included": true
+                  },
+                  {
+                    "title": "Room time and last beach walk",
+                    "description": "Your room is kept until we leave for the station. Nap, pack and take a final walk on the sand.",
+                    "start_time": "14:00",
+                    "end_time": "18:30",
+                    "location": "OTDC Panthanivas Puri",
+                    "type": "free_time",
+                    "included": true
+                  },
+                  {
+                    "title": "Early dinner",
+                    "description": "A sit-down dinner before the train.",
+                    "start_time": "18:30",
+                    "end_time": "19:30",
+                    "location": "Puri",
+                    "type": "meal",
+                    "included": true
+                  },
+                  {
+                    "title": "12838 to Howrah, 3A",
+                    "description": "Short transfer to Puri station for the 20:15 overnight to Howrah.",
+                    "start_time": "19:30",
+                    "end_time": "20:15",
+                    "location": "Puri station",
+                    "type": "transfer",
+                    "included": true
+                  }
+                ],
+                "meals": [
+                  "breakfast",
+                  "lunch",
+                  "dinner"
+                ],
+                "accommodation": "Overnight train, 3A (12838)"
+              },
+              {
+                "day": 5,
+                "title": "Back at Howrah",
+                "location": "Howrah",
+                "overview": "The 12838 is due into Howrah at 05:15. Home in time for a shower before work.",
+                "activities": [
+                  {
+                    "title": "Arrive Howrah Jn",
+                    "description": "The 12838 is due at 05:15. The trip ends on the platform.",
+                    "start_time": "05:15",
+                    "end_time": "05:30",
+                    "location": "Howrah Jn",
+                    "type": "transfer",
+                    "included": true
+                  }
+                ],
+                "meals": [],
+                "accommodation": null
+              }
+            ]
+          },
+          "inclusions": [
+            {
+              "title": "3A trains both ways",
+              "description": "12837 Howrah → Puri and 12838 Puri → Howrah in AC 3-tier, booked as soon as the booking window opens."
+            },
+            {
+              "title": "2 nights at OTDC Panthanivas Puri",
+              "description": "Sea-beach AC twin room, booked from the night before so you check in on arrival, and kept until the last evening's train."
+            },
+            {
+              "title": "All meals in Odisha",
+              "description": "Breakfast, lunch and dinner from Day 2 breakfast to Day 4 dinner."
+            },
+            {
+              "title": "AC vehicle with driver",
+              "description": "Station transfers, the Konark and Marine Drive day and the Satapada run."
+            },
+            {
+              "title": "Konark ticket and Chilika boat",
+              "description": "Konark Sun Temple entry at Indian-national rates and a shared dolphin boat at Satapada."
+            },
+            {
+              "title": "Ghumbo trip lead",
+              "description": "With you from Howrah on Day 1 to Howrah on Day 5."
+            }
+          ],
+          "exclusions": [
+            {
+              "title": "Dinner on Day 1 and food on trains",
+              "description": "Eat before boarding at Howrah; on-board snacks are on you."
+            },
+            {
+              "title": "Temple offerings and donations",
+              "description": "Prasad, offerings and anything paid to temple priests."
+            },
+            {
+              "title": "Foreign-national ticket rates",
+              "description": "Non-Indian passport holders pay more at Konark (approx ₹600 against ₹40)."
+            },
+            {
+              "title": "Konark light and sound show",
+              "description": "Optional and not on the plan."
+            },
+            {
+              "title": "Personal expenses and tips",
+              "description": "Shopping, extra snacks, tips and travel insurance."
+            }
+          ],
+          "assets": [
+            {
+              "label": "Konark Sun Temple",
+              "description": "The 13th-century Konark Sun Temple, Puri district. Photo: Ravi Mittal on Pexels",
+              "type": "image",
+              "url": "https://cdn.ghumbo.com/catalog/trips/puri-konark-chilika/01-konark-sun-temple.jpg",
+              "thumbnail_url": "https://cdn.ghumbo.com/catalog/trips/puri-konark-chilika/01-konark-sun-temple-640.jpg",
+              "sort_order": 0
+            },
+            {
+              "label": "The Konark wheel",
+              "description": "One of the carved stone chariot wheels of the Konark Sun Temple. Photo: Ashish Kumar Senapati on Unsplash",
+              "type": "image",
+              "url": "https://cdn.ghumbo.com/catalog/trips/puri-konark-chilika/02-the-konark-wheel.jpg",
+              "thumbnail_url": "https://cdn.ghumbo.com/catalog/trips/puri-konark-chilika/02-the-konark-wheel-640.jpg",
+              "sort_order": 1
+            },
+            {
+              "label": "Jagannath Temple, Puri",
+              "description": "The Jagannath Temple spires above its outer wall in Puri. Photo: OneZero Studio on Pexels",
+              "type": "image",
+              "url": "https://cdn.ghumbo.com/catalog/trips/puri-konark-chilika/03-jagannath-temple-puri.jpg",
+              "thumbnail_url": "https://cdn.ghumbo.com/catalog/trips/puri-konark-chilika/03-jagannath-temple-puri-640.jpg",
+              "sort_order": 2
+            },
+            {
+              "label": "Fishing boats at Puri",
+              "description": "Fishermen launching wooden boats at sunrise on Puri beach. Photo: Phadke09, CC BY-SA 4.0, via Wikimedia Commons",
+              "type": "image",
+              "url": "https://cdn.ghumbo.com/catalog/trips/puri-konark-chilika/04-fishing-boats-at-puri.jpg",
+              "thumbnail_url": "https://cdn.ghumbo.com/catalog/trips/puri-konark-chilika/04-fishing-boats-at-puri-640.jpg",
+              "sort_order": 3
+            },
+            {
+              "label": "Kalijai Island, Chilika",
+              "description": "Kalijai Island and its temple in the middle of Chilika Lake, from above. Photo: Neeraj Pramanik on Unsplash",
+              "type": "image",
+              "url": "https://cdn.ghumbo.com/catalog/trips/puri-konark-chilika/05-kalijai-island-chilika.jpg",
+              "thumbnail_url": "https://cdn.ghumbo.com/catalog/trips/puri-konark-chilika/05-kalijai-island-chilika-640.jpg",
+              "sort_order": 4
+            },
+            {
+              "label": "Out on Chilika",
+              "description": "A boatman poling a wooden boat across Chilika Lake. Photo: Prashant Brahmbhatt on Unsplash",
+              "type": "image",
+              "url": "https://cdn.ghumbo.com/catalog/trips/puri-konark-chilika/06-out-on-chilika.jpg",
+              "thumbnail_url": "https://cdn.ghumbo.com/catalog/trips/puri-konark-chilika/06-out-on-chilika-640.jpg",
+              "sort_order": 5
+            }
+          ],
+          "departures": [
+            {
+              "start_date": "2027-01-22",
+              "end_date": "2027-01-26",
+              "status": "open",
+              "is_peak": false,
+              "capacity": 12,
+              "currency": "inr",
+              "amount": "14299.00"
+            },
+            {
+              "start_date": "2027-02-11",
+              "end_date": "2027-02-15",
+              "status": "open",
+              "is_peak": false,
+              "capacity": 12,
+              "currency": "inr",
+              "amount": "14299.00"
+            },
+            {
+              "start_date": "2027-03-25",
+              "end_date": "2027-03-29",
+              "status": "open",
+              "is_peak": false,
+              "capacity": 12,
+              "currency": "inr",
+              "amount": "14299.00"
+            },
+            {
+              "start_date": "2027-10-27",
+              "end_date": "2027-10-31",
+              "status": "open",
+              "is_peak": true,
+              "capacity": 12,
+              "currency": "inr",
+              "amount": "14299.00"
+            },
+            {
+              "start_date": "2027-11-03",
+              "end_date": "2027-11-07",
+              "status": "open",
+              "is_peak": false,
+              "capacity": 12,
+              "currency": "inr",
+              "amount": "14299.00"
+            },
+            {
+              "start_date": "2027-11-12",
+              "end_date": "2027-11-16",
+              "status": "open",
+              "is_peak": false,
+              "capacity": 12,
+              "currency": "inr",
+              "amount": "14299.00"
+            },
+            {
+              "start_date": "2027-12-23",
+              "end_date": "2027-12-27",
+              "status": "open",
+              "is_peak": true,
+              "capacity": 12,
+              "currency": "inr",
+              "amount": "14299.00"
+            }
+          ]
+        },
+        {
+          "slug": "daringbadi-gopalpur",
+          "name": "Daringbadi and Gopalpur-on-Sea",
+          "tagline": "Frosty pine mornings in Odisha's hills, then a last evening on the beach at Gopalpur.",
+          "tier": "standard",
+          "audience": "open",
+          "status": "live",
+          "overview": "Odisha's hill town sits at about 915 m in Kandhamal, and in winter its meadows wake up white with frost. Take the 12863 from Howrah, wake in Brahmapur and ride the hairpin ghats up through Surada. Two nights at The Hill Resorts Daringbadi give you a coffee garden, a pine forest that smells of resin, sunset over Silent Valley, the steps down to Midubanda waterfall and an afternoon by the Doluri river. On the last morning you're out early for the frost, then it's down the ghats in daylight to Gopalpur-on-Sea for an afternoon on the sand, with a beach-hotel room for a shower and dinner before the 23:50 train. 3A trains both ways, all meals in Odisha, AC vehicles and a Ghumbo trip lead are in. A fully planned trip, taxes included. Runs Nov–Feb only.",
+          "duration_days": 5,
+          "duration_nights": 4,
+          "is_recommended": false,
+          "source_hubs": [
+            {
+              "name": "Howrah Jn",
+              "type": "station",
+              "city": "Kolkata",
+              "code": "HWH"
+            }
+          ],
+          "destination_hub": {
+            "name": "Brahmapur",
+            "type": "station",
+            "city": "Berhampur",
+            "code": "BAM"
+          },
+          "stops": [
+            "Daringbadi",
+            "Gopalpur-on-Sea"
+          ],
+          "best_time": "Nov–Feb",
+          "tags": [
+            {
+              "label": "Hills",
+              "description": null
+            },
+            {
+              "label": "Beach",
+              "description": null
+            },
+            {
+              "label": "Nature",
+              "description": null
+            },
+            {
+              "label": "Train",
+              "description": null
+            }
+          ],
+          "highlights": [
+            {
+              "title": "DAY 2 · 14:00",
+              "description": "Rows of coffee bushes at Daringbadi's 57-hectare coffee garden."
+            },
+            {
+              "title": "DAY 2 · 16:30",
+              "description": "Sunset over the folded hills of Silent Valley, a couple of kilometres from town."
+            },
+            {
+              "title": "DAY 3 · 10:00",
+              "description": "Down about 167 steps to Midubanda waterfall, deep in the forest."
+            },
+            {
+              "title": "DAY 4 · 06:00",
+              "description": "Crunchy frost on the meadows and your breath in the air on a dawn walk."
+            },
+            {
+              "title": "DAY 4 · 14:30",
+              "description": "From hill chill to warm sand: an afternoon on the beach at Gopalpur-on-Sea."
+            }
+          ],
+          "callouts": [
+            {
+              "title": "Frost, not snow",
+              "description": "Dec–Jan nights drop near or below 0 °C and the meadows often frost over by dawn. Daringbadi does not get snow, and frost isn't guaranteed on any given morning."
+            },
+            {
+              "title": "Patchy network, few ATMs",
+              "description": "Mobile data is weak outside town and there are only a couple of ATMs. Carry enough cash for snacks and shopping, and tell family you may be offline."
+            },
+            {
+              "title": "Daylight on the ghats",
+              "description": "The road up from Brahmapur has many hairpins, so we never drive it after dark. The drive takes about 3 to 4.5 h depending on the road; the plan bends around that."
+            },
+            {
+              "title": "Train times are re-checked",
+              "description": "The 12863 and 12842 times come from aggregator timetables. We re-check them before departure, and your coach and berth numbers are in the trip pack. The return reaches Howrah at 11:00, so plan for a late morning."
+            }
+          ],
+          "what_to_pack": [
+            {
+              "title": "Proper warm layers",
+              "description": "Thermals, a fleece and a padded jacket, plus a cap and gloves for the frost walk."
+            },
+            {
+              "title": "Shoes with grip",
+              "description": "The Midubanda steps and river rocks can be slippery."
+            },
+            {
+              "title": "Beach kit",
+              "description": "Flip-flops, sunscreen and a change of clothes for Gopalpur."
+            },
+            {
+              "title": "Cash",
+              "description": "Enough for snacks, tips and shopping. ATMs are few and cards rarely work."
+            },
+            {
+              "title": "Power bank and offline maps",
+              "description": "Power and network can both be patchy in the hills."
+            },
+            {
+              "title": "Motion-sickness tablets",
+              "description": "If winding roads bother you, the ghat drive has plenty of bends."
+            }
+          ],
+          "meeting_instructions": [
+            {
+              "title": "Meet at Howrah at 22:00",
+              "description": "Meet your trip lead at Howrah Jn 45 minutes before the 12863 leaves at 22:45. The exact meeting point is in your trip pack."
+            },
+            {
+              "title": "Carry your ID",
+              "description": "Bring the photo ID you booked with. It's checked on the train."
+            },
+            {
+              "title": "Eat before you board",
+              "description": "Dinner on Day 1 is on you, so grab something before the train."
+            },
+            {
+              "title": "Running late",
+              "description": "Call your trip lead (the number is in your trip pack). The train won't wait."
+            }
+          ],
+          "faq": [
+            {
+              "question": "Will it snow?",
+              "answer": "No. Daringbadi gets frost on cold winter mornings, especially in Dec–Jan, not snow."
+            },
+            {
+              "question": "Are the trains included?",
+              "answer": "Yes. 3A (AC 3-tier) both ways: 12863 Howrah 22:45 → Brahmapur 07:20, and 12842 Brahmapur 23:50 → Howrah 11:00. Tickets are booked as soon as the booking window opens, and your coach and berth are in the trip pack."
+            },
+            {
+              "question": "Where do I freshen up before the night train?",
+              "answer": "We hold a room at a Gopalpur beach hotel for the last afternoon and evening, so you can shower, change and have dinner before the 23:50 train."
+            },
+            {
+              "question": "Why only Nov–Feb?",
+              "answer": "That's when the hills are cool and clear and frost is likely. Out of season, Midubanda can be thin and the ghats are slippery in the rains."
+            },
+            {
+              "question": "Can foreign nationals join?",
+              "answer": "Tell us when you book. Kandhamal has had restrictions on foreign visitors in the past, so we check with local police before confirming."
+            },
+            {
+              "question": "What if Ghumbo cancels or the weather turns?",
+              "answer": "If we cancel, you choose a full refund or a free move to another date. If weather, landslides or road closures stop the trip, you get a free move or a refund of everything not yet spent."
+            }
+          ],
+          "itinerary": {
+            "days": [
+              {
+                "day": 1,
+                "title": "Night Train from Howrah",
+                "location": "Howrah",
+                "overview": "Meet your trip lead at Howrah and board the 12863 overnight to Brahmapur.",
+                "activities": [
+                  {
+                    "title": "Meet at Howrah Jn",
+                    "description": "Find your trip lead at the meeting point in your trip pack. ID check and a quick hello with your fellow travellers.",
+                    "start_time": "22:00",
+                    "end_time": "22:30",
+                    "location": "Howrah Jn",
+                    "type": "other",
+                    "included": true
+                  },
+                  {
+                    "title": "12863 to Brahmapur, 3A",
+                    "description": "Overnight in AC 3-tier. Bedding is provided on board.",
+                    "start_time": "22:45",
+                    "end_time": null,
+                    "location": "Howrah to Brahmapur",
+                    "type": "transfer",
+                    "included": true
+                  }
+                ],
+                "meals": [],
+                "accommodation": "Overnight train, 3A (12863)"
+              },
+              {
+                "day": 2,
+                "title": "Up the Ghats: Coffee and Silent Valley",
+                "location": "Daringbadi",
+                "overview": "Breakfast in Brahmapur, the hairpin climb to Daringbadi, then coffee bushes, Hill View Park and sunset over Silent Valley.",
+                "activities": [
+                  {
+                    "title": "Arrive Brahmapur and breakfast",
+                    "description": "The 12863 is due at 07:20. Breakfast near the station while the vehicles load up.",
+                    "start_time": "07:20",
+                    "end_time": "08:15",
+                    "location": "Brahmapur (Berhampur)",
+                    "type": "meal",
+                    "included": true
+                  },
+                  {
+                    "title": "Drive up to Daringbadi",
+                    "description": "About 120 km via Surada, the last stretch on hairpin ghats. Allow 3 to 4.5 h with a tea stop.",
+                    "start_time": "08:15",
+                    "end_time": "12:00",
+                    "location": "Brahmapur to Daringbadi",
+                    "type": "transfer",
+                    "included": true
+                  },
+                  {
+                    "title": "Check in and lunch",
+                    "description": "Check in at The Hill Resorts Daringbadi and have a hot lunch.",
+                    "start_time": "12:00",
+                    "end_time": "13:45",
+                    "location": "The Hill Resorts Daringbadi",
+                    "type": "accommodation",
+                    "included": true
+                  },
+                  {
+                    "title": "Daringbadi coffee garden",
+                    "description": "Walk the rows of the government coffee garden, about 57 hectares on the edge of town.",
+                    "start_time": "14:00",
+                    "end_time": "15:00",
+                    "location": "Coffee garden, Daringbadi",
+                    "type": "sightseeing",
+                    "included": true
+                  },
+                  {
+                    "title": "Hill View Park and the butterfly park",
+                    "description": "Gardens and a lookout over the hills, with the butterfly park next door.",
+                    "start_time": "15:00",
+                    "end_time": "16:15",
+                    "location": "Hill View Park, Daringbadi",
+                    "type": "sightseeing",
+                    "included": true
+                  },
+                  {
+                    "title": "Sunset at Silent Valley",
+                    "description": "About 2 km out of town, the Sunset Point looks over a quiet fold of hills. Bring a layer; it cools fast.",
+                    "start_time": "16:30",
+                    "end_time": "17:30",
+                    "location": "Silent Valley / Sunset Point",
+                    "type": "sightseeing",
+                    "included": true
+                  },
+                  {
+                    "title": "Dinner",
+                    "description": "Hot dinner at the resort or a local kitchen in town.",
+                    "start_time": "19:30",
+                    "end_time": "20:30",
+                    "location": "Daringbadi",
+                    "type": "meal",
+                    "included": true
+                  }
+                ],
+                "meals": [
+                  "breakfast",
+                  "lunch",
+                  "dinner"
+                ],
+                "accommodation": "The Hill Resorts Daringbadi (twin room, attached bath)"
+              },
+              {
+                "day": 3,
+                "title": "Pine Forest, Midubanda and the Doluri",
+                "location": "Daringbadi",
+                "overview": "A full day out in the woods: pines in the morning, a forest waterfall at midday and a slow afternoon by the river.",
+                "activities": [
+                  {
+                    "title": "Breakfast",
+                    "description": "Breakfast at the resort.",
+                    "start_time": "07:30",
+                    "end_time": "08:15",
+                    "location": "The Hill Resorts Daringbadi",
+                    "type": "meal",
+                    "included": true
+                  },
+                  {
+                    "title": "Pine forest walk",
+                    "description": "Tall pines, needle-soft ground and cold, resin-scented air on an easy walk.",
+                    "start_time": "08:30",
+                    "end_time": "09:30",
+                    "location": "Pine forest, Daringbadi",
+                    "type": "activity",
+                    "included": true
+                  },
+                  {
+                    "title": "Midubanda waterfall",
+                    "description": "About 15–16 km out, then roughly 167 steps down through the forest to the falls. The flow varies with the season.",
+                    "start_time": "10:00",
+                    "end_time": "12:30",
+                    "location": "Midubanda waterfall",
+                    "type": "sightseeing",
+                    "included": true
+                  },
+                  {
+                    "title": "Lunch",
+                    "description": "Lunch back in town.",
+                    "start_time": "13:00",
+                    "end_time": "14:00",
+                    "location": "Daringbadi",
+                    "type": "meal",
+                    "included": true
+                  },
+                  {
+                    "title": "Doluri river",
+                    "description": "A slow afternoon on the riverbank. Sit, skim stones and soak up the winter sun.",
+                    "start_time": "14:30",
+                    "end_time": "16:30",
+                    "location": "Doluri river",
+                    "type": "sightseeing",
+                    "included": true
+                  },
+                  {
+                    "title": "Free evening",
+                    "description": "Back before dark. Warm up, play cards or stargaze if the sky is clear.",
+                    "start_time": "17:00",
+                    "end_time": "19:30",
+                    "location": "The Hill Resorts Daringbadi",
+                    "type": "free_time",
+                    "included": true
+                  },
+                  {
+                    "title": "Dinner",
+                    "description": "Hot dinner at the resort or a local kitchen in town.",
+                    "start_time": "19:30",
+                    "end_time": "20:30",
+                    "location": "Daringbadi",
+                    "type": "meal",
+                    "included": true
+                  }
+                ],
+                "meals": [
+                  "breakfast",
+                  "lunch",
+                  "dinner"
+                ],
+                "accommodation": "The Hill Resorts Daringbadi (twin room, attached bath)"
+              },
+              {
+                "day": 4,
+                "title": "Frost at Dawn, Sea by Afternoon",
+                "location": "Daringbadi & Gopalpur-on-Sea",
+                "overview": "Out early for the frost, down the ghats in daylight and onto the beach at Gopalpur, with a room for a shower and dinner before the night train.",
+                "activities": [
+                  {
+                    "title": "Dawn frost walk",
+                    "description": "Out at first light across the meadows, where winter mornings often bring a layer of frost. Not guaranteed, and never snow.",
+                    "start_time": "06:00",
+                    "end_time": "07:15",
+                    "location": "Daringbadi",
+                    "type": "activity",
+                    "included": true
+                  },
+                  {
+                    "title": "Breakfast and check-out",
+                    "description": "Hot breakfast, then bags into the vehicle.",
+                    "start_time": "07:30",
+                    "end_time": "09:30",
+                    "location": "The Hill Resorts Daringbadi",
+                    "type": "meal",
+                    "included": true
+                  },
+                  {
+                    "title": "Drive down to Gopalpur-on-Sea",
+                    "description": "About 133 km, roughly 3.5–4 h, with the ghat section done in full daylight.",
+                    "start_time": "09:30",
+                    "end_time": "13:30",
+                    "location": "Daringbadi to Gopalpur-on-Sea",
+                    "type": "transfer",
+                    "included": true
+                  },
+                  {
+                    "title": "Lunch and beach-hotel room",
+                    "description": "Lunch, then your room at a Gopalpur beach hotel, held for the afternoon and evening to shower and rest.",
+                    "start_time": "13:30",
+                    "end_time": "14:30",
+                    "location": "Gopalpur-on-Sea",
+                    "type": "accommodation",
+                    "included": true
+                  },
+                  {
+                    "title": "Gopalpur beach afternoon",
+                    "description": "A quiet, wide beach, a world away from the hills that morning. Paddle only and keep to waist depth or less.",
+                    "start_time": "14:30",
+                    "end_time": "18:00",
+                    "location": "Gopalpur-on-Sea beach",
+                    "type": "free_time",
+                    "included": true
+                  },
+                  {
+                    "title": "Dinner",
+                    "description": "Seafood or veg dinner by the sea.",
+                    "start_time": "20:00",
+                    "end_time": "21:00",
+                    "location": "Gopalpur-on-Sea",
+                    "type": "meal",
+                    "included": true
+                  },
+                  {
+                    "title": "Transfer to Brahmapur and 12842, 3A",
+                    "description": "About 16 km to Brahmapur station for the Coromandel Express at 23:50.",
+                    "start_time": "22:30",
+                    "end_time": "23:50",
+                    "location": "Gopalpur to Brahmapur station",
+                    "type": "transfer",
+                    "included": true
+                  }
+                ],
+                "meals": [
+                  "breakfast",
+                  "lunch",
+                  "dinner"
+                ],
+                "accommodation": "Overnight train, 3A (12842), with a Gopalpur beach-hotel room held for the afternoon and evening"
+              },
+              {
+                "day": 5,
+                "title": "Back at Howrah",
+                "location": "Howrah",
+                "overview": "A slow morning on the train. The 12842 is due into Howrah at 11:00.",
+                "activities": [
+                  {
+                    "title": "Arrive Howrah Jn",
+                    "description": "The 12842 is due at 11:00. The trip ends on the platform.",
+                    "start_time": "11:00",
+                    "end_time": "11:15",
+                    "location": "Howrah Jn",
+                    "type": "transfer",
+                    "included": true
+                  }
+                ],
+                "meals": [],
+                "accommodation": null
+              }
+            ]
+          },
+          "inclusions": [
+            {
+              "title": "3A trains both ways",
+              "description": "12863 Howrah → Brahmapur and 12842 Brahmapur → Howrah in AC 3-tier, booked as soon as the booking window opens."
+            },
+            {
+              "title": "2 nights at The Hill Resorts Daringbadi",
+              "description": "Twin room with attached bath, twin sharing."
+            },
+            {
+              "title": "Gopalpur beach-hotel room",
+              "description": "Held for the last afternoon and evening to shower, rest and change before the night train."
+            },
+            {
+              "title": "All meals in Odisha",
+              "description": "Breakfast, lunch and dinner from Day 2 breakfast to Day 4 dinner."
+            },
+            {
+              "title": "AC vehicles with drivers",
+              "description": "AC Tempo Traveller, or AC SUVs on the hairpin ghats, for every transfer and sightseeing run. Daylight driving only on the ghats."
+            },
+            {
+              "title": "Ghumbo trip lead",
+              "description": "With you from Howrah on Day 1 to Howrah on Day 5."
+            }
+          ],
+          "exclusions": [
+            {
+              "title": "Dinner on Day 1 and food on trains",
+              "description": "Eat before boarding at Howrah; breakfast on the way home is on you."
+            },
+            {
+              "title": "Optional extras",
+              "description": "The Emu farm, Lovers' Point and anything off the plan."
+            },
+            {
+              "title": "Cash for small spends",
+              "description": "Snacks, tea and local shopping. Carry cash; cards rarely work."
+            },
+            {
+              "title": "Personal expenses and tips",
+              "description": "Shopping, tips and travel insurance."
+            },
+            {
+              "title": "Getting to Howrah",
+              "description": "Your own travel to and from Howrah Jn."
+            }
+          ],
+          "assets": [
+            {
+              "label": "Daringbadi mornings",
+              "description": "Mist over the forested valleys around Daringbadi. Photo: Shamba Datta on Pexels",
+              "type": "image",
+              "url": "https://cdn.ghumbo.com/catalog/trips/daringbadi-gopalpur/01-daringbadi-mornings.jpg",
+              "thumbnail_url": "https://cdn.ghumbo.com/catalog/trips/daringbadi-gopalpur/01-daringbadi-mornings-640.jpg",
+              "sort_order": 0
+            },
+            {
+              "label": "Daringbadi pine forest",
+              "description": "Tall pines in the forest at Daringbadi. Photo: Pratim Banerjee on Unsplash",
+              "type": "image",
+              "url": "https://cdn.ghumbo.com/catalog/trips/daringbadi-gopalpur/02-daringbadi-pine-forest.jpg",
+              "thumbnail_url": "https://cdn.ghumbo.com/catalog/trips/daringbadi-gopalpur/02-daringbadi-pine-forest-640.jpg",
+              "sort_order": 1
+            },
+            {
+              "label": "Dawn at Daringbadi",
+              "description": "Sunrise over the forested ridges at Daringbadi. Photo: Rusa2006, CC BY-SA 4.0, via Wikimedia Commons",
+              "type": "image",
+              "url": "https://cdn.ghumbo.com/catalog/trips/daringbadi-gopalpur/03-dawn-at-daringbadi.jpg",
+              "thumbnail_url": "https://cdn.ghumbo.com/catalog/trips/daringbadi-gopalpur/03-dawn-at-daringbadi-640.jpg",
+              "sort_order": 2
+            },
+            {
+              "label": "Midubanda waterfall",
+              "description": "Midubanda waterfall, about 16 km from Daringbadi. Photo: সন্দীপ সরকার, CC BY-SA 4.0, via Wikimedia Commons",
+              "type": "image",
+              "url": "https://cdn.ghumbo.com/catalog/trips/daringbadi-gopalpur/04-midubanda-waterfall.jpg",
+              "thumbnail_url": "https://cdn.ghumbo.com/catalog/trips/daringbadi-gopalpur/04-midubanda-waterfall-640.jpg",
+              "sort_order": 3
+            },
+            {
+              "label": "Gopalpur-on-Sea",
+              "description": "The beach and seafront at Gopalpur-on-Sea. Photo: Gurudattapanda, CC BY-SA 4.0, via Wikimedia Commons",
+              "type": "image",
+              "url": "https://cdn.ghumbo.com/catalog/trips/daringbadi-gopalpur/05-gopalpur-on-sea.jpg",
+              "thumbnail_url": "https://cdn.ghumbo.com/catalog/trips/daringbadi-gopalpur/05-gopalpur-on-sea-640.jpg",
+              "sort_order": 4
+            },
+            {
+              "label": "Boats at Gopalpur",
+              "description": "Fishing boats and nets drawn up on Gopalpur beach. Photo: Buddy.forever.985, CC BY-SA 4.0, via Wikimedia Commons",
+              "type": "image",
+              "url": "https://cdn.ghumbo.com/catalog/trips/daringbadi-gopalpur/06-boats-at-gopalpur.jpg",
+              "thumbnail_url": "https://cdn.ghumbo.com/catalog/trips/daringbadi-gopalpur/06-boats-at-gopalpur-640.jpg",
+              "sort_order": 5
+            }
+          ],
+          "departures": [
+            {
+              "start_date": "2027-01-22",
+              "end_date": "2027-01-26",
+              "status": "open",
+              "is_peak": false,
+              "capacity": 12,
+              "currency": "inr",
+              "amount": "15499.00"
+            },
+            {
+              "start_date": "2027-02-05",
+              "end_date": "2027-02-09",
+              "status": "open",
+              "is_peak": false,
+              "capacity": 12,
+              "currency": "inr",
+              "amount": "15499.00"
+            },
+            {
+              "start_date": "2027-02-11",
+              "end_date": "2027-02-15",
+              "status": "open",
+              "is_peak": false,
+              "capacity": 12,
+              "currency": "inr",
+              "amount": "15499.00"
+            },
+            {
+              "start_date": "2027-11-03",
+              "end_date": "2027-11-07",
+              "status": "open",
+              "is_peak": false,
+              "capacity": 12,
+              "currency": "inr",
+              "amount": "15499.00"
+            },
+            {
+              "start_date": "2027-11-12",
+              "end_date": "2027-11-16",
+              "status": "open",
+              "is_peak": false,
+              "capacity": 12,
+              "currency": "inr",
+              "amount": "15499.00"
+            },
+            {
+              "start_date": "2027-12-10",
+              "end_date": "2027-12-14",
+              "status": "open",
+              "is_peak": false,
+              "capacity": 12,
+              "currency": "inr",
+              "amount": "15499.00"
+            },
+            {
+              "start_date": "2027-12-23",
+              "end_date": "2027-12-27",
+              "status": "open",
+              "is_peak": true,
+              "capacity": 12,
+              "currency": "inr",
+              "amount": "15499.00"
+            }
+          ]
+        },
+        {
+          "slug": "puri-chilika-gopalpur-daringbadi",
+          "name": "Coast to Clouds: Puri, Chilika, Gopalpur and Daringbadi",
+          "tagline": "Odisha end to end: temple town, sun temple, dolphin lagoon, quiet beach and frosty pine hills.",
+          "tier": "standard",
+          "audience": "open",
+          "status": "live",
+          "overview": "One week, the whole of Odisha's south: sea first, hills last. The 12837 drops you in Puri at 07:30 and your Panthanivas room is already yours, booked from the night before. Day one packs in the Jagannath Temple (or a beach-and-bazaar morning for non-Hindu travellers) and an afternoon at Konark's stone sun chariot. Next dawn you're on a country boat at Satapada looking for Chilika's Irrawaddy dolphins, then rolling south along the lagoon shore to Gopalpur-on-Sea for a night by the waves. From there it's up the ghats to Daringbadi for two nights of coffee gardens, pine forest, Midubanda waterfall, the Doluri river and frost on the meadows at dawn. The 12842 brings you home from Brahmapur. 3A trains both ways, all meals in Odisha, AC vehicles and a Ghumbo trip lead are in. A fully planned trip, taxes included. Runs Nov–Feb only.",
+          "duration_days": 7,
+          "duration_nights": 6,
+          "is_recommended": false,
+          "source_hubs": [
+            {
+              "name": "Howrah Jn",
+              "type": "station",
+              "city": "Kolkata",
+              "code": "HWH"
+            }
+          ],
+          "destination_hub": {
+            "name": "Brahmapur",
+            "type": "station",
+            "city": "Berhampur",
+            "code": "BAM"
+          },
+          "stops": [
+            "Puri",
+            "Konark",
+            "Chilika",
+            "Gopalpur-on-Sea",
+            "Daringbadi"
+          ],
+          "best_time": "Nov–Feb",
+          "tags": [
+            {
+              "label": "Beach",
+              "description": null
+            },
+            {
+              "label": "Hills",
+              "description": null
+            },
+            {
+              "label": "Heritage",
+              "description": null
+            },
+            {
+              "label": "Wildlife",
+              "description": null
+            },
+            {
+              "label": "Train",
+              "description": null
+            }
+          ],
+          "highlights": [
+            {
+              "title": "DAY 2 · 15:00",
+              "description": "Konark's 24 carved stone wheels in the late-afternoon light."
+            },
+            {
+              "title": "DAY 3 · 07:30",
+              "description": "A dawn boat on Chilika from Satapada, looking for Irrawaddy dolphins where the lagoon meets the sea."
+            },
+            {
+              "title": "DAY 3 · 17:00",
+              "description": "Sunset on the wide, quiet beach at Gopalpur-on-Sea."
+            },
+            {
+              "title": "DAY 5 · 10:00",
+              "description": "Down about 167 steps through the forest to Midubanda waterfall."
+            },
+            {
+              "title": "DAY 6 · 06:00",
+              "description": "A crunchy dawn walk over frosted meadows in Daringbadi, your breath hanging in the air."
+            }
+          ],
+          "callouts": [
+            {
+              "title": "Jagannath Temple admits Hindus only",
+              "description": "Entry is for Hindus only, with no phones, cameras, leather or footwear inside. Free shoe and phone stands are near Lion's Gate. Non-Hindu travellers spend the morning with the trip lead on the beach and in the Swargadwar market."
+            },
+            {
+              "title": "Dolphins and frost aren't promised",
+              "description": "Chilika's Irrawaddy dolphins are wild, so sightings are never guaranteed. Daringbadi's winter mornings often bring frost, never snow, and not on every day."
+            },
+            {
+              "title": "Weather, ghats and the coast",
+              "description": "Early-November departures fall in the tail of the coastal cyclone season. We drive the Daringbadi ghats in daylight only. If storms, landslides or road closures stop the trip, you get a free move to another date or a refund of everything not yet spent."
+            },
+            {
+              "title": "Train times and network",
+              "description": "The 12837 and 12842 times come from aggregator timetables. We re-check them before departure, and your coach and berth are in the trip pack. In Daringbadi, mobile data is patchy and ATMs are few, so carry cash."
+            }
+          ],
+          "what_to_pack": [
+            {
+              "title": "Two wardrobes",
+              "description": "Light cotton for the coast, and thermals, a fleece and a padded jacket for the hills."
+            },
+            {
+              "title": "Slip-on sandals and grippy shoes",
+              "description": "Sandals for the temple and beaches; proper shoes for the Midubanda steps."
+            },
+            {
+              "title": "Modest temple clothes",
+              "description": "Shoulders and knees covered, and no leather belts or wallets at the temple."
+            },
+            {
+              "title": "Sun kit",
+              "description": "Cap, sunglasses and sunscreen for Konark, the boat and the beaches."
+            },
+            {
+              "title": "Cash",
+              "description": "Enough for snacks and shopping in Daringbadi, where ATMs are few."
+            },
+            {
+              "title": "Power bank and motion-sickness tablets",
+              "description": "Long road days, a winding ghat climb and patchy power in the hills."
+            }
+          ],
+          "meeting_instructions": [
+            {
+              "title": "Meet at Howrah at 21:45",
+              "description": "Meet your trip lead at Howrah Jn 45 minutes before the 12837 leaves at 22:30. The exact meeting point is in your trip pack."
+            },
+            {
+              "title": "Carry your ID",
+              "description": "Bring the photo ID you booked with. It's checked on the train."
+            },
+            {
+              "title": "Eat before you board",
+              "description": "Dinner on Day 1 is on you, so grab something before the train."
+            },
+            {
+              "title": "Running late",
+              "description": "Call your trip lead (the number is in your trip pack). The train won't wait, so aim to be at the platform by 22:00."
+            }
+          ],
+          "faq": [
+            {
+              "question": "Why not go straight from Puri to Daringbadi?",
+              "answer": "That's about a 6 h drive with nothing in between. Going down the coast via Chilika and Gopalpur breaks it up and adds a dolphin boat and a beach night."
+            },
+            {
+              "question": "Are the trains included?",
+              "answer": "Yes. 3A (AC 3-tier) both ways: 12837 Howrah 22:30 → Puri 07:30, and 12842 Brahmapur 23:50 → Howrah 11:00. Tickets are booked as soon as the booking window opens, and your coach and berth are in the trip pack."
+            },
+            {
+              "question": "I'm not Hindu. What do I do at the temple?",
+              "answer": "The trip lead takes you along the beach and through the Swargadwar market. The Raghunandan Library rooftop is often cited as a view over the temple; we try it, but access isn't guaranteed."
+            },
+            {
+              "question": "Will it snow in Daringbadi?",
+              "answer": "No. It gets frost on cold winter mornings, especially in Dec–Jan, not snow."
+            },
+            {
+              "question": "Can foreign nationals join?",
+              "answer": "Tell us when you book. Kandhamal has had restrictions on foreign visitors in the past, so we check with local police before confirming."
+            },
+            {
+              "question": "What if Ghumbo cancels?",
+              "answer": "You choose a full refund or a free move to another date. There's no child fare; it's one price per seat, twin sharing."
+            }
+          ],
+          "itinerary": {
+            "days": [
+              {
+                "day": 1,
+                "title": "Night Train from Howrah",
+                "location": "Howrah",
+                "overview": "Meet your trip lead at Howrah and board the 12837 overnight to Puri.",
+                "activities": [
+                  {
+                    "title": "Meet at Howrah Jn",
+                    "description": "Find your trip lead at the meeting point in your trip pack. ID check and a quick hello with your fellow travellers.",
+                    "start_time": "21:45",
+                    "end_time": "22:15",
+                    "location": "Howrah Jn",
+                    "type": "other",
+                    "included": true
+                  },
+                  {
+                    "title": "12837 to Puri, 3A",
+                    "description": "Overnight in AC 3-tier. Bedding is provided on board.",
+                    "start_time": "22:30",
+                    "end_time": null,
+                    "location": "Howrah to Puri",
+                    "type": "transfer",
+                    "included": true
+                  }
+                ],
+                "meals": [],
+                "accommodation": "Overnight train, 3A (12837)"
+              },
+              {
+                "day": 2,
+                "title": "Jagannath Morning, Konark Afternoon",
+                "location": "Puri & Konark",
+                "overview": "Off the train into your sea-beach room, the temple (or beach and bazaar) in the morning, and Konark's Sun Temple and Chandrabhaga beach in the afternoon.",
+                "activities": [
+                  {
+                    "title": "Arrive Puri, check in and breakfast",
+                    "description": "The 12837 is due at 07:30. A short AC transfer to OTDC Panthanivas, where your room is booked from the night before. Breakfast at the hotel.",
+                    "start_time": "07:30",
+                    "end_time": "09:15",
+                    "location": "OTDC Panthanivas Puri",
+                    "type": "accommodation",
+                    "included": true
+                  },
+                  {
+                    "title": "Jagannath Temple (Hindus only)",
+                    "description": "The trip lead walks you to Lion's Gate and the free shoe and phone stands. No phones, cameras or leather inside. Darshan pauses for rituals, so timing can shift.",
+                    "start_time": "09:30",
+                    "end_time": "12:00",
+                    "location": "Jagannath Temple, Puri",
+                    "type": "sightseeing",
+                    "included": true
+                  },
+                  {
+                    "title": "Beach and bazaar morning (non-Hindu travellers)",
+                    "description": "A walk on the beach and through the Swargadwar market with the trip lead. We try the Raghunandan Library rooftop for a view over the temple, but access isn't guaranteed.",
+                    "start_time": "09:30",
+                    "end_time": "12:00",
+                    "location": "Puri beach and Swargadwar",
+                    "type": "activity",
+                    "included": true
+                  },
+                  {
+                    "title": "Odia lunch",
+                    "description": "Dalma, fish curry or a veg thali at a local restaurant.",
+                    "start_time": "12:30",
+                    "end_time": "13:30",
+                    "location": "Puri",
+                    "type": "meal",
+                    "included": true
+                  },
+                  {
+                    "title": "Marine Drive to Konark",
+                    "description": "AC vehicle up the coast road, about 35 km.",
+                    "start_time": "14:00",
+                    "end_time": "15:00",
+                    "location": "Puri to Konark",
+                    "type": "transfer",
+                    "included": true
+                  },
+                  {
+                    "title": "Konark Sun Temple",
+                    "description": "The 13th-century temple built as the sun god's chariot, with 24 carved wheels and seven stone horses. Published closing times vary, so we keep the visit well before sunset.",
+                    "start_time": "15:00",
+                    "end_time": "16:45",
+                    "location": "Konark Sun Temple",
+                    "type": "sightseeing",
+                    "included": true
+                  },
+                  {
+                    "title": "Chandrabhaga beach and drive back",
+                    "description": "A short stop on the wide beach near Konark, then back to Puri along the Marine Drive.",
+                    "start_time": "17:00",
+                    "end_time": "18:45",
+                    "location": "Chandrabhaga to Puri",
+                    "type": "transfer",
+                    "included": true
+                  },
+                  {
+                    "title": "Dinner",
+                    "description": "Seafood or veg dinner near the beach in Puri.",
+                    "start_time": "20:00",
+                    "end_time": "21:00",
+                    "location": "Puri",
+                    "type": "meal",
+                    "included": true
+                  }
+                ],
+                "meals": [
+                  "breakfast",
+                  "lunch",
+                  "dinner"
+                ],
+                "accommodation": "OTDC Panthanivas Puri, sea beach (AC twin, booked from the night before)"
+              },
+              {
+                "day": 3,
+                "title": "Chilika Dolphins and the Road South",
+                "location": "Satapada, Chilika shore & Gopalpur-on-Sea",
+                "overview": "A dawn boat at Satapada, then a long, scenic road day south past the Chilika shore to a night by the sea at Gopalpur.",
+                "activities": [
+                  {
+                    "title": "Check out and drive to Satapada",
+                    "description": "Leave at 06:00 with a packed breakfast. About 50 km, roughly 1.5 h.",
+                    "start_time": "06:00",
+                    "end_time": "07:30",
+                    "location": "Puri to Satapada",
+                    "type": "transfer",
+                    "included": true
+                  },
+                  {
+                    "title": "Chilika dolphin boat",
+                    "description": "A shared country boat from Satapada towards the lake mouth, where Irrawaddy dolphins live. Sightings aren't guaranteed.",
+                    "start_time": "07:30",
+                    "end_time": "09:00",
+                    "location": "Satapada, Chilika Lake",
+                    "type": "activity",
+                    "included": true
+                  },
+                  {
+                    "title": "Drive south along Chilika",
+                    "description": "On to the highway and down the western side of the lagoon. A long road day, with stops for tea.",
+                    "start_time": "09:15",
+                    "end_time": "12:45",
+                    "location": "Satapada to Barkul",
+                    "type": "transfer",
+                    "included": true
+                  },
+                  {
+                    "title": "Lunch on the Chilika shore",
+                    "description": "Lunch stop at Barkul or Rambha, with the lagoon in front of you.",
+                    "start_time": "12:45",
+                    "end_time": "13:45",
+                    "location": "Barkul / Rambha",
+                    "type": "meal",
+                    "included": true
+                  },
+                  {
+                    "title": "On to Gopalpur-on-Sea",
+                    "description": "The last leg south to the coast at Gopalpur. Times are approx and depend on traffic.",
+                    "start_time": "13:45",
+                    "end_time": "16:00",
+                    "location": "Rambha to Gopalpur-on-Sea",
+                    "type": "transfer",
+                    "included": true
+                  },
+                  {
+                    "title": "Check in and sunset on the beach",
+                    "description": "Drop your bags and walk out onto the wide, quiet beach. Paddle only and keep to waist depth or less.",
+                    "start_time": "16:00",
+                    "end_time": "18:00",
+                    "location": "Gopalpur-on-Sea",
+                    "type": "free_time",
+                    "included": true
+                  },
+                  {
+                    "title": "Dinner",
+                    "description": "Seafood or veg dinner by the sea.",
+                    "start_time": "20:00",
+                    "end_time": "21:00",
+                    "location": "Gopalpur-on-Sea",
+                    "type": "meal",
+                    "included": true
+                  }
+                ],
+                "meals": [
+                  "breakfast",
+                  "lunch",
+                  "dinner"
+                ],
+                "accommodation": "Beach hotel at Gopalpur-on-Sea (AC twin)"
+              },
+              {
+                "day": 4,
+                "title": "Up to the Hills: Coffee and Silent Valley",
+                "location": "Daringbadi",
+                "overview": "A morning drive inland and up the ghats, then Daringbadi's coffee garden, Hill View Park and sunset over Silent Valley.",
+                "activities": [
+                  {
+                    "title": "Breakfast and check-out",
+                    "description": "Breakfast at the hotel, maybe a last walk on the sand.",
+                    "start_time": "07:30",
+                    "end_time": "08:30",
+                    "location": "Gopalpur-on-Sea",
+                    "type": "meal",
+                    "included": true
+                  },
+                  {
+                    "title": "Drive up to Daringbadi",
+                    "description": "About 133 km, roughly 3.5–4 h, the last stretch on hairpin ghats.",
+                    "start_time": "08:30",
+                    "end_time": "12:30",
+                    "location": "Gopalpur-on-Sea to Daringbadi",
+                    "type": "transfer",
+                    "included": true
+                  },
+                  {
+                    "title": "Check in and lunch",
+                    "description": "Check in at The Hill Resorts Daringbadi and have a hot lunch.",
+                    "start_time": "12:30",
+                    "end_time": "13:45",
+                    "location": "The Hill Resorts Daringbadi",
+                    "type": "accommodation",
+                    "included": true
+                  },
+                  {
+                    "title": "Daringbadi coffee garden",
+                    "description": "Walk the rows of the government coffee garden, about 57 hectares on the edge of town.",
+                    "start_time": "14:00",
+                    "end_time": "15:00",
+                    "location": "Coffee garden, Daringbadi",
+                    "type": "sightseeing",
+                    "included": true
+                  },
+                  {
+                    "title": "Hill View Park and the butterfly park",
+                    "description": "Gardens and a lookout over the hills, with the butterfly park next door.",
+                    "start_time": "15:00",
+                    "end_time": "16:15",
+                    "location": "Hill View Park, Daringbadi",
+                    "type": "sightseeing",
+                    "included": true
+                  },
+                  {
+                    "title": "Sunset at Silent Valley",
+                    "description": "About 2 km out of town, the Sunset Point looks over a quiet fold of hills. Bring a layer; it cools fast.",
+                    "start_time": "16:30",
+                    "end_time": "17:30",
+                    "location": "Silent Valley / Sunset Point",
+                    "type": "sightseeing",
+                    "included": true
+                  },
+                  {
+                    "title": "Dinner",
+                    "description": "Hot dinner at the resort or a local kitchen in town.",
+                    "start_time": "19:30",
+                    "end_time": "20:30",
+                    "location": "Daringbadi",
+                    "type": "meal",
+                    "included": true
+                  }
+                ],
+                "meals": [
+                  "breakfast",
+                  "lunch",
+                  "dinner"
+                ],
+                "accommodation": "The Hill Resorts Daringbadi (twin room, attached bath)"
+              },
+              {
+                "day": 5,
+                "title": "Pine Forest, Midubanda and the Doluri",
+                "location": "Daringbadi",
+                "overview": "A full day in the woods: pines in the morning, a forest waterfall at midday and a slow afternoon by the river.",
+                "activities": [
+                  {
+                    "title": "Breakfast",
+                    "description": "Breakfast at the resort.",
+                    "start_time": "07:30",
+                    "end_time": "08:15",
+                    "location": "The Hill Resorts Daringbadi",
+                    "type": "meal",
+                    "included": true
+                  },
+                  {
+                    "title": "Pine forest walk",
+                    "description": "Tall pines, needle-soft ground and cold, resin-scented air on an easy walk.",
+                    "start_time": "08:30",
+                    "end_time": "09:30",
+                    "location": "Pine forest, Daringbadi",
+                    "type": "activity",
+                    "included": true
+                  },
+                  {
+                    "title": "Midubanda waterfall",
+                    "description": "About 15–16 km out, then roughly 167 steps down through the forest to the falls. The flow varies with the season.",
+                    "start_time": "10:00",
+                    "end_time": "12:30",
+                    "location": "Midubanda waterfall",
+                    "type": "sightseeing",
+                    "included": true
+                  },
+                  {
+                    "title": "Lunch",
+                    "description": "Lunch back in town.",
+                    "start_time": "13:00",
+                    "end_time": "14:00",
+                    "location": "Daringbadi",
+                    "type": "meal",
+                    "included": true
+                  },
+                  {
+                    "title": "Doluri river",
+                    "description": "A slow afternoon on the riverbank. Sit, skim stones and soak up the winter sun.",
+                    "start_time": "14:30",
+                    "end_time": "16:30",
+                    "location": "Doluri river",
+                    "type": "sightseeing",
+                    "included": true
+                  },
+                  {
+                    "title": "Free evening",
+                    "description": "Back before dark. Warm up, play cards or stargaze if the sky is clear.",
+                    "start_time": "17:00",
+                    "end_time": "19:30",
+                    "location": "The Hill Resorts Daringbadi",
+                    "type": "free_time",
+                    "included": true
+                  },
+                  {
+                    "title": "Dinner",
+                    "description": "Hot dinner at the resort or a local kitchen in town.",
+                    "start_time": "19:30",
+                    "end_time": "20:30",
+                    "location": "Daringbadi",
+                    "type": "meal",
+                    "included": true
+                  }
+                ],
+                "meals": [
+                  "breakfast",
+                  "lunch",
+                  "dinner"
+                ],
+                "accommodation": "The Hill Resorts Daringbadi (twin room, attached bath)"
+              },
+              {
+                "day": 6,
+                "title": "Frost Walk and the Train from Brahmapur",
+                "location": "Daringbadi, Gopalpur-on-Sea & Brahmapur",
+                "overview": "Out early for the frost, down the ghats in daylight, a last sunset at Gopalpur and the night train home from Brahmapur.",
+                "activities": [
+                  {
+                    "title": "Dawn frost walk",
+                    "description": "Out at first light across the meadows, where winter mornings often bring a layer of frost. Not guaranteed, and never snow.",
+                    "start_time": "06:00",
+                    "end_time": "07:15",
+                    "location": "Daringbadi",
+                    "type": "activity",
+                    "included": true
+                  },
+                  {
+                    "title": "Breakfast and slow morning",
+                    "description": "Hot breakfast, then a lazy morning in the sun before check-out.",
+                    "start_time": "07:30",
+                    "end_time": "11:30",
+                    "location": "The Hill Resorts Daringbadi",
+                    "type": "free_time",
+                    "included": true
+                  },
+                  {
+                    "title": "Early lunch and check-out",
+                    "description": "A hot lunch before the drive down.",
+                    "start_time": "11:30",
+                    "end_time": "12:30",
+                    "location": "Daringbadi",
+                    "type": "meal",
+                    "included": true
+                  },
+                  {
+                    "title": "Drive down to the coast",
+                    "description": "About 133 km, roughly 3.5–4 h, with the ghat section done in daylight. Bags stay locked in the vehicle.",
+                    "start_time": "12:30",
+                    "end_time": "16:30",
+                    "location": "Daringbadi to Gopalpur-on-Sea",
+                    "type": "transfer",
+                    "included": true
+                  },
+                  {
+                    "title": "Last sunset at Gopalpur",
+                    "description": "One more walk on the sand before heading home.",
+                    "start_time": "16:30",
+                    "end_time": "18:00",
+                    "location": "Gopalpur-on-Sea",
+                    "type": "free_time",
+                    "included": true
+                  },
+                  {
+                    "title": "Dinner",
+                    "description": "A farewell dinner in Gopalpur or Berhampur.",
+                    "start_time": "19:30",
+                    "end_time": "21:00",
+                    "location": "Gopalpur-on-Sea / Berhampur",
+                    "type": "meal",
+                    "included": true
+                  },
+                  {
+                    "title": "12842 to Howrah, 3A",
+                    "description": "To Brahmapur station (about 16 km from Gopalpur) for the Coromandel Express at 23:50.",
+                    "start_time": "22:30",
+                    "end_time": "23:50",
+                    "location": "Brahmapur station",
+                    "type": "transfer",
+                    "included": true
+                  }
+                ],
+                "meals": [
+                  "breakfast",
+                  "lunch",
+                  "dinner"
+                ],
+                "accommodation": "Overnight train, 3A (12842)"
+              },
+              {
+                "day": 7,
+                "title": "Back at Howrah",
+                "location": "Howrah",
+                "overview": "A slow morning on the train. The 12842 is due into Howrah at 11:00.",
+                "activities": [
+                  {
+                    "title": "Arrive Howrah Jn",
+                    "description": "The 12842 is due at 11:00. The trip ends on the platform.",
+                    "start_time": "11:00",
+                    "end_time": "11:15",
+                    "location": "Howrah Jn",
+                    "type": "transfer",
+                    "included": true
+                  }
+                ],
+                "meals": [],
+                "accommodation": null
+              }
+            ]
+          },
+          "inclusions": [
+            {
+              "title": "3A trains both ways",
+              "description": "12837 Howrah → Puri and 12842 Brahmapur → Howrah in AC 3-tier, booked as soon as the booking window opens."
+            },
+            {
+              "title": "4 hotel nights, twin sharing",
+              "description": "OTDC Panthanivas Puri (1 night, booked from the night before so you check in on arrival), a Gopalpur beach hotel (1) and The Hill Resorts Daringbadi (2)."
+            },
+            {
+              "title": "All meals in Odisha",
+              "description": "Breakfast, lunch and dinner from Day 2 breakfast to Day 6 dinner."
+            },
+            {
+              "title": "AC vehicles with drivers",
+              "description": "AC Tempo Traveller, or AC SUVs on the hairpin ghats, from Puri station to Brahmapur station. Daylight driving only on the ghats."
+            },
+            {
+              "title": "Konark ticket and Chilika boat",
+              "description": "Konark Sun Temple entry at Indian-national rates and a shared dolphin boat at Satapada."
+            },
+            {
+              "title": "Ghumbo trip lead",
+              "description": "With you from Howrah on Day 1 to Howrah on Day 7."
+            }
+          ],
+          "exclusions": [
+            {
+              "title": "Dinner on Day 1 and food on trains",
+              "description": "Eat before boarding at Howrah; breakfast on the way home is on you."
+            },
+            {
+              "title": "Temple offerings and donations",
+              "description": "Prasad, offerings and anything paid to temple priests."
+            },
+            {
+              "title": "Foreign-national ticket rates",
+              "description": "Non-Indian passport holders pay more at Konark (approx ₹600 against ₹40)."
+            },
+            {
+              "title": "Optional extras",
+              "description": "The Konark light and sound show, the Emu farm and anything off the plan."
+            },
+            {
+              "title": "Personal expenses and tips",
+              "description": "Shopping, snacks, tips and travel insurance. Carry cash for Daringbadi."
+            }
+          ],
+          "assets": [
+            {
+              "label": "Sunrise on Puri beach",
+              "description": "First light over the breaking waves on Puri beach. Photo: Rcrahul29, CC BY-SA 4.0, via Wikimedia Commons",
+              "type": "image",
+              "url": "https://cdn.ghumbo.com/catalog/trips/puri-chilika-gopalpur-daringbadi/01-sunrise-on-puri-beach.jpg",
+              "thumbnail_url": "https://cdn.ghumbo.com/catalog/trips/puri-chilika-gopalpur-daringbadi/01-sunrise-on-puri-beach-640.jpg",
+              "sort_order": 0
+            },
+            {
+              "label": "The Konark wheel",
+              "description": "One of the carved stone chariot wheels of the Konark Sun Temple. Photo: Ashish Kumar Senapati on Unsplash",
+              "type": "image",
+              "url": "https://cdn.ghumbo.com/catalog/trips/puri-chilika-gopalpur-daringbadi/02-the-konark-wheel.jpg",
+              "thumbnail_url": "https://cdn.ghumbo.com/catalog/trips/puri-chilika-gopalpur-daringbadi/02-the-konark-wheel-640.jpg",
+              "sort_order": 1
+            },
+            {
+              "label": "Kalijai Island, Chilika",
+              "description": "Kalijai Island and its temple in the middle of Chilika Lake, from above. Photo: Neeraj Pramanik on Unsplash",
+              "type": "image",
+              "url": "https://cdn.ghumbo.com/catalog/trips/puri-chilika-gopalpur-daringbadi/03-kalijai-island-chilika.jpg",
+              "thumbnail_url": "https://cdn.ghumbo.com/catalog/trips/puri-chilika-gopalpur-daringbadi/03-kalijai-island-chilika-640.jpg",
+              "sort_order": 2
+            },
+            {
+              "label": "Gopalpur-on-Sea",
+              "description": "The beach and seafront at Gopalpur-on-Sea. Photo: Gurudattapanda, CC BY-SA 4.0, via Wikimedia Commons",
+              "type": "image",
+              "url": "https://cdn.ghumbo.com/catalog/trips/puri-chilika-gopalpur-daringbadi/04-gopalpur-on-sea.jpg",
+              "thumbnail_url": "https://cdn.ghumbo.com/catalog/trips/puri-chilika-gopalpur-daringbadi/04-gopalpur-on-sea-640.jpg",
+              "sort_order": 3
+            },
+            {
+              "label": "Daringbadi mornings",
+              "description": "Mist over the forested valleys around Daringbadi. Photo: Shamba Datta on Pexels",
+              "type": "image",
+              "url": "https://cdn.ghumbo.com/catalog/trips/puri-chilika-gopalpur-daringbadi/05-daringbadi-mornings.jpg",
+              "thumbnail_url": "https://cdn.ghumbo.com/catalog/trips/puri-chilika-gopalpur-daringbadi/05-daringbadi-mornings-640.jpg",
+              "sort_order": 4
+            },
+            {
+              "label": "Daringbadi pine forest",
+              "description": "Tall pines in the forest at Daringbadi. Photo: Pratim Banerjee on Unsplash",
+              "type": "image",
+              "url": "https://cdn.ghumbo.com/catalog/trips/puri-chilika-gopalpur-daringbadi/06-daringbadi-pine-forest.jpg",
+              "thumbnail_url": "https://cdn.ghumbo.com/catalog/trips/puri-chilika-gopalpur-daringbadi/06-daringbadi-pine-forest-640.jpg",
+              "sort_order": 5
+            }
+          ],
+          "departures": [
+            {
+              "start_date": "2027-01-22",
+              "end_date": "2027-01-28",
+              "status": "open",
+              "is_peak": false,
+              "capacity": 12,
+              "currency": "inr",
+              "amount": "21999.00"
+            },
+            {
+              "start_date": "2027-02-10",
+              "end_date": "2027-02-16",
+              "status": "open",
+              "is_peak": false,
+              "capacity": 12,
+              "currency": "inr",
+              "amount": "21999.00"
+            },
+            {
+              "start_date": "2027-11-12",
+              "end_date": "2027-11-18",
+              "status": "open",
+              "is_peak": false,
+              "capacity": 12,
+              "currency": "inr",
+              "amount": "21999.00"
+            },
+            {
+              "start_date": "2027-12-23",
+              "end_date": "2027-12-29",
+              "status": "open",
+              "is_peak": true,
+              "capacity": 12,
+              "currency": "inr",
+              "amount": "21999.00"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

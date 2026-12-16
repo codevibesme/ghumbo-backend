@@ -60,6 +60,25 @@ export class BookingService {
     return await this.repo.getByPaymentCheckoutId(paymentCheckoutId);
   }
 
+  async getByDepartureId(departureId: string): Promise<BookingDto[]> {
+    return await this.repo.getByDepartureId(departureId);
+  }
+
+  async getByPaymentReferenceId(
+    paymentReferenceId: string,
+  ): Promise<BookingDto | null> {
+    return await this.repo.getByPaymentReferenceId(paymentReferenceId);
+  }
+
+  async getByPaymentReferenceIdOrThrow(
+    paymentReferenceId: string,
+  ): Promise<BookingDto> {
+    const data = await this.getByPaymentReferenceId(paymentReferenceId);
+    if (!data) throw new NotFoundException('Booking not found');
+
+    return data;
+  }
+
   async setRefundDetails(
     paymentId: string,
     refundId: string,
@@ -74,6 +93,10 @@ export class BookingService {
 
   async getStaleBookings(pageParams: PaginationReqDto): Promise<string[]> {
     return await this.repo.getStaleBookings(pageParams);
+  }
+
+  async getOrphanRefunds(pageParams: PaginationReqDto): Promise<BookingDto[]> {
+    return await this.repo.getOrphanRefunds(pageParams);
   }
 
   async findUserBookings(

@@ -3,8 +3,10 @@ import {
   CreateDateColumn,
   Entity,
   OneToMany,
+  OneToOne,
   PrimaryColumn,
   UpdateDateColumn,
+  type Relation,
 } from 'typeorm';
 
 import { ulid } from 'ulid';
@@ -15,6 +17,8 @@ import { AuthIdentityEntity } from './auth_identities.entity.js';
 import { TripReviewEntity } from './trip_reviews.entity.js';
 import { TravelerEntity } from './travelers.entity.js';
 import { BookingEntity } from './bookings.entity.js';
+import { InAppNotificationEntity } from './in_app_notifications.entity.js';
+import { NotificationPreferenceEntity } from './notification_preferences.entity.js';
 
 @Entity('users')
 export class UserEntity {
@@ -70,4 +74,13 @@ export class UserEntity {
 
   @OneToMany(() => BookingEntity, (bookings) => bookings.user)
   bookings: BookingEntity[];
+
+  @OneToMany(
+    () => InAppNotificationEntity,
+    (notifications) => notifications.user,
+  )
+  notifications: InAppNotificationEntity[];
+
+  @OneToOne(() => NotificationPreferenceEntity, (np) => np.user)
+  notificationPreference: Relation<NotificationPreferenceEntity>;
 }
