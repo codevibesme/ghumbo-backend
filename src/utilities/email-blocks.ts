@@ -35,12 +35,12 @@ const itineraryRow = (
   i: number,
 ): string => {
   const top = i === 0 ? '2px dashed #B9C0AE' : '1px solid #E2E5DC';
-  return `<tr><td style="width:96px;padding:12px 12px 12px 0;border-top:${top};vertical-align:top;font:600 13px/1.4 ${MONO};letter-spacing:0.04em;color:#1F3A5F">DAY ${escapeHtml(day)}<br><span style="font-weight:500;color:#4B5563">${escapeHtml(date)}</span></td><td style="padding:12px 0;border-top:${top};vertical-align:top;font:400 15px/1.5 ${SANS};color:#1A2230">${escapeHtml(text)}</td></tr>`;
+  return `<tr><td class="g-navy g-rule" style="width:96px;padding:12px 12px 12px 0;border-top:${top};vertical-align:top;font:600 13px/1.4 ${MONO};letter-spacing:0.04em;color:#1F3A5F">DAY ${escapeHtml(day)}<br><span class="g-muted" style="font-weight:500;color:#4B5563">${escapeHtml(date)}</span></td><td class="g-ink g-rule" style="padding:12px 0;border-top:${top};vertical-align:top;font:400 15px/1.5 ${SANS};color:#1A2230">${escapeHtml(text)}</td></tr>`;
 };
 
 const checklistRow = ({ title, body }: TChecklistItem, i: number): string => {
   const top = i === 0 ? 'none' : '1px solid #E2E5DC';
-  return `<tr><td style="width:24px;padding:12px 0;border-top:${top};vertical-align:top;font:700 16px/1.4 ${SANS};color:#1C6247">&#10003;</td><td style="padding:12px 0;border-top:${top};vertical-align:top"><p style="margin:0 0 2px;font:600 16px/1.4 ${SANS};color:#1A2230">${escapeHtml(title)}</p><p style="margin:0;font:400 14px/1.5 ${SANS};color:#4B5563">${escapeHtml(body)}</p></td></tr>`;
+  return `<tr><td class="g-green g-rule" style="width:24px;padding:12px 0;border-top:${top};vertical-align:top;font:700 16px/1.4 ${SANS};color:#1C6247">&#10003;</td><td class="g-rule" style="padding:12px 0;border-top:${top};vertical-align:top"><p class="g-ink" style="margin:0 0 2px;font:600 16px/1.4 ${SANS};color:#1A2230">${escapeHtml(title)}</p><p class="g-muted" style="margin:0;font:400 14px/1.5 ${SANS};color:#4B5563">${escapeHtml(body)}</p></td></tr>`;
 };
 
 const toSlots = (
@@ -125,11 +125,11 @@ const boardTripRow = (t: TBoardTrip): string => {
 const nextTripRow = (t: TNextTrip): string => {
   const url = escapeHtml(t.url);
   return (
-    `<tr><td style="padding:0 0 12px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;border-collapse:separate;background:#FFFFFF;border:1.5px solid #1A2230;border-radius:6px">` +
+    `<tr><td style="padding:0 0 12px"><table class="g-card g-line" role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;border-collapse:separate;background:#FFFFFF;border:1.5px solid #1A2230;border-radius:6px">` +
     `<tr><td width="140" style="width:140px;padding:8px;vertical-align:top"><a href="${url}"><img src="${escapeHtml(t.imageUrl)}" alt="${escapeHtml(t.imageAlt)}" width="140" height="132" style="display:block;width:140px;height:132px;object-fit:cover;border:0;border-radius:4px"></a></td>` +
-    `<td style="padding:12px 16px 12px 8px;vertical-align:top"><p style="margin:0 0 6px;font:500 12px/1.3 ${MONO};letter-spacing:0.06em;text-transform:uppercase;color:#4B5563">${escapeHtml(t.meta)}</p>` +
-    `<p style="margin:0 0 10px;font:700 17px/1.3 ${SANS};color:#1A2230"><a href="${url}" style="color:#1A2230;text-decoration:none">${escapeHtml(t.name)}</a></p>` +
-    `<p style="margin:0;font:500 13px/1.5 ${MONO};color:#1A2230">Next departure ${escapeHtml(t.date)}<br><span style="font-weight:600">From ${escapeHtml(t.price)} per person</span></p></td></tr>` +
+    `<td style="padding:12px 16px 12px 8px;vertical-align:top"><p class="g-muted" style="margin:0 0 6px;font:500 12px/1.3 ${MONO};letter-spacing:0.06em;text-transform:uppercase;color:#4B5563">${escapeHtml(t.meta)}</p>` +
+    `<p class="g-ink" style="margin:0 0 10px;font:700 17px/1.3 ${SANS};color:#1A2230"><a class="g-ink" href="${url}" style="color:#1A2230;text-decoration:none">${escapeHtml(t.name)}</a></p>` +
+    `<p class="g-ink" style="margin:0;font:500 13px/1.5 ${MONO};color:#1A2230">Next departure ${escapeHtml(t.date)}<br><span style="font-weight:600">From ${escapeHtml(t.price)} per person</span></p></td></tr>` +
     `</table></td></tr>`
   );
 };
