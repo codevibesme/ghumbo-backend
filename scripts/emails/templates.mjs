@@ -1,11 +1,11 @@
-// Ghumbo Resend templates, ported from the "Ghumbo · Ticket" canvas (journey emails 1–11, plus the
-// Transactions row of the event-based notifications page).
+// Ghumbo Resend templates, ported from the Ticket canvas (journey emails 1–11, plus the Transactions row
+// of the event-based notifications page), restyled in the push reskin (canvas page `reskin`).
 // Each variable: { sample, fallback? }. No fallback = required at send time.
 // *_n_HTML variables each take one pre-built <tr> row; src/utilities/email-blocks.ts builds and escapes them.
 
 import {
   C, v, kicker, h1, h2, p, note, button, badge, kv, card, label, bigMono, smallP,
-  callout, steps, features, ratingRow, board, boardRow, photo, tripCard,
+  callout, steps, features, ratingRow, board, boardRow, boardSeats, photo, tripCard, stop,
 } from './layout.mjs';
 
 // Replies go to support. Same env as the footer line (sync.mjs); `node --env-file=.env` loads it for emails:sync.
@@ -20,18 +20,19 @@ export const SENDERS = {
 // ---- helpers used for previews (production rows come from src/utilities/email-blocks.ts)
 const MONO = "'IBM Plex Mono', Menlo, Consolas, monospace";
 const SANS = "Archivo, 'Helvetica Neue', Arial, sans-serif";
+const HEAD = "'Archivo Narrow', 'Arial Narrow', Archivo, 'Helvetica Neue', Arial, sans-serif";
 export const sampleRows = {
   itinerary: (days) =>
     days
       .map(([day, date, text], i) => {
-        const top = i === 0 ? `2px dashed ${C.dash}` : `1px solid ${C.rule}`;
-        return `<tr><td class="g-navy g-rule" style="width:96px;padding:12px 12px 12px 0;border-top:${top};vertical-align:top;font:600 13px/1.4 ${MONO};letter-spacing:0.04em;color:${C.navy}">DAY ${day}<br><span class="g-muted" style="font-weight:500;color:${C.muted}">${date}</span></td><td class="g-ink g-rule" style="padding:12px 0;border-top:${top};vertical-align:top;font:400 15px/1.5 ${SANS};color:${C.ink}">${text}</td></tr>`;
+        const top = i === 0 ? 'none' : `1px solid ${C.rule}`;
+        return `<tr><td class="g-rule" style="width:24px;padding:16px 0 12px;border-top:${top};vertical-align:top">${stop(i === days.length - 1)}</td><td class="g-ink g-rule" style="width:92px;padding:12px 12px 12px 0;border-top:${top};vertical-align:top;font:500 13px/1.45 ${MONO};color:${C.ink}">Day ${day}<br><span class="g-muted" style="color:${C.muted}">${date}</span></td><td class="g-ink g-rule" style="padding:12px 0;border-top:${top};vertical-align:top;font:400 15px/1.5 ${SANS};color:${C.ink}">${text}</td></tr>`;
       }),
   checklist: (items) =>
     items
       .map(([title, body], i) => {
         const top = i === 0 ? 'none' : `1px solid ${C.rule}`;
-        return `<tr><td class="g-green g-rule" style="width:24px;padding:12px 0;border-top:${top};vertical-align:top;font:700 16px/1.4 ${SANS};color:${C.greenFg}">&#10003;</td><td class="g-rule" style="padding:12px 0;border-top:${top};vertical-align:top"><p class="g-ink" style="margin:0 0 2px;font:600 16px/1.4 ${SANS};color:${C.ink}">${title}</p><p class="g-muted" style="margin:0;font:400 14px/1.5 ${SANS};color:${C.muted}">${body}</p></td></tr>`;
+        return `<tr><td class="g-ink g-rule" style="width:24px;padding:12px 0;border-top:${top};vertical-align:top;font:700 16px/1.4 ${SANS};color:${C.ink}">&#10003;</td><td class="g-rule" style="padding:12px 0;border-top:${top};vertical-align:top"><p class="g-ink" style="margin:0 0 2px;font:600 16px/1.4 ${SANS};color:${C.ink}">${title}</p><p class="g-muted" style="margin:0;font:400 14px/1.5 ${SANS};color:${C.muted}">${body}</p></td></tr>`;
       }),
 };
 
@@ -47,24 +48,33 @@ const rowSlots = (prefix, pad) =>
   `<tr><td style="padding:0 0 ${pad}"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse">${Array.from({ length: ROW_SLOTS[prefix] }, (_, i) => v(`${prefix}_${i + 1}_HTML`)).join('')}</table></td></tr>`;
 
 
-// Ticket card with a navy header strip (boarding pass).
+// The pass: a white card with a station route across the top (from ○──● to), then the details.
+const route = (from, to) =>
+  `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse"><tr>` +
+  `<td class="g-ink" style="white-space:nowrap;padding-right:10px;font:700 22px/1.1 ${HEAD};color:${C.ink}">${from}</td>` +
+  `<td width="12" style="width:12px;vertical-align:middle">${stop(false)}</td>` +
+  `<td width="100%" style="width:100%;vertical-align:middle"><div class="g-ring" style="height:0;border-top:2px solid ${C.ink};font-size:0;line-height:0">&#160;</div></td>` +
+  `<td width="12" style="width:12px;vertical-align:middle">${stop(true)}</td>` +
+  `<td class="g-ink" style="white-space:nowrap;padding-left:10px;text-align:right;font:700 22px/1.1 ${HEAD};color:${C.ink}">${to}</td>` +
+  `</tr></table>`;
+
 const ticket = (headLeft, headRight, inner, pad = '0 0 32px') =>
-  `<tr><td style="padding:${pad}"><table class="g-card g-line" role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:separate;background:${C.white};border:1.5px solid ${C.ink};border-radius:6px">` +
-  `<tr><td bgcolor="${C.navy}" style="padding:12px 24px;background:${C.navy};border-radius:4px 4px 0 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse"><tr><td style="font:600 12px/1.2 ${MONO};letter-spacing:0.08em;color:${C.paper}">${headLeft}</td><td style="text-align:right;font:600 12px/1.2 ${MONO};letter-spacing:0.08em;color:${C.yellow}">${headRight}</td></tr></table></td></tr>` +
-  `<tr><td style="padding:24px">${inner}</td></tr></table></td></tr>`;
+  `<tr><td style="padding:${pad}"><table class="g-card" role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:separate;background:${C.white};border-radius:14px">` +
+  `<tr><td style="padding:20px 24px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse"><tr><td class="g-muted" style="font:600 13px/1.2 ${SANS};color:${C.muted}">${headLeft}</td><td class="g-ink" style="text-align:right;font:500 13px/1.2 ${MONO};color:${C.ink}">${headRight}</td></tr></table></td></tr>` +
+  `<tr><td style="padding:16px 24px 24px">${inner}</td></tr></table></td></tr>`;
 
 // Big amount (or time) with a status badge, then a gap before the kv rows.
 const amountHead = (labelText, value, badgeHtml) =>
   `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse"><tr><td style="vertical-align:top">${label(labelText)}${bigMono(value, 30)}</td><td style="vertical-align:top;text-align:right">${badgeHtml}</td></tr></table>` +
   `<div style="height:20px;line-height:20px">&#160;</div>`;
 
-// Money lines: [label, amount, isTotal]. First row dashed, total row ruled in ink.
+// Money lines: [label, amount, isTotal]. Hairlines, total row ruled in ink.
 const sums = (rows, pad = '0 0 24px') =>
   `<tr><td style="padding:${pad}"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse">${rows
-    .map(([l, val, total], i) => {
-      const top = total ? `1.5px solid ${C.ink}` : i === 0 ? `2px dashed ${C.dash}` : `1px solid ${C.rule}`;
+    .map(([l, val, total]) => {
+      const top = total ? `1.5px solid ${C.ink}` : `1px solid ${C.rule}`;
       const edge = total ? 'g-line' : 'g-rule';
-      return `<tr><td class="g-ink ${edge}" style="padding:10px 16px 10px 0;border-top:${top};font:${total ? 700 : 400} ${total ? 16 : 15}px/1.5 ${SANS};color:${C.ink}">${l}</td><td class="g-ink ${edge}" style="padding:10px 0;border-top:${top};text-align:right;white-space:nowrap;font:600 ${total ? 16 : 15}px/1.5 ${MONO};color:${C.ink}">${val}</td></tr>`;
+      return `<tr><td class="g-ink ${edge}" style="padding:10px 16px 10px 0;border-top:${top};font:${total ? 700 : 400} ${total ? 16 : 15}px/1.5 ${SANS};color:${C.ink}">${l}</td><td class="g-ink ${edge}" style="padding:10px 0;border-top:${top};text-align:right;white-space:nowrap;font:${total ? 600 : 500} ${total ? 16 : 15}px/1.5 ${MONO};color:${C.ink}">${val}</td></tr>`;
     })
     .join('')}</table></td></tr>`;
 
@@ -80,14 +90,14 @@ const cancellationPolicy = () =>
   note('If we cancel a departure, you choose a full refund or a free move to another date.', '0 0 24px');
 
 const SAMPLE_TRIPS = [
-  { NAME: 'Darjeeling, Kalimpong &amp; Mirik Hill Circuit', DATE: 'SAT 07 NOV · 6D / 5N', SEATS: '11 open', PRICE: '₹12,999' },
-  { NAME: 'Darjeeling: Queen of the Hills', DATE: 'FRI 13 NOV · 4D / 3N', SEATS: '14 open', PRICE: '₹7,799' },
-  { NAME: 'Kolkata: City of Joy Heritage Trail', DATE: 'SAT 14 NOV · 3D / 2N', SEATS: '03 left', PRICE: '₹5,499' },
+  { NAME: 'Darjeeling, Kalimpong &amp; Mirik Hill Circuit', DATE: 'Sat 07 Nov · 6D / 5N', SEATS: 11, PRICE: '₹12,999' },
+  { NAME: 'Darjeeling: Queen of the Hills', DATE: 'Fri 13 Nov · 4D / 3N', SEATS: 14, PRICE: '₹7,799' },
+  { NAME: 'Kolkata: City of Joy Heritage Trail', DATE: 'Sat 14 Nov · 3D / 2N', SEATS: 3, PRICE: '₹5,499' },
 ];
 const NEXT_TRIPS = [
-  { NAME: 'Sundarbans: Mangrove &amp; Tiger Safari', META: '3D / 2N · Kolkata', DATE: 'SAT 16 JAN', PRICE: '₹6,599', URL: 'https://ghumbo.com/sundarbans', IMAGE_URL: 'https://placehold.co/280x264/1F3A5F/F2F4EC/png?text=Sundarbans', IMAGE_ALT: 'Royal Bengal tiger in the Sundarbans' },
-  { NAME: 'Dooars Wildlife: Gorumara &amp; Jaldapara', META: '4D / 3N · NJP / Bagdogra', DATE: 'FRI 22 JAN', PRICE: '₹11,499', URL: 'https://ghumbo.com/dooars', IMAGE_URL: 'https://placehold.co/280x264/1F3A5F/F2F4EC/png?text=Dooars', IMAGE_ALT: 'Elephant safari in Jaldapara, Dooars' },
-  { NAME: 'Sandakphu: Singalila Ridge Trek', META: '6D / 5N · NJP / Bagdogra', DATE: 'FRI 12 MAR', PRICE: '₹12,999', URL: 'https://ghumbo.com/sandakphu', IMAGE_URL: 'https://placehold.co/280x264/1F3A5F/F2F4EC/png?text=Sandakphu', IMAGE_ALT: 'Kanchenjunga from Sandakphu' },
+  { NAME: 'Sundarbans: Mangrove &amp; Tiger Safari', META: '3D / 2N · Kolkata', DATE: 'Sat 16 Jan', PRICE: '₹6,599', URL: 'https://ghumbo.com/sundarbans', IMAGE_URL: 'https://placehold.co/280x264/121B26/F5F4F0/png?text=Sundarbans', IMAGE_ALT: 'Royal Bengal tiger in the Sundarbans' },
+  { NAME: 'Dooars Wildlife: Gorumara &amp; Jaldapara', META: '4D / 3N · NJP / Bagdogra', DATE: 'Fri 22 Jan', PRICE: '₹11,499', URL: 'https://ghumbo.com/dooars', IMAGE_URL: 'https://placehold.co/280x264/121B26/F5F4F0/png?text=Dooars', IMAGE_ALT: 'Elephant safari in Jaldapara, Dooars' },
+  { NAME: 'Sandakphu: Singalila Ridge Trek', META: '6D / 5N · NJP / Bagdogra', DATE: 'Fri 12 Mar', PRICE: '₹12,999', URL: 'https://ghumbo.com/sandakphu', IMAGE_URL: 'https://placehold.co/280x264/121B26/F5F4F0/png?text=Sandakphu', IMAGE_ALT: 'Kanchenjunga from Sandakphu' },
 ];
 
 const user = { USER_NAME: { sample: 'Riya', fallback: 'there' } };
@@ -130,7 +140,7 @@ export const templates = [
       USER_NAME: { sample: 'Riya' },
       CODE: { sample: '482 913' },
       EXPIRES_AT: { sample: '14:21 IST' },
-      REQUESTED_AT: { sample: 'SUN 29 NOV · 14:16 IST' },
+      REQUESTED_AT: { sample: 'Sun 29 Nov · 14:16 IST' },
       DEVICE: { sample: 'Chrome on Android', fallback: 'Not available' },
       LOCATION: { sample: 'Kolkata, West Bengal, India', fallback: 'Not available' },
       ACCOUNT_EMAIL: { sample: 'riya.sen@example.com' },
@@ -141,7 +151,7 @@ export const templates = [
       h1(t.title) +
       p(t.intro) +
       card(
-        `<div style="text-align:center">${label('Your 6-digit code')}<p class="g-ink" style="margin:4px 0 16px;font:600 44px/1 ${MONO};letter-spacing:0.18em;color:${C.ink}">${v('CODE')}</p><p class="g-muted g-rule" style="margin:0;padding-top:12px;border-top:2px dashed ${C.dash};font:500 12px/1.4 ${MONO};letter-spacing:0.04em;text-transform:uppercase;color:${C.muted}">Expires ${v('EXPIRES_AT')} · single use</p></div>`,
+        `<div style="text-align:center">${label('Your 6-digit code')}<p class="g-ink" style="margin:4px 0 16px;font:500 44px/1 ${MONO};letter-spacing:0.14em;color:${C.ink}">${v('CODE')}</p><p class="g-muted g-rule" style="margin:0;padding-top:12px;border-top:1px solid ${C.rule};font:400 14px/1.4 ${SANS};color:${C.muted}">Expires <span style="font-family:${MONO}">${v('EXPIRES_AT')}</span> · single use</p></div>`,
       ) +
       `<tr><td style="padding:0 0 24px">${kv([
         ['Requested', v('REQUESTED_AT'), { mono: true }],
@@ -195,7 +205,7 @@ export const templates = [
     variables: {
       ...user,
       ACCOUNT_EMAIL: { sample: 'riya.sen@example.com' },
-      ...rowVars('TRIP', SAMPLE_TRIPS.map((t) => boardRow({ name: t.NAME, line: t.DATE, badge: badge(t.SEATS, t.SEATS.includes('left') ? 'amber' : 'green'), price: t.PRICE }))),
+      ...rowVars('TRIP', SAMPLE_TRIPS.map((t) => boardRow({ name: t.NAME, line: t.DATE, badge: boardSeats(t.SEATS), price: t.PRICE }))),
       ...unsub,
     },
     footer: { reason: "You're getting this because you created a Ghumbo account.", unsubscribe: true },
@@ -217,12 +227,12 @@ export const templates = [
       ]) +
       board({
         title: 'Leaving soon',
-        linkLabel: 'All trips →',
+        linkLabel: 'All trips',
         linkHref: 'https://ghumbo.com/trips',
-        headLeft: 'TRIP · DEPARTURE',
-        headRight: 'FARE · PER PERSON',
+        headLeft: 'Trip · departure',
+        headRight: 'Per person',
         rowsHtml: slotKeys('TRIP'),
-        foot: 'TWIN SHARING · TAXES INCLUDED',
+        foot: 'Twin sharing · taxes included',
       }),
   },
 
@@ -258,10 +268,10 @@ export const templates = [
       h1(`You’re going to ${v('TRIP_SHORT')}`) +
       p(`Pack your bags, ${v('USER_NAME')}. You have ${v('SEATS_TEXT')} on the ${v('DEPARTURE_DATE')} departure. Here’s what happens next.`) +
       ticket(
-        'BOARDING PASS',
+        'Your pass',
         v('BOOKING_REF'),
-        `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse"><tr><td style="vertical-align:bottom">${label('From')}<p class="g-ink" style="margin:0;font:800 24px/1.1 ${SANS};letter-spacing:-0.02em;color:${C.ink}">${v('FROM_POINT')}</p></td><td style="vertical-align:bottom;text-align:right">${label('To')}<p class="g-ink" style="margin:0;font:800 24px/1.1 ${SANS};letter-spacing:-0.02em;color:${C.ink}">${v('TRIP_SHORT')}</p></td></tr></table>` +
-          `<p class="g-muted" style="margin:12px 0 20px;font:500 12px/1.3 ${MONO};letter-spacing:0.08em;text-transform:uppercase;color:${C.muted}">${v('DURATION_PAX')}</p>` +
+        route(v('FROM_POINT'), v('TRIP_SHORT')) +
+          `<p class="g-muted" style="margin:12px 0 16px;font:400 14px/1.4 ${SANS};color:${C.muted}">${v('DURATION_PAX')}</p>` +
           kv([
             ['Dates', v('DEPARTURE_DATES'), { mono: true }],
             ['Meet at', v('MEET_AT')],
@@ -295,10 +305,10 @@ export const templates = [
       COORDINATOR_NAME: { sample: 'Pemba Sherpa' },
       COORDINATOR_PHONE: { sample: '+91 98000 00000' },
       ...rowVars('DAY', sampleRows.itinerary([
-          ['01', 'SAT 26 DEC', 'Pickup at 11:00, drive up via Kurseong, evening walk on the Mall.'],
-          ['02', 'SUN 27 DEC', 'Tiger Hill sunrise at 04:00, Ghum Monastery, Batasia Loop and the optional toy train.'],
-          ['03', 'MON 28 DEC', 'Mountaineering Institute, red pandas at the zoo, Happy Valley tea, Peace Pagoda.'],
-          ['04', 'TUE 29 DEC', 'Slow breakfast, drive down, drop at NJP / Bagdogra by 13:00.'],
+          ['01', 'Sat 26 Dec', 'Pickup at 11:00, drive up via Kurseong, evening walk on the Mall.'],
+          ['02', 'Sun 27 Dec', 'Tiger Hill sunrise at 04:00, Ghum Monastery, Batasia Loop and the optional toy train.'],
+          ['03', 'Mon 28 Dec', 'Mountaineering Institute, red pandas at the zoo, Happy Valley tea, Peace Pagoda.'],
+          ['04', 'Tue 29 Dec', 'Slow breakfast, drive down, drop at NJP / Bagdogra by 13:00.'],
         ])),
       HEADS_UP_TITLE: { sample: 'December nights are near freezing at Tiger Hill' },
       HEADS_UP_BODY: { sample: 'Wear every layer you packed for the 04:00 sunrise, then peel off by lunch.' },
@@ -326,7 +336,7 @@ export const templates = [
         ['From', v('FROM_POINT'), { mono: true }],
         ['Meet at', v('MEET_AT')],
         ['Coordinator', v('COORDINATOR_NAME')],
-        ['Phone', `<a class="g-navy" href="tel:${v('COORDINATOR_PHONE')}" style="color:${C.navy}">${v('COORDINATOR_PHONE')}</a>`, { mono: true }],
+        ['Phone', `<a class="g-ink" href="tel:${v('COORDINATOR_PHONE')}" style="color:${C.ink}">${v('COORDINATOR_PHONE')}</a>`, { mono: true }],
       ])}</td></tr>` +
       h2('Day by day') +
       rowSlots('DAY', '24px') +
@@ -347,7 +357,7 @@ export const templates = [
     variables: {
       ...user,
       TRIP_SHORT: { sample: 'Darjeeling: Queen of the Hills' },
-      DEPARTURE_DATE: { sample: 'SAT 26 DEC' },
+      DEPARTURE_DATE: { sample: 'Sat 26 Dec' },
       BOOKING_REF: { sample: 'GH-26DEC-4821' },
       FROM_POINT: { sample: 'NJP or IXB' },
       MEET_AT: { sample: 'New Jalpaiguri Junction or Bagdogra Airport' },
@@ -371,15 +381,15 @@ export const templates = [
       kicker('Leaves tomorrow') +
       h1(`See you tomorrow, ${v('USER_NAME')}`) +
       p('Bags packed? Here’s tomorrow on one screen.') +
-      `<tr><td style="padding:0 0 24px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;background:${C.dark};border-radius:6px"><tr><td class="g-board" bgcolor="${C.dark}" style="padding:24px;background:${C.dark};border-radius:6px">` +
-      `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse"><tr><td style="font:500 12px/1.2 ${MONO};letter-spacing:0.08em;color:${C.dash}">TOMORROW · ${v('DEPARTURE_DATE')}</td><td style="text-align:right;font:500 12px/1.2 ${MONO};letter-spacing:0.08em;color:${C.dash}">${v('BOOKING_REF')}</td></tr></table>` +
-      `<p style="margin:16px 0 4px;font:500 12px/1.2 ${MONO};letter-spacing:0.08em;color:${C.dash}">FROM</p><p style="margin:0 0 16px;font:600 40px/1.1 ${MONO};color:${C.yellow}">${v('FROM_POINT')}</p>` +
-      `<p style="margin:0;padding-top:12px;border-top:1px solid ${C.darkRule};font:500 14px/1.6 ${MONO};letter-spacing:0.04em;text-transform:uppercase;color:${C.paper}">Meet at ${v('MEET_AT')}</p>` +
+      `<tr><td style="padding:0 0 24px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;background:${C.dark};border-radius:20px"><tr><td class="g-board" bgcolor="${C.dark}" style="padding:24px 28px;background:${C.dark};border-radius:20px">` +
+      `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse"><tr><td style="font:400 13px/1.2 ${SANS};color:${C.darkMuted}">Tomorrow · <span style="font-family:${MONO}">${v('DEPARTURE_DATE')}</span></td><td style="text-align:right;font:500 13px/1.2 ${MONO};color:${C.darkMuted}">${v('BOOKING_REF')}</td></tr></table>` +
+      `<p style="margin:16px 0 4px;font:400 13px/1.2 ${SANS};color:${C.darkMuted}">From</p><p style="margin:0 0 16px;font:700 44px/1.05 ${HEAD};color:${C.paper}">${v('FROM_POINT')}</p>` +
+      `<p style="margin:0;padding-top:12px;border-top:1px solid ${C.darkRule};font:500 15px/1.5 ${SANS};color:${C.paper}">Meet at ${v('MEET_AT')}</p>` +
       `</td></tr></table></td></tr>` +
       callout(
         `Your coordinator: ${v('COORDINATOR_NAME')}`,
-        `Train running late? Call <a class="g-navy" href="tel:${v('COORDINATOR_PHONE')}" style="color:${C.navy};font-weight:600">${v('COORDINATOR_PHONE')}</a>, not the office.`,
-        C.navy,
+        `Train running late? Call <a class="g-ink" href="tel:${v('COORDINATOR_PHONE')}" style="color:${C.ink};font-weight:600">${v('COORDINATOR_PHONE')}</a>, not the office.`,
+        C.ink,
         '0 0 16px',
       ) +
       callout(v('HEADS_UP_TITLE'), v('HEADS_UP_BODY'), C.red, '0 0 32px') +
@@ -410,7 +420,7 @@ export const templates = [
       h1('Welcome back from the&#160;hills') +
       p(`Thanks for travelling with us, ${v('USER_NAME')}. We hope ${v('TRIP_SHORT')} was everything you wanted.`) +
       card(
-        `<h2 class="g-ink" style="margin:0 0 8px;font:800 22px/1.2 ${SANS};color:${C.ink}">How was ${v('TRIP_SHORT')}?</h2>` +
+        `<h2 class="g-ink" style="margin:0 0 8px;font:700 26px/1.1 ${HEAD};color:${C.ink}">How was ${v('TRIP_SHORT')}?</h2>` +
           smallP(`One tap starts your review with the score filled in. It shows on the trip page as ${v('REVIEWER_DISPLAY')} and words and photos are optional.`, C.muted, '0 0 16px') +
           ratingRow(v('REVIEW_URL')),
         '0 0 32px',
@@ -444,8 +454,8 @@ export const templates = [
       h1(`${v('DESTINATION')} is open`) +
       p(`You asked us to tell you first, so we are. ${v('DESTINATION_BLURB')}`) +
       card(
-        `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse"><tr><td class="g-red" style="font:500 12px/1.2 ${MONO};letter-spacing:0.08em;color:${C.red}">NEW ON THE BOARD</td><td style="text-align:right">${badge('Waitlist first', 'amber')}</td></tr></table>` +
-          `<p class="g-ink" style="margin:12px 0 16px;font:800 30px/1.1 ${SANS};color:${C.ink}">${v('DESTINATION')}</p>` +
+        `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse"><tr><td class="g-muted" style="font:600 13px/1.2 ${SANS};color:${C.muted}">New on the board</td><td style="text-align:right">${badge('Waitlist first', 'outline')}</td></tr></table>` +
+          `<p class="g-ink" style="margin:12px 0 16px;font:700 34px/1.05 ${HEAD};color:${C.ink}">${v('DESTINATION')}</p>` +
           kv([
             ['Departures', v('DEPARTURE_DATES'), { mono: true }],
             ['From, per person', v('PRICE_FROM'), { mono: true }],
@@ -455,7 +465,7 @@ export const templates = [
       callout(
         'You get first access',
         `The waitlist gets first pick until ${v('ACCESS_END_DATE')}. After that, seats go public. Seats are limited, so book early for the best dates.`,
-        C.amberFg,
+        C.ink,
       ) +
       button(v('DESTINATION_URL'), `See ${v('DESTINATION')} trips →`) +
       note('Book online in a couple of minutes. Pay in full and your seat is locked.', '0'),
@@ -483,7 +493,7 @@ export const templates = [
       h1('Two minutes for the next group?') +
       p(`Hi ${v('USER_NAME')}, it’s been ${v('DAYS_SINCE')} days since you got back. Your rating helps the next group pick their dates.`) +
       card(
-        `<h2 class="g-ink" style="margin:0 0 8px;font:800 22px/1.2 ${SANS};color:${C.ink}">How was ${v('TRIP_SHORT')}?</h2>` +
+        `<h2 class="g-ink" style="margin:0 0 8px;font:700 26px/1.1 ${HEAD};color:${C.ink}">How was ${v('TRIP_SHORT')}?</h2>` +
           smallP(`One tap starts your review with the score filled in. It shows on the trip page as ${v('REVIEWER_DISPLAY')} and words and photos are optional.`, C.muted, '0 0 16px') +
           ratingRow(v('REVIEW_URL')),
       ) +
