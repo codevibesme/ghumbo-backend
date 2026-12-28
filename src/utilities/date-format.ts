@@ -21,8 +21,8 @@ export const formatTimeIST = (date: Date): string => {
   return `${p.hour}:${p.minute} IST`;
 };
 
-/** WED 14 OCT · 14:16 IST */
+/** Wed 14 Oct · 14:16 IST */
 export const formatDateTimeIST = (date: Date): string => {
   const p = pick(date);
-  return `${p.weekday} ${p.day} ${p.month} · ${formatTimeIST(date)}`.toUpperCase();
+  return `${p.weekday} ${p.day} ${p.month} · ${formatTimeIST(date)}`;
 };

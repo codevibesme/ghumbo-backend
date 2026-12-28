@@ -1,49 +1,55 @@
-// Email-safe building blocks for Ghumbo's Resend templates (Ticket design).
+// Email-safe building blocks for Ghumbo's Resend templates (push design: paper, ink, Route g).
 // Tables + inline styles only: no flex, no SVG (Gmail strips it), no external CSS.
+// Rules, same as the site: no outlined boxes, sentence case (no caps labels), mono only for
+// dates, codes and amounts, red only for urgency or errors, status as a dot and text.
 
 export const C = {
-  ink: '#1A2230',
-  navy: '#1F3A5F',
-  red: '#C2362B',
-  paper: '#F2F4EC',
-  dash: '#B9C0AE',
-  muted: '#4B5563',
-  rule: '#E2E5DC',
-  dark: '#141A24',
-  darkRule: '#2A3342',
-  darkDash: '#3A4352',
-  yellow: '#F4D35E',
+  ink: '#121B26',
+  // Links and secondary text that used to be navy are ink now; the key stays for older callers.
+  navy: '#121B26',
+  red: '#B83A2C',
+  paper: '#F5F4F0',
+  sunk: '#EFEDE7', // callouts, quiet panels
+  // Hairlines. `dash` was the dashed tear line; every rule is a solid hairline now.
+  dash: '#DEDBD3',
+  rule: '#DEDBD3',
+  muted: '#4B5462',
+  dark: '#0F1620', // departure board, footer
+  darkRule: '#222C39',
+  darkDash: '#222C39',
+  darkMuted: '#9AA3AE',
+  coral: '#E8604E', // the red stop on dark grounds
   white: '#FFFFFF',
-  greenBg: '#DCEFE6',
-  greenFg: '#1C6247',
-  amberBg: '#FBEBC4',
-  amberFg: '#7A5200',
+  greenFg: '#2F6B4F',
+  amberFg: '#8A5A00',
 };
 
 // Dark-mode palette. Inline styles always carry the light palette; these only apply through the
 // class overrides in darkCss() (prefers-color-scheme: dark, plus Outlook.com's [data-ogsc]/[data-ogsb]).
 export const D = {
-  ground: '#0F141C', // page
-  card: '#1C2431', // 600px sheet, cards
-  ink: '#F2F4EC',
-  muted: '#B9C0AE',
-  rule: '#3A4352', // hairlines, dashes, sheet + board outline
-  line: '#6B7588', // card outlines (ink borders in light)
-  navy: '#9DBCE6', // navy text and links
-  red: '#FF8A7A',
-  green: '#7FD3A8',
+  ground: '#0F1620', // page and sheet
+  card: '#18212D', // cards, callouts
+  ink: '#F5F4F0',
+  muted: '#9AA3AE',
+  rule: '#2A3546', // hairlines, sheet + board outline
+  line: '#2A3546',
+  navy: '#F5F4F0', // links
+  red: '#FF9385',
+  green: '#7FC8A4',
   amber: '#E8B84A',
-  board: '#141A24', // departure board + footer keep their light-mode shade
-  btn: '#F4D35E', // primary button: yellow flap with ink label
-  btnInk: '#141A24',
+  board: '#0F1620', // departure board + footer
+  btn: '#F5F4F0', // primary button turns paper with an ink label
+  btnInk: '#121B26',
 };
 
 // Text colour -> class hook, so helpers that take a colour stay themable.
-const TEXT_CLASS = { [C.ink]: 'g-ink', [C.muted]: 'g-muted', [C.navy]: 'g-navy', [C.red]: 'g-red', [C.greenFg]: 'g-green' };
+const TEXT_CLASS = { [C.ink]: 'g-ink', [C.muted]: 'g-muted', [C.red]: 'g-red', [C.greenFg]: 'g-green', [C.amberFg]: 'g-amber' };
 export const tc = (color) => TEXT_CLASS[color] ?? '';
-const CALLOUT_CLASS = { [C.navy]: 'g-cl-navy', [C.red]: 'g-cl-red', [C.amberFg]: 'g-cl-amber' };
 
 const SANS = "Archivo, 'Helvetica Neue', Arial, sans-serif";
+// Condensed headings. Archivo Narrow loads where the client allows web fonts; Arial Narrow and
+// then Archivo/Arial keep the same weight elsewhere.
+const HEAD = "'Archivo Narrow', 'Arial Narrow', Archivo, 'Helvetica Neue', Arial, sans-serif";
 const MONO = "'IBM Plex Mono', Menlo, Consolas, monospace";
 
 export const v = (key) => `{{{${key}}}}`;
@@ -56,13 +62,13 @@ const table = (inner, style = '', className = '') =>
 const row = (inner, pad = '0 0 20px') => `<tr><td style="padding:${pad}">${inner}</td></tr>`;
 
 export const kicker = (text) =>
-  row(`<p class="g-red" style="margin:0;font:500 12px/1.2 ${MONO};letter-spacing:0.08em;text-transform:uppercase;color:${C.red}">${text}</p>`);
+  row(`<p class="g-muted" style="margin:0;font:600 14px/1.3 ${SANS};color:${C.muted}">${text}</p>`, '0 0 12px');
 
 export const h1 = (text) =>
-  row(`<h1 class="g-ink" style="margin:0;font:800 34px/1.1 ${SANS};letter-spacing:-0.02em;color:${C.ink}">${text}</h1>`);
+  row(`<h1 class="g-ink" style="margin:0;font:700 40px/1.04 ${HEAD};letter-spacing:-0.01em;color:${C.ink}">${text}</h1>`);
 
-export const h2 = (text, pad = '8px 0 8px') =>
-  row(`<h2 class="g-ink" style="margin:0;font:800 22px/1.2 ${SANS};letter-spacing:-0.01em;color:${C.ink}">${text}</h2>`, pad);
+export const h2 = (text, pad = '8px 0 10px') =>
+  row(`<h2 class="g-ink" style="margin:0;font:700 26px/1.1 ${HEAD};color:${C.ink}">${text}</h2>`, pad);
 
 export const p = (text, pad = '0 0 24px') =>
   row(`<p class="g-ink" style="margin:0;font:400 16px/1.55 ${SANS};color:${C.ink}">${text}</p>`, pad);
@@ -70,132 +76,129 @@ export const p = (text, pad = '0 0 24px') =>
 export const note = (text, pad = '0 0 16px') =>
   row(`<p class="g-muted" style="margin:0;font:400 14px/1.5 ${SANS};color:${C.muted}">${text}</p>`, pad);
 
+// One dark pill per email.
 export const button = (href, label, pad = '0 0 16px') =>
   row(
-    table(
-      `<tr><td class="g-btn" bgcolor="${C.navy}" style="background:${C.navy};border-radius:6px;text-align:center"><a class="g-btn-a" href="${href}" style="display:block;padding:16px 24px;font:700 16px/20px ${SANS};color:${C.paper};text-decoration:none">${label}</a></td></tr>`,
-      'border-collapse:separate',
-    ),
+    `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate"><tr><td class="g-btn" bgcolor="${C.ink}" style="background:${C.ink};border-radius:999px;text-align:center"><a class="g-btn-a" href="${href}" style="display:block;padding:15px 28px;font:700 16px/20px ${SANS};color:${C.paper};text-decoration:none;white-space:nowrap">${label}</a></td></tr></table>`,
     pad,
   );
 
+// Status as a dot and text. tone: green (done), amber (in progress), red (needs action), outline (neutral).
+const DOT = { green: [C.greenFg, 'g-green'], amber: [C.amberFg, 'g-amber'], red: [C.red, 'g-red'], outline: [C.muted, 'g-muted'] };
 export const badge = (text, tone = 'green') => {
-  const [bg, fg] = tone === 'amber' ? [C.amberBg, C.amberFg] : tone === 'outline' ? [C.white, C.ink] : [C.greenBg, C.greenFg];
-  const border = tone === 'outline' ? `border:1.5px solid ${C.ink};` : '';
-  return `<span style="display:inline-block;padding:5px 8px;border-radius:4px;background:${bg};color:${fg};${border}font:600 12px/14px ${MONO};letter-spacing:0.04em;text-transform:uppercase;white-space:nowrap">${text}</span>`;
+  const [color, className] = DOT[tone] ?? DOT.green;
+  return `<span class="g-ink" style="white-space:nowrap;font:600 14px/18px ${SANS};color:${C.ink}"><span class="${className}" style="color:${color}">&#9679;</span>&#160;${text}</span>`;
 };
 
-// Label / value rows, first row dashed. rows: [label, value, { mono, keepCase }]
-// mono values are uppercased unless keepCase (case-sensitive ids like pay_… / rfnd_…).
+// Label / value rows on hairlines. rows: [label, value, { mono }]
 export const kv = (rows, labelWidth = 132) =>
   table(
     rows
-      .map(([label, value, opts = {}], i) => {
-        const top = i === 0 ? `2px dashed ${C.dash}` : `1px solid ${C.rule}`;
-        const valueFont = opts.mono
-          ? `font:600 14px/1.4 ${MONO};letter-spacing:0.02em${opts.keepCase ? '' : ';text-transform:uppercase'}`
-          : `font:600 15px/1.4 ${SANS}`;
-        return `<tr><td class="g-muted g-rule" style="padding:10px 16px 10px 0;border-top:${top};vertical-align:top;width:${labelWidth}px;font:500 12px/1.65 ${MONO};letter-spacing:0.08em;text-transform:uppercase;color:${C.muted}">${label}</td><td class="g-ink g-rule" style="padding:10px 0;border-top:${top};vertical-align:top;text-align:right;color:${C.ink};${valueFont}">${value}</td></tr>`;
+      .map(([label, value, opts = {}]) => {
+        const top = `1px solid ${C.rule}`;
+        const valueFont = opts.mono ? `font:500 14px/1.5 ${MONO}` : `font:600 15px/1.45 ${SANS}`;
+        return `<tr><td class="g-muted g-rule" style="padding:11px 16px 11px 0;border-top:${top};vertical-align:top;width:${labelWidth}px;font:400 14px/1.5 ${SANS};color:${C.muted}">${label}</td><td class="g-ink g-rule" style="padding:11px 0;border-top:${top};vertical-align:top;text-align:right;color:${C.ink};${valueFont}">${value}</td></tr>`;
       })
       .join(''),
   );
 
-// White bordered card
+// White card, no outline.
 export const card = (inner, pad = '0 0 24px', innerPad = '24px') =>
   row(
-    table(`<tr><td style="padding:${innerPad}">${inner}</td></tr>`, `border-collapse:separate;background:${C.white};border:1.5px solid ${C.ink};border-radius:6px`, 'g-card g-line'),
+    table(`<tr><td style="padding:${innerPad}">${inner}</td></tr>`, `border-collapse:separate;background:${C.white};border-radius:14px`, 'g-card'),
     pad,
   );
 
 export const label = (text) =>
-  `<p class="g-muted" style="margin:0 0 8px;font:500 12px/1.2 ${MONO};letter-spacing:0.08em;text-transform:uppercase;color:${C.muted}">${text}</p>`;
+  `<p class="g-muted" style="margin:0 0 6px;font:600 13px/1.3 ${SANS};color:${C.muted}">${text}</p>`;
 
 export const bigMono = (text, size = 26) =>
-  `<p class="g-ink" style="margin:0;font:600 ${size}px/1.15 ${MONO};letter-spacing:0.02em;color:${C.ink}">${text}</p>`;
+  `<p class="g-ink" style="margin:0;font:500 ${size}px/1.15 ${MONO};color:${C.ink}">${text}</p>`;
 
 export const smallP = (text, color = C.muted, margin = '8px 0 0') =>
   `<p${cls(tc(color))} style="margin:${margin};font:400 15px/1.5 ${SANS};color:${color}">${text}</p>`;
 
-// Callout with coloured left rule
-export const callout = (title, body, color = C.navy, pad = '0 0 24px') =>
+// Quiet panel. Red ones (warnings) carry a red rule on the left; everything else is plain.
+export const callout = (title, body, color = C.ink, pad = '0 0 24px') =>
   row(
     table(
       `<tr><td style="padding:16px 20px">` +
         `<p class="g-ink" style="margin:0 0 4px;font:700 16px/1.4 ${SANS};color:${C.ink}">${title}</p>` +
         `<p class="g-ink" style="margin:0;font:400 15px/1.5 ${SANS};color:${C.ink}">${body}</p></td></tr>`,
-      `border-collapse:separate;background:${C.white};border:1.5px solid ${C.ink};border-left:4px solid ${color};border-radius:6px`,
-      ['g-card g-line', CALLOUT_CLASS[color]].filter(Boolean).join(' '),
+      `border-collapse:separate;background:${C.sunk};border-radius:14px${color === C.red ? `;border-left:3px solid ${C.red}` : ''}`,
+      color === C.red ? 'g-card g-cl-red' : 'g-card',
     ),
     pad,
   );
 
-// Numbered steps: [ [kicker, title, body], ... ]
+// Route stops: open ink rings, the last one a solid red stop.
+export const stop = (last) =>
+  last
+    ? `<span style="display:inline-block;width:12px;height:12px;border-radius:6px;background:${C.red};font-size:0;line-height:0">&#160;</span>`
+    : `<span class="g-ring" style="display:inline-block;width:8px;height:8px;border-radius:6px;border:2px solid ${C.ink};font-size:0;line-height:0">&#160;</span>`;
+
+// Steps on a route: [ [kicker, title, body], ... ]
 export const steps = (items, pad = '0 0 24px') =>
   row(
     table(
       items
         .map(([k, title, body], i) => {
-          const top = i === 0 ? 'none' : `2px dashed ${C.dash}`;
-          return `<tr><td class="g-navy g-rule" style="width:44px;padding:16px 0;border-top:${top};vertical-align:top;font:800 22px/1.15 ${SANS};color:${C.navy}">${String(i + 1).padStart(2, '0')}</td><td class="g-rule" style="padding:16px 0;border-top:${top};vertical-align:top"><p class="g-red" style="margin:0 0 8px;font:500 12px/1.2 ${MONO};letter-spacing:0.08em;text-transform:uppercase;color:${C.red}">${k}</p><p class="g-ink" style="margin:0 0 4px;font:700 16px/1.35 ${SANS};color:${C.ink}">${title}</p><p class="g-muted" style="margin:0;font:400 15px/1.5 ${SANS};color:${C.muted}">${body}</p></td></tr>`;
+          const top = i === 0 ? 'none' : `1px solid ${C.rule}`;
+          return `<tr><td class="g-rule" style="width:28px;padding:18px 0 14px;border-top:${top};vertical-align:top">${stop(i === items.length - 1)}</td><td class="g-rule" style="padding:14px 0;border-top:${top};vertical-align:top"><p class="g-muted" style="margin:0 0 4px;font:600 13px/1.3 ${SANS};color:${C.muted}">${k}</p><p class="g-ink" style="margin:0 0 4px;font:700 20px/1.2 ${HEAD};color:${C.ink}">${title}</p><p class="g-muted" style="margin:0;font:400 15px/1.5 ${SANS};color:${C.muted}">${body}</p></td></tr>`;
         })
         .join(''),
     ),
     pad,
   );
 
-// Bulleted feature list: [ [title, body], ... ]
+// Feature list: [ [title, body], ... ]
 export const features = (items, pad = '0 0 32px') =>
   row(
     table(
       items
         .map(([title, body], i) => {
           const top = i === 0 ? 'none' : `1px solid ${C.rule}`;
-          return `<tr><td class="g-red g-rule" style="width:20px;padding:14px 0;border-top:${top};vertical-align:top;font:800 16px/1.4 ${SANS};color:${C.red}">&#8226;</td><td class="g-rule" style="padding:12px 0;border-top:${top};vertical-align:top"><p class="g-ink" style="margin:0 0 2px;font:600 16px/1.4 ${SANS};color:${C.ink}">${title}</p><p class="g-muted" style="margin:0;font:400 15px/1.5 ${SANS};color:${C.muted}">${body}</p></td></tr>`;
+          return `<tr><td class="g-rule" style="width:24px;padding:18px 0 12px;border-top:${top};vertical-align:top">${stop(false)}</td><td class="g-rule" style="padding:12px 0;border-top:${top};vertical-align:top"><p class="g-ink" style="margin:0 0 2px;font:600 16px/1.4 ${SANS};color:${C.ink}">${title}</p><p class="g-muted" style="margin:0;font:400 15px/1.5 ${SANS};color:${C.muted}">${body}</p></td></tr>`;
         })
         .join(''),
     ),
     pad,
   );
 
-// 1–5 rating buttons linking to `${base}?score=n`
+// 1–5 rating pills linking to `${base}?score=n`
 export const ratingRow = (base) =>
   table(
     `<tr>${[1, 2, 3, 4, 5]
       .map(
         (n) =>
-          `<td style="padding:0 4px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate"><tr><td class="g-card g-line" bgcolor="${C.white}" style="background:${C.white};border:1.5px solid ${C.ink};border-radius:6px;text-align:center"><a class="g-navy" href="${base}?score=${n}" style="display:block;padding:13px 0;font:600 20px/22px ${MONO};color:${C.navy};text-decoration:none">${n}</a></td></tr></table></td>`,
+          `<td style="padding:0 4px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate"><tr><td class="g-sunk" bgcolor="${C.sunk}" style="background:${C.sunk};border-radius:999px;text-align:center"><a class="g-ink" href="${base}?score=${n}" style="display:block;padding:13px 0;font:500 20px/22px ${MONO};color:${C.ink};text-decoration:none">${n}</a></td></tr></table></td>`,
       )
       .join('')}</tr>`,
     'margin:0 -4px;width:calc(100% + 8px)',
   ) +
   table(
-    `<tr><td class="g-muted" style="padding-top:10px;font:500 12px/1 ${MONO};letter-spacing:0.04em;color:${C.muted}">1 · NOT FOR ME</td><td class="g-muted" style="padding-top:10px;text-align:right;font:500 12px/1 ${MONO};letter-spacing:0.04em;color:${C.muted}">5 · LOVED IT</td></tr>`,
+    `<tr><td class="g-muted" style="padding-top:10px;font:400 13px/1 ${SANS};color:${C.muted}">1 · Not for me</td><td class="g-muted" style="padding-top:10px;text-align:right;font:400 13px/1 ${SANS};color:${C.muted}">5 · Loved it</td></tr>`,
   );
 
-// Full-width photo in a white frame (536px = 600 - 2×32 padding)
+// Full-width photo, rounded, caption underneath (536px = 600 - 2×32 padding)
 export const photo = (src, alt, caption, pad = '0 0 24px') =>
   row(
-    table(
-      `<tr><td style="padding:8px 8px 0"><img src="${src}" alt="${alt}" width="518" style="display:block;width:100%;max-width:518px;height:auto;border:0;border-radius:4px"></td></tr>` +
-        (caption
-          ? `<tr><td class="g-ink" style="padding:10px 12px 12px;font:500 12px/1.3 ${MONO};letter-spacing:0.08em;text-transform:uppercase;color:${C.ink}">${caption}</td></tr>`
-          : '<tr><td style="height:8px;line-height:8px;font-size:0">&#160;</td></tr>'),
-      `border-collapse:separate;background:${C.white};border:1.5px solid ${C.ink};border-radius:6px`,
-      'g-card g-line',
-    ),
+    `<img src="${src}" alt="${alt}" width="536" style="display:block;width:100%;max-width:536px;height:auto;border:0;border-radius:14px">` +
+      (caption ? `<p class="g-muted" style="margin:8px 0 0;font:400 13px/1.4 ${SANS};color:${C.muted}">${caption}</p>` : ''),
     pad,
   );
 
 // Trip card with thumbnail left. t: { img, alt, meta, name, url, line, price }
+// Must match nextTripRow() in src/utilities/email-blocks.ts.
 export const tripCard = (t, pad = '0 0 12px') =>
   row(
     table(
-      `<tr><td width="140" style="width:140px;padding:8px;vertical-align:top"><a href="${t.url}"><img src="${t.img}" alt="${t.alt}" width="140" height="132" style="display:block;width:140px;height:132px;object-fit:cover;border:0;border-radius:4px"></a></td>` +
-        `<td style="padding:12px 16px 12px 8px;vertical-align:top"><p class="g-muted" style="margin:0 0 6px;font:500 12px/1.3 ${MONO};letter-spacing:0.06em;text-transform:uppercase;color:${C.muted}">${t.meta}</p>` +
-        `<p class="g-ink" style="margin:0 0 10px;font:700 17px/1.3 ${SANS};color:${C.ink}"><a class="g-ink" href="${t.url}" style="color:${C.ink};text-decoration:none">${t.name}</a></p>` +
+      `<tr><td width="140" style="width:140px;padding:8px;vertical-align:top"><a href="${t.url}"><img src="${t.img}" alt="${t.alt}" width="140" height="132" style="display:block;width:140px;height:132px;object-fit:cover;border:0;border-radius:10px"></a></td>` +
+        `<td style="padding:12px 16px 12px 8px;vertical-align:top"><p class="g-muted" style="margin:0 0 6px;font:400 13px/1.3 ${SANS};color:${C.muted}">${t.meta}</p>` +
+        `<p class="g-ink" style="margin:0 0 10px;font:700 20px/1.15 ${HEAD};color:${C.ink}"><a class="g-ink" href="${t.url}" style="color:${C.ink};text-decoration:none">${t.name}</a></p>` +
         `<p class="g-ink" style="margin:0;font:500 13px/1.5 ${MONO};color:${C.ink}">${t.line}<br><span style="font-weight:600">${t.price}</span></p></td></tr>`,
-      `border-collapse:separate;background:${C.white};border:1.5px solid ${C.ink};border-radius:6px`,
-      'g-card g-line',
+      `border-collapse:separate;background:${C.white};border-radius:14px`,
+      'g-card',
     ),
     pad,
   );
@@ -203,34 +206,42 @@ export const tripCard = (t, pad = '0 0 12px') =>
 // One trip on the dark departure board (two <tr>s). t: { name, line, badge, price, url }
 // Must match boardTripRow() in src/utilities/email-blocks.ts, which builds the real rows.
 export const boardRow = (t) =>
-  `<tr><td colspan="2" style="padding:12px 0 6px;border-top:1px solid ${C.darkRule};font:500 15px/1.35 ${MONO};color:${C.paper}">${t.url ? `<a href="${t.url}" style="color:${C.paper};text-decoration:none">${t.name}</a>` : t.name}</td></tr>` +
-  `<tr><td style="padding:0 0 12px;font:500 14px/24px ${MONO};color:${C.yellow}">${t.line}${t.badge ? `&#160;&#160;${t.badge}` : ''}</td><td style="padding:0 0 12px;text-align:right;font:500 15px/24px ${MONO};color:${C.yellow};white-space:nowrap">${t.price}</td></tr>`;
+  `<tr><td colspan="2" style="padding:12px 0 4px;border-top:1px solid ${C.darkRule};font:500 15px/1.35 ${SANS};color:${C.paper}">${t.url ? `<a href="${t.url}" style="color:${C.paper};text-decoration:none">${t.name}</a>` : t.name}</td></tr>` +
+  `<tr><td style="padding:0 0 12px;font:500 13px/22px ${MONO};color:${C.darkMuted}">${t.line}${t.badge ? `&#160;&#160;${t.badge}` : ''}</td><td style="padding:0 0 12px;text-align:right;font:600 15px/22px ${MONO};color:${C.paper};white-space:nowrap">${t.price}</td></tr>`;
+
+// Seats on the board: shown only at 6 or fewer, as a coral dot and "Only 3 left".
+// Must match seatsBadge() in src/utilities/email-blocks.ts.
+export const boardSeats = (seatsLeft) =>
+  seatsLeft <= 6
+    ? `<span style="white-space:nowrap;font:600 13px/16px ${SANS};color:${C.paper}"><span style="color:${C.coral}">&#9679;</span>&#160;Only ${seatsLeft} left</span>`
+    : '';
 
 // Dark "departure board". Pass trips: [{ name, line, badge, price, url }], or rowsHtml:
 // a string of boardRow()s (or {{{TRIP_n_HTML}}} slots filled at send time).
 export const board = ({ title, linkLabel, linkHref, headLeft, headRight, trips, rowsHtml, foot }) => {
   const head = table(
-    `<tr><td style="vertical-align:middle"><h2 style="margin:0;font:800 22px/1.1 ${SANS};color:${C.paper}">${title}</h2></td><td style="vertical-align:middle;text-align:right"><a href="${linkHref}" style="font:600 13px/16px ${MONO};letter-spacing:0.06em;text-transform:uppercase;color:${C.yellow};text-decoration:underline">${linkLabel}</a></td></tr>`,
+    `<tr><td style="vertical-align:middle"><h2 style="margin:0;font:700 28px/1.05 ${HEAD};color:${C.paper}">${title}</h2></td><td style="vertical-align:middle;text-align:right"><a href="${linkHref}" style="font:600 14px/18px ${SANS};color:${C.paper};text-decoration:underline">${linkLabel}</a></td></tr>`,
   );
   const rows =
-    `<tr><td style="padding:16px 0 10px;font:500 12px/1 ${MONO};letter-spacing:0.08em;color:${C.dash}">${headLeft}</td><td style="padding:16px 0 10px;text-align:right;font:500 12px/1 ${MONO};letter-spacing:0.08em;color:${C.dash}">${headRight}</td></tr>` +
+    `<tr><td style="padding:18px 0 8px;font:400 13px/1 ${SANS};color:${C.darkMuted}">${headLeft}</td><td style="padding:18px 0 8px;text-align:right;font:400 13px/1 ${SANS};color:${C.darkMuted}">${headRight}</td></tr>` +
     (rowsHtml ?? trips.map(boardRow).join(''));
   const footer = foot
-    ? `<p style="margin:6px 0 0;padding-top:14px;border-top:1px solid ${C.darkRule};font:500 12px/1.4 ${MONO};letter-spacing:0.04em;color:${C.dash}">${foot}</p>`
+    ? `<p style="margin:6px 0 0;padding-top:14px;border-top:1px solid ${C.darkRule};font:400 13px/1.4 ${SANS};color:${C.darkMuted}">${foot}</p>`
     : '';
   return row(
     table(
-      `<tr><td class="g-board" bgcolor="${C.dark}" style="padding:22px 24px;background:${C.dark};border-radius:6px">${head}${table(rows)}${footer}</td></tr>`,
-      `border-collapse:separate;background:${C.dark};border-radius:6px`,
+      `<tr><td class="g-board" bgcolor="${C.dark}" style="padding:24px 28px;background:${C.dark};border-radius:20px">${head}${table(rows)}${footer}</td></tr>`,
+      `border-collapse:separate;background:${C.dark};border-radius:20px`,
     ),
     '0',
   );
 };
 
+// The Route g logo (PNG: Gmail strips SVG). Without a URL, a text stand-in for previews.
 const wordmark = (logoUrl, color, className = '') =>
   logoUrl
-    ? `<img${cls(className)} src="${logoUrl}" width="150" alt="Ghumbo" style="display:block;border:0;width:150px;height:auto">`
-    : `<span${cls(tc(color))} style="font:800 30px/1 ${SANS};letter-spacing:-1px;color:${color}">ghumbo</span><span class="g-red" style="font:800 30px/1 ${SANS};color:${C.red}">.</span>`;
+    ? `<img${cls(className)} src="${logoUrl}" width="132" alt="Ghumbo" style="display:block;border:0;width:132px;height:auto">`
+    : `<span${cls(tc(color))} style="font:700 28px/1 ${SANS};letter-spacing:-0.5px;color:${color}">ghumbo</span><span style="font:700 28px/1 ${SANS};color:${color === C.paper ? C.coral : C.red}">.</span>`;
 
 // Header logo: the ink logo is the inline default (clients that strip <style> always get it). The
 // light-on-dark logo is hidden inline and in an mso conditional, and only shown by the dark rules.
@@ -244,6 +255,7 @@ const headerLogo = (brand) =>
 // Outlook for Mac/iOS, …) and under Outlook.com's [data-ogsc] (text) / [data-ogsb] (background) markers.
 const DARK_BG = `.g-bg{background:${D.ground} !important;background-color:${D.ground} !important}
 .g-card{background:${D.card} !important;background-color:${D.card} !important}
+.g-sunk{background:${D.ground} !important;background-color:${D.ground} !important}
 .g-board,.g-foot{background:${D.board} !important;background-color:${D.board} !important}
 .g-btn{background:${D.btn} !important;background-color:${D.btn} !important}`;
 const DARK_TEXT = `.g-ink{color:${D.ink} !important}
@@ -251,13 +263,14 @@ const DARK_TEXT = `.g-ink{color:${D.ink} !important}
 .g-navy{color:${D.navy} !important}
 .g-red{color:${D.red} !important}
 .g-green{color:${D.green} !important}
+.g-amber{color:${D.amber} !important}
 .g-btn-a{color:${D.btnInk} !important}
-.g-foot,.g-foot p,.g-foot a{color:${D.ink} !important}`;
+.g-foot p{color:${D.muted} !important}
+.g-foot a{color:${D.ink} !important}`;
 const DARK_OTHER = `.g-rule{border-color:${D.rule} !important}
 .g-line{border-color:${D.line} !important}
-.g-cl-navy{border-left-color:${D.navy} !important}
+.g-ring{border-color:${D.ink} !important}
 .g-cl-red{border-left-color:${D.red} !important}
-.g-cl-amber{border-left-color:${D.amber} !important}
 .g-wrap{border:1px solid ${D.rule} !important}
 .g-board{border:1px solid ${D.rule} !important}
 .g-logo-light{display:none !important}
@@ -293,7 +306,7 @@ export const layout = ({ title, preheader, body, footer, brand }) => {
     `Replies go to <a href="mailto:${brand.supportEmail}" style="color:${C.paper}">${brand.supportEmail}</a>.`,
     `Ghumbo · ${brand.address}${footer.gstin && brand.gstin ? ` · GSTIN ${brand.gstin}` : ''}`,
   ]
-    .map((l) => `<p style="margin:0 0 8px;font:400 14px/1.5 ${SANS};color:${C.paper}">${l}</p>`)
+    .map((l) => `<p style="margin:0 0 8px;font:400 14px/1.5 ${SANS};color:${C.darkMuted}">${l}</p>`)
     .join('');
 
   return `<!doctype html>
@@ -305,11 +318,11 @@ export const layout = ({ title, preheader, body, footer, brand }) => {
 <meta name="color-scheme" content="light dark">
 <meta name="supported-color-schemes" content="light dark">
 <title>${title}</title>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&amp;family=Archivo+Narrow:wght@700&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0;padding:0;-webkit-text-size-adjust:100%}
 table{border-collapse:collapse}
-a{color:${C.navy}}
+a{color:${C.ink}}
 .g-foot a{color:${C.paper} !important}
 a[x-apple-data-detectors]{color:inherit !important;text-decoration:none !important;font:inherit !important}
 @media (max-width:620px){.g-wrap{width:100% !important}.g-pad{padding-left:20px !important;padding-right:20px !important}}
@@ -324,16 +337,16 @@ ${outlookCss()}
 <body class="g-bg" style="margin:0;padding:0;background:${C.paper}">
 <div style="display:none;max-height:0;overflow:hidden;mso-hide:all">${preheader}&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;</div>
 <table class="g-bg" role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${C.paper}" style="background:${C.paper}">
-<tr><td align="center" style="padding:24px 12px">
-<table role="presentation" class="g-wrap g-card" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;background:${C.white};border-collapse:collapse">
-<tr><td class="g-pad g-bg g-rule" bgcolor="${C.paper}" style="padding:24px 32px;background:${C.paper};border-bottom:2px dashed ${C.dash}"><a href="https://ghumbo.com" style="text-decoration:none">${headerLogo(brand)}</a></td></tr>
+<tr><td align="center" style="padding:16px 12px 24px">
+<table role="presentation" class="g-wrap g-bg" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;background:${C.paper};border-collapse:collapse">
+<tr><td class="g-pad g-bg g-rule" bgcolor="${C.paper}" style="padding:24px 32px 20px;background:${C.paper};border-bottom:1px solid ${C.rule}"><a href="https://ghumbo.com" style="text-decoration:none">${headerLogo(brand)}</a></td></tr>
 <tr><td class="g-pad g-ink" style="padding:32px;font-family:${SANS};color:${C.ink}">
 ${table(body)}
 </td></tr>
-<tr><td class="g-pad g-foot" bgcolor="${C.dark}" style="padding:28px 32px 32px;background:${C.dark}">
-<p style="margin:0 0 14px;padding-bottom:14px;border-bottom:2px dashed ${C.darkDash}">${wordmark(brand.logoUrlDark, C.paper)}</p>
+<tr><td class="g-pad g-foot" bgcolor="${C.dark}" style="padding:28px 32px 32px;background:${C.dark};border-radius:20px">
+<p style="margin:0 0 18px">${wordmark(brand.logoUrlDark, C.paper)}</p>
 ${footLines}
-<p style="margin:12px 0 0;font:600 13px/1.5 ${MONO};letter-spacing:0.04em">${links}</p>
+<p style="margin:12px 0 0;font:600 14px/1.5 ${SANS}">${links}</p>
 </td></tr>
 </table>
 </td></tr>
