@@ -325,7 +325,7 @@ export const buildTransactionEmailTemplate = (
           ...itineraryVariables(
             data.days.slice(0, EMAIL_ROW_SLOTS.DAY).map((d) => ({
               day: String(d.day).padStart(2, '0'),
-              date: shortDate(addDays(data.startDate, d.day - 1)).toUpperCase(),
+              date: shortDate(addDays(data.startDate, d.day - 1)),
               text: d.title,
             })),
           ),
@@ -341,7 +341,7 @@ export const buildTransactionEmailTemplate = (
         id: EEMAIL_TEMPLATES.TRIP_DEPARTURE_TOMORROW,
         variables: {
           USER_NAME: data.firstName,
-          DEPARTURE_DATE: shortDate(data.startDate).toUpperCase(),
+          DEPARTURE_DATE: shortDate(data.startDate),
           TRIP_SHORT: tripShort,
           BOOKING_REF: data.bookingCode,
           FROM_POINT: fromPoint(data),
